@@ -57,6 +57,7 @@ function BillingScreen() {
   const [checkout, setCheckout] = useState(null); // { reference, subId, orgId, amountKobo, currency, planName, transferInstructions, status }
   const [pStatus, setPStatus] = useState('idle');
   const [refreshing, setRefreshing] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
   const refreshRef = useRef(false);
 
   const refKey = REF_KEY(orgId, sub?.id);
@@ -294,6 +295,27 @@ function BillingScreen() {
     clearStoredIdemKey(checkout?.operation);
   };
 
+  // Stop an unpaid checkout. The server asks Paystack first: a transfer that already arrived is kept.
+  const cancelPayment = async () => {
+    if (!checkout?.reference || cancelling) return;
+    setCancelling(true);
+    try {
+      const res = await wsApi.cancelSubscriptionCheckout(orgId, checkout.subId ?? sub.id, checkout.reference);
+      if (res?.status === 'paid') {
+        toast.success('Payment received', 'Your transfer had already arrived, so your plan is active.');
+        qc.invalidateQueries({ queryKey: ['ws'] });
+        setPStatus('success');
+        return;
+      }
+      resetOrgCheckout();
+      toast.success('Payment cancelled', 'Nothing was charged. You can choose a plan again.');
+    } catch (e) {
+      toast.error('Could not cancel', e?.message ?? 'Try again.');
+    } finally {
+      setCancelling(false);
+    }
+  };
+
   const ordered = [...(plans ?? []).filter((p) => p.key !== 'free'), FREE_PLAN].sort((a, b) => (RANK[a.key] ?? 9) - (RANK[b.key] ?? 9));
   const isFree = !sub || sub.planKey === 'free';
   const currentKey = sub?.planKey ?? 'free';
@@ -385,6 +407,7 @@ function BillingScreen() {
                   <BankTransferInstructions transfer={checkout} title="Transfer instructions" />
                   <div className="flex flex-wrap items-center gap-2">
                     <Button variant="outline" onClick={manualRefreshOrg} loading={refreshing}>Check payment status</Button>
+                    <Button variant="ghost" className="text-danger" onClick={cancelPayment} loading={cancelling}>Cancel payment</Button>
                   </div>
                 </>
               )}
