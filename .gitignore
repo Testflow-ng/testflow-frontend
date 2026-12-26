@@ -24,5 +24,8 @@ dist-ssr
 .env
 output
 docs
+!docs/
+docs/*
+!docs/ui-upgrade.md
 tmp
 scripts

@@ -20,7 +20,7 @@ Requirements: Node.js 20 or later and npm.
 ```bash
 git clone https://github.com/Testflow-ng/testflow-frontend.git
 cd testflow-frontend
-npm install
+npm ci --ignore-scripts
 cp .env.example .env.development
 npm run dev
 ```
@@ -33,7 +33,16 @@ Set `VITE_API_URL` in `.env.development` to the API origin. Production deploymen
 
 ```env
 VITE_API_URL=http://localhost:5001
+# Optional. Unset or true keeps the student library gated ("Adding books");
+# false opens it to all students. Public course pages work either way.
+VITE_LIBRARY_GATED=true
 ```
+
+Public course pages live at `/library/<course-slug>` (for example
+`/library/mth-101`) and need no account. They read
+`GET /api/public/library/courses/:slug`; crawler previews and
+`/sitemap.xml` are served by the backend through `middleware.js` and
+`vercel.json`.
 
 ## Useful commands
 
