@@ -23,6 +23,7 @@ import { useSubjects } from '../../subjects/useSubjects.js';
 import { adminApi } from '../api.js';
 import { useAdminMutation, useAdminBooks, useAdminNotes } from '../useAdmin.js';
 import { LoadError, TableSkeleton } from './shared.jsx';
+import BookPublishToggle from './BookPublishToggle.jsx';
 
 const BLANK = {
   title: '',
@@ -93,6 +94,23 @@ function AdminLibraryScreen() {
   const [noteEditing, setNoteEditing] = useState(false);
   const [remove, setRemove] = useState(null);
   const [removeNote, setRemoveNote] = useState(null);
+  const [publishingId, setPublishingId] = useState(null);
+
+  const togglePublished = useAdminMutation(
+    async ({ book, published }) => {
+      setPublishingId(book.id);
+      try {
+        return await adminApi.setLibraryBookPublished(book.id, published);
+      } finally {
+        setPublishingId(null);
+      }
+    },
+    {
+      onSuccess: (_data, { book, published }) =>
+        toast.success(published ? 'Book published' : 'Book moved to draft', book.title),
+      onError: (e) => toast.error('Could not update publishing', e?.message),
+    },
+  );
 
   const removeBook = async (book) => {
     setRemove(null);
@@ -177,6 +195,11 @@ function AdminLibraryScreen() {
                         ]}
                       />
                     </div>
+                    <BookPublishToggle
+                      book={b}
+                      pending={publishingId === b.id}
+                      onToggle={(book, published) => togglePublished.mutate({ book, published })}
+                    />
                     <p className="mt-1 text-xs text-muted">
                       {b.level ? `${b.level} level · ` : ''}
                       {b.semester === 'second' ? 'Second semester' : 'First semester'}

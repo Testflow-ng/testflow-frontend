@@ -129,6 +129,8 @@ export const adminApi = {
     apiClient.post('/api/library/books', payload).then((res) => res.data),
   updateLibraryBook: (id, payload) =>
     apiClient.put(`/api/library/books/${id}`, payload).then((res) => res.data),
+  setLibraryBookPublished: (id, published) =>
+    apiClient.put(`/api/library/books/${id}`, { published }).then((res) => res.data),
   deleteLibraryBook: (id) => apiClient.delete(`/api/library/books/${id}`).then((res) => res.data),
   uploadLibraryBook: (id, file) => {
     const form = new FormData();
