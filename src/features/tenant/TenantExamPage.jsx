@@ -9,7 +9,7 @@ import { formatMoney } from '../../utils/money.js';
 import TenantShell from './TenantShell.jsx';
 import { useTenant } from './TenantContext.js';
 import { tenantApi } from './tenantApi.js';
-import { OFFLINE_MESSAGE, normalizeIntegrity } from './examIntegrity.js';
+import { OFFLINE_MESSAGE, shouldShowStrictRules } from './examIntegrity.js';
 import { useExamIntegrity } from './useExamIntegrity.js';
 import { ExamWatermark, StrictExamRules } from './ExamIntegrity.jsx';
 
@@ -43,10 +43,10 @@ function TenantExamPage() {
       setAttempt(a);
       setAnswers(Object.fromEntries((a.answers ?? []).map((row) => [row.questionId, row.selectedIndex])));
       setLeft(a.remainingSeconds);
-      // Strict exam, fresh sitting: show the rules before any question.
-      // A resumed sitting (answers saved / focus loss already recorded) goes straight in.
-      const fresh = !(a.answers?.length) && !a.integrity?.focusLossCount;
-      setPhase(normalizeIntegrity(a.integrity).strictMode && fresh ? 'rules' : 'sitting');
+      // Strict exam: show the rules before any question, including a paper
+      // resumed after strict mode was switched on. A sitting that already
+      // recorded a focus loss goes straight back in.
+      setPhase(shouldShowStrictRules(a) ? 'rules' : 'sitting');
     } catch (e) {
       const c = e.code;
       if (c === 'PAYMENT_REQUIRED') { setInfo(e.data?.error?.details ?? {}); setPhase('pay'); }

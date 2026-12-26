@@ -7,6 +7,7 @@ import {
   normalizeIntegrity,
   remainingWarnings,
   saveQueuedEvents,
+  shouldShowStrictRules,
   strictExamRules,
   warningMessage,
   watermarkText,
@@ -99,6 +100,13 @@ describe('rules and watermark', () => {
     expect(rules).toContain('Leaving again submits your exam automatically');
     expect(rules).toContain('one attempt');
     expect(rules).toContain('watermarked');
+  });
+  it('rules show on a resumed strict sitting with saved answers', () => {
+    const strict = { integrity: { strictMode: true }, focusLossCount: 0, answers: [{ questionId: 'q1', selectedIndex: 0 }] };
+    expect(shouldShowStrictRules(strict)).toBe(true);
+    expect(shouldShowStrictRules({ ...strict, focusLossCount: 1 })).toBe(false);
+    expect(shouldShowStrictRules({ integrity: { strictMode: false }, focusLossCount: 0 })).toBe(false);
+    expect(shouldShowStrictRules(null)).toBe(false);
   });
   it('watermark joins what is known', () => {
     expect(watermarkText({ name: 'Ada Obi', email: 'ada@example.com', attemptId: 'a1' }))
