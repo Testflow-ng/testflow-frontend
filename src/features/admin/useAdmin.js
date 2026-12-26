@@ -10,6 +10,7 @@ export const useFlags = () => useQuery({ queryKey: key('flags'), queryFn: () => 
 export const useFeedback = (params) => useQuery({ queryKey: key('feedback', params), queryFn: () => adminApi.listFeedback(params), placeholderData: keepPreviousData });
 export const useVerifications = (status) => useQuery({ queryKey: key('verifications', status), queryFn: () => adminApi.listVerifications({ status }) });
 export const useAdminSettings = () => useQuery({ queryKey: key('settings'), queryFn: adminApi.getSettings });
+export const useApiTokens = (enabled) => useQuery({ queryKey: key('api-tokens'), queryFn: adminApi.listApiTokens, enabled, retry: false });
 export const useAdsOverview = () => useQuery({ queryKey: key('ads', 'overview'), queryFn: adminApi.adsOverview, retry: false });
 export const useAdsCampaigns = (params) => useQuery({ queryKey: key('ads', 'campaigns', params), queryFn: () => adminApi.adsCampaigns(params), placeholderData: keepPreviousData });
 export const useAdsPayments = (params) => useQuery({ queryKey: key('ads', 'payments', params), queryFn: () => adminApi.adsPayments(params), placeholderData: keepPreviousData });

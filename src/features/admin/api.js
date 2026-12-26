@@ -111,6 +111,12 @@ export const adminApi = {
   updateHouseAd: (id, payload) => apiClient.patch(`/api/admin/ads/house-ads/${id}`, payload).then((res) => res.data.houseAd),
   deleteHouseAd: (id, payload) => apiClient.delete(`/api/admin/ads/house-ads/${id}`, { data: payload }).then((res) => res.data),
 
+  // API Tokens (Super Admin): scoped tokens for the admin MCP. Create returns
+  // { token, apiToken } where token is the plaintext, shown once; list never does.
+  listApiTokens: () => apiClient.get('/api/admin/api-tokens').then((res) => res.data.tokens ?? []),
+  createApiToken: (payload) => apiClient.post('/api/admin/api-tokens', payload).then((res) => res.data),
+  revokeApiToken: (id) => apiClient.delete(`/api/admin/api-tokens/${id}`).then((res) => res.data),
+
   // Data Retention
   retentionOverview: () => apiClient.get('/api/admin/retention/overview').then((res) => res.data),
   triggerRetentionSweep: () => apiClient.post('/api/admin/retention/sweep').then((res) => res.data.sweep),
