@@ -50,7 +50,7 @@ function isExamDomActive() {
     return true;
   }
   // Active exam question radio options
-  if (document.querySelector('input[type="radio"][name="option"], input[type="radio"][name^="q-"]')) {
+  if (document.querySelector('input[type="radio"][name="option"], input[type="radio"][name^="q-"], input[type="radio"][name^="q"]')) {
     return true;
   }
   // Open dialogs or modals (e.g. submit confirmation, calculator, exit alert)
@@ -129,8 +129,12 @@ function isSafeToReload() {
     // sessionStorage not accessible (e.g. strict security settings)
   }
 
-  // 1. Route check for active exams and live sessions
-  if (isExamOrProtectedPath(window.location.pathname)) {
+  // 1. An exam route with a paper on screen must never reload mid-sitting.
+  //    But an exam route still loading, on the rules screen, or showing a
+  //    completed/error state has no paper to disrupt, and deferring there
+  //    traps the student in a stale precached bundle for the whole sitting
+  //    (the tenant origin's worker can predate a strict-mode deploy).
+  if (isExamOrProtectedPath(window.location.pathname) && isExamDomActive()) {
     return false;
   }
 

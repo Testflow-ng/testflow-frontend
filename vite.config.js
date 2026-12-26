@@ -115,8 +115,8 @@ export default defineConfig({
         // `/r/:token` and `/s/book|note/:token` are server-rendered pages (the Open Graph
         // share links), not app routes: letting the worker answer them would hand a crawler
         // or an installed-PWA user the SPA shell instead of the share page. `/sitemap.xml`
-        // is rewritten to the API. Public course pages (`/library/:slug`) stay app routes.
-        navigateFallbackDenylist: [/^\/api\//, /^\/r\//, /^\/s\//, /^\/sitemap\.xml$/, /^\/ads\.txt$/],
+        // is rewritten to the API. Public course pages (`/library/:slug`) stay app routes. `/exam/:id` is denylisted so an exam link always fetches the current shell from the network: a tenant origin whose worker precached a pre-integrity bundle must never sit a strict exam with stale code, and starting an exam needs the network anyway.
+        navigateFallbackDenylist: [/^\/api\//, /^\/r\//, /^\/s\//, /^\/sitemap\.xml$/, /^\/ads\.txt$/, /^\/exam\//],
         cleanupOutdatedCaches: true,
         skipWaiting: true, // a new deploy replaces the old worker immediately
         clientsClaim: true,
