@@ -43,7 +43,7 @@ function LandingNav({
     ? hasOrg
       ? { to: '/workspace', label: 'Open Workspace' }
       : { to: '/everybody/start', label: 'Launch your CBT' }
-    : { to: '/dashboard', label: 'Dashboard' };
+    : { to: dashboardTo, label: dashboardLabel };
 
   return (
     <div className="nav-shell">

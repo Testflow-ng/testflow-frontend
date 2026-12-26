@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { ArrowRight, BookOpen, Building2, Check, ChevronsUpDown, Plus } from 'lucide-react';
+import { ArrowRight, BookOpen, Building2, Check, ChevronsUpDown } from 'lucide-react';
 import { useDismiss } from './ui/useDismiss.js';
 import { cn } from '../utils/cn.js';
 

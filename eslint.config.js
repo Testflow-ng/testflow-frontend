@@ -24,5 +24,6 @@ export default [
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
     },
   },
-  { files: ['api/**/*.js', 'vite.config.js'], languageOptions: { globals: globals.node } },
+    { files: ['api/**/*.js', 'vite.config.js', 'middleware.js'], languageOptions: { globals: globals.node } },
+  { files: ['public/firebase-messaging-sw.js'], languageOptions: { globals: { ...globals.serviceworker, firebase: 'readonly' } } },
 ];

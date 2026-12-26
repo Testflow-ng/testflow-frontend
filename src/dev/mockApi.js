@@ -40,6 +40,63 @@ const pageBlocks = (b, page) => [
   },
 ];
 
+
+/* Public course shelf, derived from the sample books/notes/subjects so the
+   public page renders in design work with the same shapes as the real API. */
+const publicCourse = (slug) => {
+  const code = slug.replace('-', '').toUpperCase();
+  const subject = mockSubjects.find((s) => s.code === code);
+  const books = mockBooks.filter((b) => b.code === code);
+  if (!subject && !books.length) return null;
+  const materials = books.map((b) => ({
+    id: b.id,
+    title: b.title,
+    type: b.bookType,
+    pages: b.pages,
+    sizeBytes: b.sizeKb * 1024,
+    topics: b.topics,
+    updatedAt: b.updatedAt,
+    access: b.bookType === 'slides' ? 'free' : 'pass',
+    shareUrl: b.bookType === 'slides' ? `${window.location.origin}/s/book/${b.id}` : null,
+  }));
+  // Sample slides plus one locked item, so every access state shows in design work.
+  if (code === 'MTH101') {
+    materials.unshift({
+      id: 'bk_mth101_slides', title: 'Limits and Continuity: Lecture Slides', type: 'slides',
+      pages: 42, sizeBytes: 1_850_000, topics: ['Limits', 'Continuity'],
+      updatedAt: new Date().toISOString(), access: 'free',
+      shareUrl: `${window.location.origin}/s/book/bk_mth101_slides`,
+    });
+    materials.push({
+      id: 'bk_mth101_workbook', title: 'MTH 101 Past Questions Workbook', type: 'textbook',
+      pages: 96, sizeBytes: 2_400_000, topics: ['Past questions'], updatedAt: new Date().toISOString(),
+      access: 'paid', shareUrl: null,
+    });
+  }
+  const notes = mockNotes.filter((n) => n.subjectCode === code).map((n) => ({
+    id: n.id, title: n.title, type: 'notes', pages: n.imageCount, sizeBytes: null,
+    topics: [], updatedAt: n.createdAt, access: 'free',
+    shareUrl: `${window.location.origin}/s/note/${n.id}`,
+  }));
+  const topics = [...new Set(books.flatMap((b) => b.topics))].map((name) => ({ name, count: 0 }));
+  return {
+    course: {
+      code, displayCode: code.replace(/^(\D+)(\d.*)$/, '$1 $2'),
+      title: subject?.title ?? books[0]?.title ?? '', level: subject?.level ?? books[0]?.level ?? null,
+      semester: books[0]?.semester ?? null, department: null,
+    },
+    counts: {
+      slides: materials.filter((m) => m.type === 'slides').length,
+      textbooks: materials.filter((m) => m.type === 'textbook').length,
+      notes: notes.length, questions: subject?.questionCount ?? 0, topics: topics.length,
+    },
+    materials, notes, topics,
+    relatedCourses: mockSubjects.filter((s) => s.code !== code).slice(0, 3)
+      .map((s) => ({ code: s.code, slug: s.code.toLowerCase().replace(/^(\D+)(\d.*)$/, '$1-$2'), title: s.title })),
+    sampleQuestionId: null,
+  };
+};
+
 const routes = [
   ['POST', /^\/api\/auth\/memberships$/, () => ({ user: { ...mockUser, memberships: [{ product: 'student' }, { product: 'everybody' }] } })],
   ['POST', /^\/api\/auth\/switch-product$/, () => ({ user: mockUser })],
@@ -91,6 +148,8 @@ const routes = [
     }),
   ],
   ['GET', /^\/api\/subjects$/, () => ({ subjects: mockSubjects })],
+  ['GET', /^\/api\/public\/library\/courses\/([a-z0-9-]+)$/, (m) => publicCourse(m[1]) ?? { error: 'not_found' }],
+  ['POST', /^\/api\/public\/library\/courses\/([a-z0-9-]+)\/request-material$/, () => ({ ok: true })],
   [
     'POST',
     /^\/api\/subjects\/([^/]+)\/pin$/,

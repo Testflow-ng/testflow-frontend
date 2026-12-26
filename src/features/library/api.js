@@ -23,4 +23,21 @@ export const libraryApi = {
   listNotes: (params) => apiClient.get('/api/library/notes', { params }).then((r) => r.data),
   /** Note detail; the only place image URLs are handed out, short-lived and signed. */
   getNote: (id) => apiClient.get(`/api/library/notes/${id}`).then((r) => r.data),
+
+  /**
+   * Public course shelf for `/library/:courseSlug`. No auth required and no
+   * file URLs or share tokens for paid items: metadata, counts and topics only.
+   * `ref` (whatsapp, copy, native, library) is forwarded for source attribution.
+   */
+  getPublicCourse: (slug, ref) =>
+    apiClient
+      .get(`/api/public/library/courses/${encodeURIComponent(slug)}`, {
+        params: ref ? { ref } : undefined,
+      })
+      .then((r) => r.data),
+  /** Missing-material demand capture for a public course page. */
+  requestMaterial: (slug, body) =>
+    apiClient
+      .post(`/api/public/library/courses/${encodeURIComponent(slug)}/request-material`, body)
+      .then((r) => r.data),
 };

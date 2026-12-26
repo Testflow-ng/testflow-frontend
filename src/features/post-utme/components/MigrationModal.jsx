@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { GraduationCap, Sparkles, CheckCircle2, ChevronRight } from 'lucide-react';
-import { Button, Modal, Card, Alert } from '../../../components/ui/index.js';
+import { Button, Modal, Alert } from '../../../components/ui/index.js';
 import { useAuth } from '../../auth/useAuth.js';
 import { useNavigate } from 'react-router-dom';
 import apiClient from '../../../api/client.js';
@@ -20,7 +20,7 @@ const DEPARTMENTS = [
 ];
 
 function MigrationModal({ open, onOpenChange }) {
-  const { user, refreshUser } = useAuth();
+  const { refreshUser } = useAuth();
   const navigate = useNavigate();
 
   const [department, setDepartment] = useState('');

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { AlertCircle, Calculator, Check, Save } from 'lucide-react';
-import { Button, Modal, Card, Alert } from '../../../components/ui/index.js';
+import { Calculator, Save } from 'lucide-react';
+import { Button, Modal } from '../../../components/ui/index.js';
 import { useAuth } from '../../auth/useAuth.js';
 import apiClient from '../../../api/client.js';
 

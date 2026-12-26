@@ -2,13 +2,16 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { CheckCircle2, CreditCard, Lock } from 'lucide-react';
-import { Banner, Button, Card, Field, Input, ProgressBar, Spinner } from '../../components/ui/index.js';
+import { Banner, Button, Card, Field, Input, ProgressBar, Spinner, useToast } from '../../components/ui/index.js';
 import OptionRow from '../../components/exam/OptionRow.jsx';
 import QuestionCard from '../../components/exam/QuestionCard.jsx';
 import { formatMoney } from '../../utils/money.js';
 import TenantShell from './TenantShell.jsx';
 import { useTenant } from './TenantContext.js';
 import { tenantApi } from './tenantApi.js';
+import { OFFLINE_MESSAGE, normalizeIntegrity } from './examIntegrity.js';
+import { useExamIntegrity } from './useExamIntegrity.js';
+import { ExamWatermark, StrictExamRules } from './ExamIntegrity.jsx';
 
 const LETTERS = 'ABCDEF';
 const clock = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
@@ -18,8 +21,9 @@ function TenantExamPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const qc = useQueryClient();
-  const { hostname } = useTenant();
-  const [phase, setPhase] = useState('starting'); // starting | pay | code | sitting | error
+  const { hostname, user } = useTenant();
+  const toast = useToast();
+  const [phase, setPhase] = useState('starting'); // starting | pay | code | rules | sitting | error
   const [info, setInfo] = useState(null); // payment details or an error message
   const [code, setCode] = useState('');
   const [attempt, setAttempt] = useState(null);
@@ -27,15 +31,22 @@ function TenantExamPage() {
   const [current, setCurrent] = useState(0);
   const [left, setLeft] = useState(0);
   const [busy, setBusy] = useState(false);
+  const [leaving, setLeaving] = useState(false); // submitting on purpose: integrity guards off
+  const [dismissedWarningFor, setDismissedWarningFor] = useState(0);
   const submitted = useRef(false);
+  const fetchedAt = useRef(0);
 
   const start = useCallback(async (accessCode) => {
     try {
       const a = await tenantApi.startExam(id, accessCode ? { accessCode } : {});
+      fetchedAt.current = Date.now();
       setAttempt(a);
       setAnswers(Object.fromEntries((a.answers ?? []).map((row) => [row.questionId, row.selectedIndex])));
       setLeft(a.remainingSeconds);
-      setPhase('sitting');
+      // Strict exam, fresh sitting: show the rules before any question.
+      // A resumed sitting (answers saved / focus loss already recorded) goes straight in.
+      const fresh = !(a.answers?.length) && !a.integrity?.focusLossCount;
+      setPhase(normalizeIntegrity(a.integrity).strictMode && fresh ? 'rules' : 'sitting');
     } catch (e) {
       const c = e.code;
       if (c === 'PAYMENT_REQUIRED') { setInfo(e.data?.error?.details ?? {}); setPhase('pay'); }
@@ -51,20 +62,38 @@ function TenantExamPage() {
   // eslint-disable-next-line react-hooks/set-state-in-effect, react-hooks/exhaustive-deps
   useEffect(() => { start(); }, []);
 
+  const onAutoSubmitted = useCallback(() => {
+    if (!attempt) return;
+    submitted.current = true;
+    setLeaving(true);
+    qc.invalidateQueries({ queryKey: ['tenant', hostname] });
+    toast.warning('Exam submitted automatically', 'You left the exam window too many times, so your saved answers were submitted.');
+    navigate(`/results/${attempt.id}`, { replace: true });
+  }, [attempt, hostname, navigate, qc, toast]);
+
+  const integrity = useExamIntegrity(attempt, {
+    active: phase === 'sitting' && !leaving,
+    onAutoSubmitted,
+    onCopyBlocked: (message) => toast.warning(message),
+  });
+
   const finish = useCallback(async () => {
     if (submitted.current || !attempt) return;
     submitted.current = true;
     setBusy(true);
+    setLeaving(true);
     try {
       await tenantApi.submit(attempt.id);
+      integrity.clearQueue();
       qc.invalidateQueries({ queryKey: ['tenant', hostname] });
       navigate(`/results/${attempt.id}`, { replace: true });
     } catch (e) {
       submitted.current = false;
       setBusy(false);
+      setLeaving(false);
       setInfo(e.message || 'Could not submit. Try again.');
     }
-  }, [attempt, hostname, navigate, qc]);
+  }, [attempt, hostname, navigate, qc, integrity]);
 
   // The server owns the clock; this only counts down what it said was left, and submits at zero.
   const finishRef = useRef(finish);
@@ -151,15 +180,44 @@ function TenantExamPage() {
     );
   }
 
+  if (phase === 'rules') {
+    return (
+      <TenantShell>
+        <StrictExamRules integrity={integrity.integrity} examTitle={attempt.examTitle}>
+          <p className="text-xs text-muted">Your exam timer has already started, so begin when you have read the rules.</p>
+          <Button
+            size="lg"
+            className="w-full"
+            onClick={() => {
+              // The server clock ran while the rules were read; reflect that.
+              setLeft(Math.max(0, attempt.remainingSeconds - Math.floor((Date.now() - fetchedAt.current) / 1000)));
+              setPhase('sitting');
+            }}
+          >
+            I understand, begin exam
+          </Button>
+        </StrictExamRules>
+      </TenantShell>
+    );
+  }
+
   const q = attempt.questions[current];
   const answered = Object.keys(answers).length;
   return (
     <TenantShell>
+      {integrity.strict && <ExamWatermark name={user?.fullName} email={user?.email} attemptId={attempt.id} />}
+      <div {...integrity.containerProps}>
       <div className="mb-5 flex items-center justify-between gap-3">
         <h1 className="truncate font-heading text-lg font-extrabold text-foreground-strong">{attempt.examTitle}</h1>
         <span className={`rounded-full px-3 py-1 font-mono text-sm font-bold ${left < 60 ? 'bg-danger/10 text-danger' : 'bg-surface-strong text-foreground-strong'}`} role="timer" aria-label="Time left">{clock(left)}</span>
       </div>
       <ProgressBar value={answered} max={attempt.totalQuestions} size="sm" tone="accent" className="mb-5" />
+      {integrity.offline && <Banner variant="warning" className="mb-4">{OFFLINE_MESSAGE}</Banner>}
+      {integrity.warning && dismissedWarningFor !== integrity.focusLossCount && (
+        <Banner variant="warning" className="mb-4" onDismiss={() => setDismissedWarningFor(integrity.focusLossCount)}>
+          {integrity.warning}
+        </Banner>
+      )}
       {info && <Banner variant="danger" className="mb-4">{info}</Banner>}
       <QuestionCard number={current + 1} total={attempt.totalQuestions} stem={q.stem}>
         {q.stemImageUrl && <img src={q.stemImageUrl} alt="Picture for this question" className="h-auto max-h-72 w-auto max-w-full rounded-xl object-contain" />}
@@ -174,6 +232,7 @@ function TenantExamPage() {
           : <Button loading={busy} onClick={finish}>Submit exam</Button>}
       </div>
       <p className="mt-4 text-center text-xs text-muted">{answered} of {attempt.totalQuestions} answered</p>
+      </div>
     </TenantShell>
   );
 }

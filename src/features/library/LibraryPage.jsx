@@ -1,9 +1,9 @@
 import AdSlot from '../advertising/AdSlot.jsx';
 import { hasLibraryAccess, useEntitlement } from '../billing/useBilling.js';
 import { useAuth } from '../auth/useAuth.js';
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { AlertTriangle, Bookmark, Search } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { AlertTriangle, Bookmark, Search, Share2 } from 'lucide-react';
 import { Badge, Banner, Button, EmptyState, SearchField, Select, SegmentedControl, Skeleton, useToast } from '../../components/ui/index.js';
 import Screen, { PageHeader } from '../../components/layout/Screen.jsx';
 import { ICON } from '../../components/ui/iconProps.js';
@@ -16,23 +16,12 @@ import BookDetailModal from './components/BookDetailModal.jsx';
 import NoteDetailModal from './components/NoteDetailModal.jsx';
 import ContinueReading from './components/ContinueReading.jsx';
 import { useLibraryShare } from './useLibraryShare.js';
+import ShareDialog from '../../components/share/ShareDialog.jsx';
+import { courseShareCaption, courseShareUrl } from './courseSlug.js';
+import { LEVEL_FILTERS, TYPE_FILTERS, applyLibraryFilters, libraryFiltersFromParams } from './libraryFilters.js';
 
 const PAGE_SIZE = 12;
 
-const TYPE_FILTERS = [
-  { value: 'all', label: 'All' },
-  { value: 'textbook', label: 'Textbooks' },
-  { value: 'slides', label: 'Slides' },
-  { value: 'notes', label: 'Notes' },
-];
-const LEVEL_FILTERS = [
-  { value: '', label: 'All levels' },
-  { value: '100', label: '100 level' },
-  { value: '200', label: '200 level' },
-  { value: '300', label: '300 level' },
-  { value: '400', label: '400 level' },
-  { value: '500', label: '500 level' },
-];
 const headingFor = (typeFilter) =>
   typeFilter === 'notes' ? 'Notes' : typeFilter === 'textbook' ? 'Textbooks' : typeFilter === 'slides' ? 'Slides' : 'All books';
 
@@ -40,14 +29,26 @@ const headingFor = (typeFilter) =>
 function LibraryPage({ isGatedPreview = false }) {
   const navigate = useNavigate();
   const toast = useToast();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initial = libraryFiltersFromParams(searchParams);
 
-  const [draft, setDraft] = useState('');
-  const [query, setQuery] = useState('');
-  const [typeFilter, setTypeFilter] = useState('all');
-  const [levelFilter, setLevelFilter] = useState('');
-  const [subjectFilter, setSubjectFilter] = useState('');
-  const [bookmarksOnly, setBookmarksOnly] = useState(false);
-  const [page, setPage] = useState(1);
+  const [draft, setDraft] = useState(initial.query);
+  const [query, setQuery] = useState(initial.query);
+  const [typeFilter, setTypeFilter] = useState(initial.typeFilter);
+  const [levelFilter, setLevelFilter] = useState(initial.levelFilter);
+  const [subjectFilter, setSubjectFilter] = useState(initial.subjectFilter);
+  const [bookmarksOnly, setBookmarksOnly] = useState(initial.bookmarksOnly);
+  const [page, setPage] = useState(initial.page);
+  const [shareCourseOpen, setShareCourseOpen] = useState(false);
+
+  // Keep the URL in step with the shelf. `preview` (admin gate bypass) and any
+  // other params already present are preserved.
+  useEffect(() => {
+    setSearchParams(
+      (prev) => applyLibraryFilters(prev, { query, typeFilter, levelFilter, subjectFilter, bookmarksOnly, page }),
+      { replace: true },
+    );
+  }, [query, typeFilter, levelFilter, subjectFilter, bookmarksOnly, page, setSearchParams]);
   const [selected, setSelected] = useState(null);
   const [selectedNote, setSelectedNote] = useState(null);
   /* Bookmark state we have just changed, so the card and the dialog agree even
@@ -225,6 +226,16 @@ function LibraryPage({ isGatedPreview = false }) {
           <div className="sm:w-44">
             <Select value={levelFilter} onValueChange={onLevelChange} options={LEVEL_FILTERS} aria-label="Filter by level" />
           </div>
+          {subjectFilter ? (
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setShareCourseOpen(true)}
+              leadingIcon={<Share2 {...ICON} />}
+            >
+              Share {subjectFilter} course
+            </Button>
+          ) : null}
         </div>
       </div>
 
@@ -359,6 +370,14 @@ function LibraryPage({ isGatedPreview = false }) {
         locked={locked}
         onShare={() => selectedNote && shareNote(selectedNote)}
         sharing={sharePending}
+      />
+      <ShareDialog
+        open={shareCourseOpen && Boolean(subjectFilter)}
+        onOpenChange={setShareCourseOpen}
+        title={`Share ${subjectFilter}`}
+        description="Anyone with this link can see the course shelf, no account needed. It is made for class groups."
+        url={subjectFilter ? courseShareUrl(window.location.origin, subjectFilter, 'library') : ''}
+        caption={courseShareCaption({ code: subjectFilter })}
       />
       {/* One quiet slot under the shelf. The reader itself stays ad-free so reading is never interrupted. */}
       <AdSlot placement="library" className="mt-10" />

@@ -86,6 +86,10 @@ function Seo() {
   const { pathname } = useLocation();
 
   useEffect(() => {
+    // Public course pages set their own title, description and canonical from
+    // live course data (PublicCoursePage); the generic noindex default here
+    // must not overwrite them.
+    if (/^\/library\/[^/]+$/.test(pathname)) return;
     const page = PAGES[pathname] || DEFAULT_PAGE;
     const canonicalUrl = `${SITE_URL}${pathname === '/' ? '/' : pathname}`;
     const image = page.image || MAIN_OG_IMAGE;

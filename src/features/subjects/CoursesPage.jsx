@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Settings2 } from 'lucide-react';
 import { Button, SearchField, SegmentedControl } from '../../components/ui/index.js';
 import Screen, { PageHeader } from '../../components/layout/Screen.jsx';
@@ -17,8 +18,12 @@ const FILTERS = [
 ];
 
 function CoursesPage() {
+  // `/courses?subject=MTH101` is where the public course page sends students
+  // to practise: land on that course with its practice setup ready to open.
+  const [searchParams] = useSearchParams();
+  const subjectParam = (searchParams.get('subject') ?? '').toUpperCase().replace(/[\s-]+/g, '');
   const [filter, setFilter] = useState('all');
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(subjectParam);
   const [isSelectionModalOpen, setIsSelectionModalOpen] = useState(false);
 
   return (
@@ -55,7 +60,7 @@ function CoursesPage() {
       </div>
 
       <div className="mt-5" data-tour="course-grid">
-        <SubjectGrid filter={filter} search={search} onOpenSelection={() => setIsSelectionModalOpen(true)} />
+        <SubjectGrid filter={filter} search={search} autoOpenSubject={subjectParam} onOpenSelection={() => setIsSelectionModalOpen(true)} />
       </div>
 
       <CourseSelectionModal open={isSelectionModalOpen} onOpenChange={setIsSelectionModalOpen} />

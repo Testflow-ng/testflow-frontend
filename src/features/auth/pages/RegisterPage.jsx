@@ -6,7 +6,7 @@ import { adsRegisterSchema, everybodyRegisterSchema, registerSchema } from '../s
 import { authApi } from '../api.js';
 import { adsAuthApi } from '../../ads/adsAuthApi.js';
 import { useAuth } from '../useAuth.js';
-import { AUTH_PRODUCTS } from '../paths.js';
+import { AUTH_PRODUCTS, authPathWithNext, postAuthDestination } from '../paths.js';
 import { GoogleButton } from '../../../components/ui/index.js';
 import { googleStartUrl } from '../googleUrl.js';
 import AuthShell from '../ui/AuthShell.jsx';
@@ -70,8 +70,7 @@ function RegisterPage({ product = 'student' }) {
       }
       // Carry the page that sent the visitor here (for example an invite link)
       // through registration. Ads and organisation signups keep their own landing.
-      const from = !isAds && !isEverybody ? location.state?.from : null;
-      const target = from ? `${from.pathname ?? ''}${from.search ?? ''}${from.hash ?? ''}` : cfg.afterRegister;
+      const target = !isAds && !isEverybody ? postAuthDestination(location, cfg.afterRegister) : cfg.afterRegister;
       navigate(target, { replace: true });
     } catch (error) {
       if (error.code === 'EMAIL_TAKEN') {
@@ -114,7 +113,13 @@ function RegisterPage({ product = 'student' }) {
       }
       footer={
         <>
-          Already have an account? <Link to={cfg.login} state={location.state}>Sign in</Link>
+          Already have an account?{' '}
+          <Link
+            to={!isAds && !isEverybody ? authPathWithNext(cfg.login, postAuthDestination(location, '')) : cfg.login}
+            state={location.state}
+          >
+            Sign in
+          </Link>
         </>
       }
     >
@@ -195,7 +200,7 @@ function RegisterPage({ product = 'student' }) {
       </form>
       {product === 'student' && (
         <div className="auth-form" style={{ marginTop: 16 }}>
-          <GoogleButton href={googleStartUrl()} />
+          <GoogleButton href={googleStartUrl(postAuthDestination(location, ''))} />
         </div>
       )}
     </AuthShell>

@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "https://api.testflow.com.ng/api/public/sitemap.xml"
+    },
+    {
       "source": "/r/:path*",
       "destination": "https://api.testflow.com.ng/r/:path*"
     },

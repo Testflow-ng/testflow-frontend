@@ -25,6 +25,24 @@ export const tenantApi = {
   flagQuestion: (questionId, body) => apiClient.post(`/api/v1/public/questions/${questionId}/flag`, body, cfg()).then((r) => r.data),
   startExam: (id, body = {}) => apiClient.post(`/api/v1/public/exams/${id}/start`, body, cfg()).then((r) => r.data.attempt),
   saveAnswer: (attemptId, body) => apiClient.patch(`/api/v1/public/attempts/${attemptId}/answers`, body, cfg()).then((r) => r.data),
+  // Strict-mode focus-loss report. Returns { focusLossCount, maxFocusLoss, action, result? }.
+  // keepalive: pagehide/visibility reports must survive the page going away;
+  // sendBeacon cannot set the tenant/CSRF headers, so use fetch keepalive.
+  reportIntegrityEvent: (attemptId, body, { keepalive = false } = {}) => {
+    const path = `/api/v1/public/attempts/${attemptId}/integrity-events`;
+    if (!keepalive) return apiClient.post(path, body, cfg()).then((r) => r.data);
+    return fetch(`${apiClient.defaults.baseURL}${path}`, {
+      method: 'POST',
+      credentials: 'include',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json', ...cfg().headers },
+      body: JSON.stringify(body),
+    }).then(async (r) => {
+      const data = await r.json().catch(() => null);
+      if (!r.ok) throw { status: r.status, code: data?.error?.code ?? 'INTEGRITY_REPORT_FAILED', message: data?.error?.message ?? 'Could not report exam event.', data };
+      return data;
+    });
+  },
   submit: (attemptId) => apiClient.post(`/api/v1/public/attempts/${attemptId}/submit`, {}, cfg()).then((r) => r.data.result),
   checkout: (examId, idempotencyKey) => apiClient.post(`/api/v1/public/exams/${examId}/checkout`, { idempotencyKey }, cfg()).then((r) => r.data),
   verifyPayment: (reference) => apiClient.get('/api/v1/public/payments/verify', { ...cfg(), params: { reference } }).then((r) => r.data),

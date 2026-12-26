@@ -11,7 +11,7 @@ const fmt = (s) => {
  * Time remaining. Turns amber under `warnAt` seconds and red under `urgentAt`. The visible clock is
  * `aria-hidden`; a polite live region announces only at the thresholds, so it never chatters every second.
  */
-function ExamTimer({ secondsLeft, totalSeconds, warnAt = 300, urgentAt = 60, className }) {
+function ExamTimer({ secondsLeft, warnAt = 300, urgentAt = 60, className }) {
   const urgent = secondsLeft <= urgentAt;
   const warn = secondsLeft <= warnAt;
   const announce = urgent ? 'One minute left' : warn ? `${Math.ceil(secondsLeft / 60)} minutes left` : '';

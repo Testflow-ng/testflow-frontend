@@ -9,7 +9,7 @@ import {
   Sparkles,
   AlertCircle
 } from 'lucide-react';
-import { Card, Button, Badge, Skeleton, Spinner, useToast } from '../../../components/ui/index.js';
+import { Card, Button, Badge, Spinner, useToast } from '../../../components/ui/index.js';
 import { useAuth } from '../../auth/useAuth.js';
 import { cn } from '../../../utils/cn.js';
 import { Link, useNavigate } from 'react-router-dom';

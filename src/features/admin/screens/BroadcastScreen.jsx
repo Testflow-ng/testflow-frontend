@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Send, Bell, Mail, Users, CheckCircle2, History, AlertCircle } from 'lucide-react';
+import { Send, Bell, Mail, History } from 'lucide-react';
 import { Badge, Button, Card, ConfirmDialog, EmptyState, Field, Input, Select, Textarea, useToast } from '../../../components/ui/index.js';
 import Screen, { PageHeader } from '../../../components/layout/Screen.jsx';
 import { api } from '../../../api/client.js';
@@ -30,16 +30,14 @@ function BroadcastScreen() {
   const [announcements, setAnnouncements] = useState([]);
   const [isLoadingHistory, setIsLoadingHistory] = useState(true);
 
-  const loadHistory = async () => {
-    try {
-      const { data } = await api.get('/api/notifications/announcements');
-      setAnnouncements(data.announcements || []);
-    } catch {
-      // Ignore
-    } finally {
-      setIsLoadingHistory(false);
-    }
-  };
+  const loadHistory = () =>
+    api
+      .get('/api/notifications/announcements')
+      .then(({ data }) => setAnnouncements(data.announcements || []))
+      .catch(() => {
+        // History is a nice-to-have; a failure leaves the empty state.
+      })
+      .finally(() => setIsLoadingHistory(false));
 
   useEffect(() => {
     loadHistory();

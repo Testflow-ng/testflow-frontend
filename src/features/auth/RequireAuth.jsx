@@ -1,5 +1,5 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
-import { LOGIN_PATH } from './paths.js';
+import { LOGIN_PATH, authPathWithNext } from './paths.js';
 import { useAuth } from './useAuth.js';
 import PageLoader from '../../components/PageLoader.jsx';
 
@@ -12,7 +12,10 @@ function RequireAuth() {
     return <PageLoader />;
   }
   if (!isAuthenticated) {
-    return <Navigate to={LOGIN_PATH} replace state={{ from: location }} />;
+    // `next` in the URL as well as router state: state is lost on reload or
+    // when the visitor switches to registration, the URL is not.
+    const next = `${location.pathname}${location.search}${location.hash}`;
+    return <Navigate to={authPathWithNext(LOGIN_PATH, next)} replace state={{ from: location }} />;
   }
   return <Outlet />;
 }
