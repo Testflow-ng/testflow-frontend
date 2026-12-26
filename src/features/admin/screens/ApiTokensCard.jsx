@@ -18,8 +18,8 @@ import { fmtDate } from './format.js';
 /*
   API tokens for the admin MCP (POST /mcp on the backend).
 
-  Super admin only: the backend routes are authorize('super_admin'), so a normal
-  admin gets an explanation instead of a form that would only 403. The plaintext
+  Any admin can create their own read + draft token. Publish/write scopes are
+  super-admin only, enforced server-side, so they are hidden for normal admins. The plaintext
   token comes back once, in the create response; only its hash is stored, so it
   lives in local state here until dismissed and is never refetched or listed.
 */
@@ -40,7 +40,7 @@ function ApiTokensCard() {
   const toast = useToast();
   const qc = useQueryClient();
 
-  const { data: tokens, isLoading, error } = useApiTokens(isSuper);
+  const { data: tokens, isLoading, error } = useApiTokens(true);
 
   const [name, setName] = useState('');
   const [expiryDays, setExpiryDays] = useState('90');
@@ -86,7 +86,7 @@ function ApiTokensCard() {
       <div>
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="font-heading text-base font-bold text-foreground-strong">API Tokens</h2>
-          <Badge variant="lavender">Super admin only</Badge>
+          <Badge variant="lavender">{isSuper ? 'Super admin' : 'Read + draft'}</Badge>
         </div>
         <p className="mt-0.5 text-sm text-muted">
           Scoped tokens for the admin MCP, so an agent can read and draft content without your login.
@@ -95,17 +95,6 @@ function ApiTokensCard() {
     </div>
   );
 
-  if (!isSuper) {
-    return (
-      <Card padding="lg" className="space-y-4">
-        {header}
-        <Alert variant="info">
-          API tokens can only be created, listed and revoked by a super admin. Ask a super admin to
-          create one for you, with only the scopes it needs.
-        </Alert>
-      </Card>
-    );
-  }
 
   const toggleScope = (scope, checked) => {
     setScopes((prev) => {
@@ -195,6 +184,7 @@ function ApiTokensCard() {
           </div>
         </fieldset>
 
+        {isSuper && (
         <fieldset className="space-y-3">
           <legend className="text-sm font-medium text-foreground-strong">Write and publish scopes</legend>
           <Alert variant="warning">
@@ -210,6 +200,12 @@ function ApiTokensCard() {
             </p>
           )}
         </fieldset>
+        )}
+        {!isSuper && (
+          <Alert variant="info">
+            Your token gets read and draft scopes only. Publish and write scopes need a super admin.
+          </Alert>
+        )}
 
         {scopes.size === 0 && (
           <p className="text-sm text-danger">Tick at least one scope.</p>

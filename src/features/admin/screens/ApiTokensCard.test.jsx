@@ -38,14 +38,18 @@ describe('ApiTokensCard', () => {
     adminApi.listApiTokens.mockResolvedValue([existingToken]);
   });
 
-  it('explains to a normal admin that a super admin is required, without calling the API', () => {
+  it('lets a normal admin create a read+draft token, hiding publish/write scopes', async () => {
     auth.user = { role: 'admin' };
     render(<ApiTokensCard />);
 
-    expect(screen.getByText(/only be created, listed and revoked by a super admin/i)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /create token/i })).not.toBeInTheDocument();
-    expect(screen.queryByLabelText(/token name/i)).not.toBeInTheDocument();
-    expect(adminApi.listApiTokens).not.toHaveBeenCalled();
+    expect(await screen.findByText('Muse manager')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /create token/i })).toBeInTheDocument();
+    expect(screen.getByLabelText(/token name/i)).toBeInTheDocument();
+    expect(screen.getByText(/read and draft scopes only/i)).toBeInTheDocument();
+    for (const scope of ['subjects:write', 'reviews:write', 'library:publish', 'questions:publish']) {
+      expect(screen.queryByRole('checkbox', { name: new RegExp(scope) })).not.toBeInTheDocument();
+    }
+    expect(adminApi.listApiTokens).toHaveBeenCalled();
   });
 
   it('lists existing tokens with status, prefix and scopes', async () => {
