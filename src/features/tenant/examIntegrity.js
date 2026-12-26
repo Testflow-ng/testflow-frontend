@@ -108,6 +108,14 @@ export function warningMessage({ focusLossCount, maxFocusLoss }, integrity) {
 }
 
 /** Rules shown to the candidate before a strict sitting begins. */
+export function shouldShowStrictRules(attempt) {
+  // Show the rules on any strict sitting that has not recorded a focus loss
+  // yet, even when answers were saved before strict mode was switched on
+  // (the server escalates a resumed paper; the candidate still needs the
+  // rules before continuing under them).
+  return normalizeIntegrity(attempt?.integrity).strictMode && !attempt?.focusLossCount;
+}
+
 export function strictExamRules(integrity) {
   const rules = ['Stay on this tab and keep this window focused until you submit. Switching tabs or apps is recorded.'];
   if (integrity.disableCopy) rules.push('Copying, right-clicking and dragging text or images are disabled.');
