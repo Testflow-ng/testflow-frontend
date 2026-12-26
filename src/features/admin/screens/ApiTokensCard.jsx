@@ -8,7 +8,8 @@ import { ICON, ICON_LG } from '../../../components/ui/iconProps.js';
 import { useAuth } from '../../auth/useAuth.js';
 import { adminApi } from '../api.js';
 import {
-  ALL_API_TOKEN_SCOPES, API_TOKEN_SCOPE_HINTS, DEFAULT_API_TOKEN_SCOPES,
+  ADMIN_API_TOKEN_SCOPES, ALL_API_TOKEN_SCOPES, API_TOKEN_SCOPE_HINTS,
+  DANGEROUS_API_TOKEN_SCOPES, DEFAULT_API_TOKEN_SCOPES,
   ELEVATED_API_TOKEN_SCOPES, PUBLISH_API_TOKEN_SCOPES,
 } from '../apiTokenScopes.js';
 import { useApiTokens } from '../useAdmin.js';
@@ -111,6 +112,8 @@ function ApiTokensCard() {
       ? `Enter a whole number of days between 1 and ${MAX_EXPIRY_DAYS}, or leave blank for no expiry.`
       : null;
   const hasPublishScope = PUBLISH_API_TOKEN_SCOPES.some((scope) => scopes.has(scope));
+  const hasDangerousScope = DANGEROUS_API_TOKEN_SCOPES.some((scope) => scopes.has(scope));
+  const hasAllScopes = ALL_API_TOKEN_SCOPES.every((scope) => scopes.has(scope));
   const ready = name.trim().length > 0 && scopes.size > 0 && !expiryError;
 
   const handleCreate = (e) => {
@@ -175,26 +178,60 @@ function ApiTokensCard() {
         </div>
 
         <fieldset className="space-y-3">
-          <legend className="text-sm font-medium text-foreground-strong">Scopes</legend>
+          <legend className="text-sm font-medium text-foreground-strong">Read and draft scopes</legend>
           <p className="text-xs text-muted">
-            Read and draft scopes are ticked by default. A token can only do what its scopes allow.
+            The original read and draft scopes are ticked by default. Tick the rest only if this
+            token needs them. A token can only do what its scopes allow.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
-            {DEFAULT_API_TOKEN_SCOPES.map(scopeCheckbox)}
+            {ADMIN_API_TOKEN_SCOPES.map(scopeCheckbox)}
           </div>
         </fieldset>
 
         {isSuper && (
         <fieldset className="space-y-3">
-          <legend className="text-sm font-medium text-foreground-strong">Write and publish scopes</legend>
+          <legend className="text-sm font-medium text-foreground-strong">
+            Write, publish, delete and system scopes
+          </legend>
           <Alert variant="warning">
-            Publish scopes let a token make content live for students without human review.
-            Leave them unticked unless you mean it.
+            These scopes let a token change live content, delete data, move money, broadcast to
+            students, or create other tokens without human review. Leave them unticked unless you
+            mean it.
           </Alert>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => setScopes(new Set(ALL_API_TOKEN_SCOPES))}
+            >
+              Select all scopes (full manager)
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              onClick={() => setScopes(new Set(DEFAULT_API_TOKEN_SCOPES))}
+            >
+              Reset to read + draft defaults
+            </Button>
+          </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {ELEVATED_API_TOKEN_SCOPES.map(scopeCheckbox)}
           </div>
-          {hasPublishScope && (
+          {hasAllScopes && (
+            <p className="text-sm font-semibold text-danger">
+              Full manager token: every scope is ticked, including delete, billing and token
+              creation. Only give this to an agent you fully trust.
+            </p>
+          )}
+          {!hasAllScopes && hasDangerousScope && (
+            <p className="text-sm font-semibold text-danger">
+              This token will be able to delete data, move money, or create tokens. Double-check
+              that is what you want before creating it.
+            </p>
+          )}
+          {!hasDangerousScope && hasPublishScope && (
             <p className="text-sm font-semibold text-danger">
               This token will be able to publish. Double-check that is what you want before creating it.
             </p>
@@ -260,7 +297,13 @@ function ApiTokensCard() {
                     {(token.scopes ?? []).map((scope) => (
                       <Badge
                         key={scope}
-                        variant={PUBLISH_API_TOKEN_SCOPES.includes(scope) ? 'warning' : 'outline'}
+                        variant={
+                          DANGEROUS_API_TOKEN_SCOPES.includes(scope)
+                            ? 'danger'
+                            : ELEVATED_API_TOKEN_SCOPES.includes(scope)
+                              ? 'warning'
+                              : 'outline'
+                        }
                       >
                         {scope}
                       </Badge>
