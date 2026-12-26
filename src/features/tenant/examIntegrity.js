@@ -33,7 +33,7 @@ export function normalizeIntegrity(raw) {
     strictMode,
     // Under strict mode copying is off unless the exam explicitly allows it.
     disableCopy: strictMode && raw.disableCopy !== false,
-    maxFocusLoss: Number.isFinite(max) && max > 0 ? Math.floor(max) : null,
+    maxFocusLoss: Number.isFinite(max) && max >= 0 ? Math.floor(max) : null,
     focusLossAction: raw.focusLossAction === 'auto_submit' ? 'auto_submit' : 'warn',
     singleAttempt: raw.singleAttempt === true,
     allowRetakes: raw.allowRetakes !== false,
@@ -68,7 +68,7 @@ export function integrityReducer(state, event) {
       return {
         ...state,
         focusLossCount: Number.isFinite(count) ? count : state.focusLossCount,
-        maxFocusLoss: Number.isFinite(max) && max > 0 ? max : state.maxFocusLoss,
+        maxFocusLoss: Number.isFinite(max) && max >= 0 ? max : state.maxFocusLoss,
         action: ['warning', 'auto_submitted'].includes(r.action) ? r.action : state.action,
       };
     }
@@ -102,8 +102,9 @@ export function warningMessage({ focusLossCount, maxFocusLoss }, integrity) {
   if (integrity.focusLossAction !== 'auto_submit' || left == null) {
     return `${base} Stay on this tab until you submit.`;
   }
-  if (left === 0) return `${base} Your exam will be submitted automatically.`;
-  return `${base} ${left} more ${left === 1 ? 'time' : 'times'} and your exam will be submitted automatically.`;
+  // maxFocusLoss losses are tolerated; the next one after that submits.
+  const leavesUntilSubmit = left + 1;
+  return `${base} Leaving ${leavesUntilSubmit} more ${leavesUntilSubmit === 1 ? 'time' : 'times'} will submit your exam automatically.`;
 }
 
 /** Rules shown to the candidate before a strict sitting begins. */
@@ -113,7 +114,7 @@ export function strictExamRules(integrity) {
   if (integrity.maxFocusLoss != null) {
     rules.push(
       integrity.focusLossAction === 'auto_submit'
-        ? `Leaving the exam window ${integrity.maxFocusLoss} ${integrity.maxFocusLoss === 1 ? 'time' : 'times'} submits your exam automatically with the answers saved so far.`
+        ? `You may leave the exam window ${integrity.maxFocusLoss} ${integrity.maxFocusLoss === 1 ? 'time' : 'times'} with a warning. Leaving again submits your exam automatically with the answers saved so far.`
         : `Leaving the exam window is recorded and reported to the exam organiser (limit ${integrity.maxFocusLoss}).`,
     );
   }

@@ -16,6 +16,7 @@ import { useBankQuestions, useDomains, useExam, useExamQuestions, useExamResults
 import { ImportModal, QuestionModal } from '../QuestionModals.jsx';
 import { BLANK_QUESTION } from '../questionDefaults.js';
 import { fmtDate } from '../../admin/screens/format.js';
+import { integritySettings } from '../examIntegritySettings.js';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const pullEmails = (text) => [...new Set(text.split(/[\s,;]+/).map((x) => x.trim().toLowerCase()).filter((x) => EMAIL.test(x)))];
@@ -72,7 +73,7 @@ function Detail({ exam }) {
       <header className="mt-3 flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           <h1 className="font-heading text-[1.75rem] font-extrabold leading-tight tracking-tight text-foreground-strong">{exam.title}</h1>
-          <div className="mt-2 flex flex-wrap items-center gap-2"><StatusBadge status={live ? 'published' : 'draft'} /><Badge variant={exam.mode === 'live' ? 'lavender' : 'outline'}>{exam.mode === 'live' ? 'Live CBT' : 'Anytime'}</Badge><Badge variant={exam.priceMinor ? 'lime' : 'outline'}>{exam.priceMinor ? formatMoney(exam.priceMinor) : 'Free'}</Badge></div>
+          <div className="mt-2 flex flex-wrap items-center gap-2"><StatusBadge status={live ? 'published' : 'draft'} /><Badge variant={exam.mode === 'live' ? 'lavender' : 'outline'}>{exam.mode === 'live' ? 'Live CBT' : 'Anytime'}</Badge><Badge variant={exam.priceMinor ? 'lime' : 'outline'}>{exam.priceMinor ? formatMoney(exam.priceMinor) : 'Free'}</Badge>{exam.integrity?.strictMode && <Badge variant="lavender">Strict mode</Badge>}</div>
         </div>
         <Button size="lg" variant={live ? 'outline' : 'primary'} loading={publish.isPending} disabled={!live && !ready} onClick={() => publish.mutate(!live)}>{live ? 'Take it down' : 'Make it live'}</Button>
       </header>
@@ -261,10 +262,13 @@ function RulesTab({ exam, paidNeedsPayout, canLive, canCharge }) {
     attemptsAllowed: 1,
     paymentPolicy: 'per_session',
     ...exam,
+    integrity: integritySettings(exam.integrity),
   };
   const [f, setF] = useState(baseDefaults);
   const dirty = JSON.stringify(f) !== JSON.stringify(baseDefaults);
   const set = (patch) => setF((x) => ({ ...x, ...patch }));
+  const integrity = f.integrity;
+  const setIntegrity = (patch) => setF((x) => ({ ...x, integrity: { ...x.integrity, ...patch } }));
   const save = useWsMutation((id, body) => wsApi.saveExam(id, body), {
     onSuccess: () => toast.success('Rules saved'),
     onError: (e) => toast.error('Could not save', e.message),
@@ -503,6 +507,47 @@ function RulesTab({ exam, paidNeedsPayout, canLive, canCharge }) {
           <Field label="Secret Access Code" hint="Give this code to the students you want to permit.">
             <Input value={f.accessCode ?? ''} onChange={(e) => set({ accessCode: e.target.value })} placeholder="e.g. EXAM-2026" />
           </Field>
+        )}
+      </SectionBlock>
+
+
+      {/* Exam integrity: strict sitting rules, available on every plan */}
+      <SectionBlock icon={ShieldCheck} title="Exam Integrity" subtitle="Strict sitting rules for mocks. Available on every plan, switched on per exam.">
+        <div className="flex items-center justify-between gap-4 rounded-xl border border-border/70 p-4">
+          <div>
+            <p className="text-sm font-semibold text-foreground-strong">Strict mode</p>
+            <p className="text-xs text-muted">Students see the rules before starting, their name is watermarked on the paper, and leaving the exam window is recorded.</p>
+          </div>
+          <Switch checked={integrity.strictMode} onCheckedChange={(v) => setIntegrity({ strictMode: v })} aria-label="Strict mode" />
+        </div>
+        {integrity.strictMode && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between gap-4 rounded-xl border border-border/70 p-4">
+              <div>
+                <p className="text-sm font-semibold text-foreground-strong">Block copying</p>
+                <p className="text-xs text-muted">Disable text selection, right-click, copy, cut and drag during the sitting.</p>
+              </div>
+              <Switch checked={integrity.disableCopy} onCheckedChange={(v) => setIntegrity({ disableCopy: v })} aria-label="Block copying" />
+            </div>
+            <div className="flex items-center justify-between gap-4 rounded-xl border border-border/70 p-4">
+              <div>
+                <p className="text-sm font-semibold text-foreground-strong">Single attempt lock</p>
+                <p className="text-xs text-muted">One sitting only, whatever the attempts setting says. A retake needs your grant from Results.</p>
+              </div>
+              <Switch checked={integrity.singleAttempt} onCheckedChange={(v) => setIntegrity({ singleAttempt: v })} aria-label="Single attempt lock" />
+            </div>
+            <Field label="Focus losses allowed before action" hint="Tab switches or leaving the window. 3 means three warnings, action on the fourth.">
+              <Input type="number" min="0" max="20" value={integrity.maxFocusLoss} onChange={(e) => setIntegrity({ maxFocusLoss: Math.min(20, Math.max(0, Math.trunc(Number(e.target.value) || 0))) })} />
+            </Field>
+            <div>
+              <p className="mb-2 text-sm font-semibold text-foreground-strong">When the limit is passed</p>
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                <ChoiceCard badge="RECOMMENDED" title="Auto-submit" description="The paper is submitted automatically with the answers saved so far." selected={integrity.focusLossAction === 'auto_submit'} onClick={() => setIntegrity({ focusLossAction: 'auto_submit' })} />
+                <ChoiceCard badge="LENIENT" title="Warn only" description="Keep warning and recording, but let the student finish." selected={integrity.focusLossAction === 'warn'} onClick={() => setIntegrity({ focusLossAction: 'warn' })} />
+              </div>
+            </div>
+            <p className="rounded-xl bg-[var(--brand-lavender)] p-3 text-sm text-foreground">Screenshots cannot be fully blocked in a browser. The watermark with the student name, email and attempt reference makes a leaked screenshot traceable.</p>
+          </div>
         )}
       </SectionBlock>
 
