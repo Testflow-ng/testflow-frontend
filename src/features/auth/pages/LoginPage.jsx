@@ -5,7 +5,7 @@ import { zodResolver } from '../../../utils/zodResolver.js';
 import { loginSchema } from '../schemas.js';
 import { useAuth } from '../useAuth.js';
 import { adsAuthApi } from '../../ads/adsAuthApi.js';
-import { AUTH_PRODUCTS } from '../paths.js';
+import { AUTH_PRODUCTS, authPathWithNext, postAuthDestination } from '../paths.js';
 import { GoogleButton } from '../../../components/ui/index.js';
 import { googleStartUrl } from '../googleUrl.js';
 import AuthShell from '../ui/AuthShell.jsx';
@@ -18,7 +18,7 @@ function LoginPage({ product = 'student' }) {
   const navigate = useNavigate();
   const location = useLocation();
   const [formError, setFormError] = useState(null);
-  const [sessionNotice, setSessionNotice] = useState(() => {
+  const [sessionNotice] = useState(() => {
     if (typeof window !== 'undefined' && sessionStorage.getItem('session_expired')) {
       sessionStorage.removeItem('session_expired');
       return 'Your session has expired due to inactivity. Please sign in again.';
@@ -32,7 +32,7 @@ function LoginPage({ product = 'student' }) {
     formState: { errors, isSubmitting },
   } = useForm({ resolver: zodResolver(loginSchema), defaultValues: { email: '', password: '' } });
 
-  const from = location.state?.from?.pathname ?? cfg.afterLogin;
+  const from = product === 'student' ? postAuthDestination(location, cfg.afterLogin) : cfg.afterLogin;
 
   const onSubmit = async (values) => {
     setFormError(null);
@@ -70,7 +70,7 @@ function LoginPage({ product = 'student' }) {
       footer={
         <>
           {product === 'ads' ? 'New advertiser?' : product === 'everybody' ? 'New here?' : 'No account yet?'}{' '}
-          <Link to={cfg.register} state={location.state}>
+          <Link to={product === 'student' ? authPathWithNext(cfg.register, from === cfg.afterLogin ? '' : from) : cfg.register} state={location.state}>
             {product === 'ads' ? 'Create an advertiser account' : product === 'everybody' ? 'Create your platform' : 'Create one'}
           </Link>
         </>
@@ -117,7 +117,7 @@ function LoginPage({ product = 'student' }) {
       </form>
       {product === 'student' && (
         <div className="auth-form" style={{ marginTop: 16 }}>
-          <GoogleButton href={googleStartUrl()} />
+          <GoogleButton href={googleStartUrl(from === cfg.afterLogin ? '' : from)} />
         </div>
       )}
     </AuthShell>

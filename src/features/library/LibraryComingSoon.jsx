@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, Sparkles, GraduationCap, Eye } from 'lucide-react';
+import { Sparkles, GraduationCap, Eye } from 'lucide-react';
 import { Badge, Button, Card, Reveal } from '../../components/ui/index.js';
 import Mascot from '../../components/brand/Mascot.jsx';
 import Screen, { PageHeader } from '../../components/layout/Screen.jsx';

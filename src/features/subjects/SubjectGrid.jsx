@@ -7,11 +7,27 @@ import ExamCountdown from '../exam/ExamCountdown.jsx';
 import { useSubjects } from './useSubjects.js';
 import SubjectCard from './SubjectCard.jsx';
 
-function SubjectGrid({ filter = 'all', search = '', onOpenSelection }) {
+function SubjectGrid({ filter = 'all', search = '', autoOpenSubject = '', onOpenSelection }) {
   const { user } = useAuth();
   const { data: subjects, isLoading, isError, error } = useSubjects();
   const { start, isStarting, error: startError, pending, enter } = useStartExam();
   const [selected, setSelected] = useState(null);
+  const [autoDismissed, setAutoDismissed] = useState(false);
+
+  // Arriving from a public course page (`?subject=MTH101`): that course's
+  // practice setup opens as soon as the subject list lands. Derived, not an
+  // effect, and closing it does not reopen it.
+  const autoMatch =
+    autoOpenSubject && !autoDismissed
+      ? subjects?.find(
+          (s) => s.code?.toUpperCase().replace(/[\s-]+/g, '') === autoOpenSubject && (s.questionCount ?? 0) > 0,
+        )
+      : null;
+  const openSubject = selected ?? autoMatch ?? null;
+  const closeSubject = () => {
+    setSelected(null);
+    setAutoDismissed(true);
+  };
 
   if (isLoading) {
     // Skeletons match the real card's height so the layout doesn't jump when
@@ -39,8 +55,9 @@ function SubjectGrid({ filter = 'all', search = '', onOpenSelection }) {
       })
       .filter((s) => {
         if (!query) return true;
+        const compactQuery = query.replace(/[\s-]+/g, '');
         return (
-          s.code?.toLowerCase().includes(query) ||
+          s.code?.toLowerCase().replace(/[\s-]+/g, '').includes(compactQuery) ||
           s.title?.toLowerCase().includes(query)
         );
       }) || [];
@@ -86,12 +103,12 @@ function SubjectGrid({ filter = 'all', search = '', onOpenSelection }) {
 
       {/* The dialog closes the moment a session exists, so the countdown is
           not layered over a sheet that is still on screen behind it. */}
-      {selected && !pending && (
+      {openSubject && !pending && (
         <ExamStartDialog
-          subject={selected}
+          subject={openSubject}
           isStarting={isStarting}
-          onClose={() => setSelected(null)}
-          onConfirm={(config) => start(selected.code, config)}
+          onClose={closeSubject}
+          onConfirm={(config) => start(openSubject.code, config)}
         />
       )}
 

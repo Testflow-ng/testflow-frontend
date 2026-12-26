@@ -84,7 +84,7 @@ import PublicQuestionPage from '../features/public-questions/pages/PublicQuestio
 
 const uiKit = async () => ({ Component: (await import('../features/ui-kit/UiKitPage.jsx')).default });
 
-export const router = createBrowserRouter([
+export const routes = [
   {
     // Replaces React Router's default error element, which renders a raw
     // stack trace on a blank white page.
@@ -102,6 +102,14 @@ export const router = createBrowserRouter([
       { path: 'terms', element: <TermsPage /> },
       { path: 'help', element: <HelpCenterPage /> },
       { path: 'question/:id', element: <PublicQuestionPage /> },
+      // Public course shelf, outside RequireAuth: the page class WhatsApp groups link to.
+      // Lazy so it stays light on phones. `/library/:id/read` below is more specific, so
+      // React Router still sends reader URLs to the authenticated reader, never here.
+      {
+        path: 'library/:courseSlug',
+        lazy: async () => ({ Component: (await import('../features/library/PublicCoursePage.jsx')).default }),
+        HydrateFallback: PageLoader,
+      },
       { path: 'coming-soon', element: <Navigate to="/register" replace /> },
       // The link in an organisation's invitation email. It handles signed-out visitors itself.
       { path: 'invitations/accept', element: <AcceptInvitePage /> },
@@ -262,4 +270,6 @@ export const router = createBrowserRouter([
       { path: '*', element: <NotFoundPage /> },
     ],
   },
-]);
+];
+
+export const router = createBrowserRouter(routes);
