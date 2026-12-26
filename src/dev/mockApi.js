@@ -56,7 +56,7 @@ const publicCourse = (slug) => {
     sizeBytes: b.sizeKb * 1024,
     topics: b.topics,
     updatedAt: b.updatedAt,
-    access: b.bookType === 'slides' ? 'free' : 'pass',
+    access: 'free',
     shareUrl: b.bookType === 'slides' ? `${window.location.origin}/s/book/${b.id}` : null,
   }));
   // Sample slides plus one locked item, so every access state shows in design work.
@@ -148,6 +148,7 @@ const routes = [
     }),
   ],
   ['GET', /^\/api\/subjects$/, () => ({ subjects: mockSubjects })],
+  ['GET', /^\/api\/public\/config$/, () => ({ isLibraryOpen: true, isPostUtmeActive: true })],
   ['GET', /^\/api\/public\/library\/courses\/([a-z0-9-]+)$/, (m) => publicCourse(m[1]) ?? { error: 'not_found' }],
   ['POST', /^\/api\/public\/library\/courses\/([a-z0-9-]+)\/request-material$/, () => ({ ok: true })],
   [

@@ -46,8 +46,7 @@ const SITE_URL = 'https://www.testflow.com.ng';
 
 const ACCESS_META = {
   free: { label: 'Free to read', variant: 'success' },
-  pass: { label: 'Student Pass', variant: 'lavender' },
-  paid: { label: 'Locked', variant: 'warning' },
+  paid: { label: 'In Library', variant: 'lavender' },
 };
 
 const TYPE_META = {
@@ -79,7 +78,7 @@ const cleanRef = (value) => (/^[a-z][a-z-]{0,31}$/.test(value ?? '') ? value : n
  * Public course shelf at `/library/:courseSlug`, outside RequireAuth.
  *
  * This is the page a class WhatsApp group links to: counts, slides first,
- * then textbooks and notes, honest free/pass/locked labels, a practise call
+ * then textbooks and notes, clear access labels, a practise call
  * to action that preserves the course through signup, and request capture
  * when the shelf is empty. Crawlers never see this component; middleware.js
  * serves them the backend OG page instead.
@@ -501,6 +500,9 @@ function MaterialCard({ item, isAuthenticated, slug }) {
   const access = ACCESS_META[item.access] ?? ACCESS_META.paid;
   const type = TYPE_META[item.type] ?? TYPE_META.material;
   const TypeIcon = type.Icon;
+  const filters = new URLSearchParams({ subject: displayCodeFromSlug(slug).replace(' ', '') });
+  if (item.type === 'notes') filters.set('type', 'notes');
+  const libraryHref = `/library?${filters}`;
   const details = [
     item.pages ? `${item.pages} ${item.pages === 1 ? 'page' : 'pages'}` : null,
     formatBytes(item.sizeBytes),
@@ -554,26 +556,14 @@ function MaterialCard({ item, isAuthenticated, slug }) {
 
         <div aria-hidden="true" className="min-h-5 flex-1" />
         <div className="flex flex-wrap gap-2 border-t border-border pt-4">
-          {item.access === 'paid' ? (
-            <Link
-              to={isAuthenticated ? '/billing' : authPathWithNext(REGISTER_PATH, coursePath(slug))}
-              className={buttonClasses({ variant: 'outline', size: 'sm' })}
-            >
-              <Lock {...ICON} />
-              Unlock with Student Pass
-            </Link>
-          ) : item.shareUrl ? (
+          {item.shareUrl ? (
             <a href={item.shareUrl} className={buttonClasses({ variant: 'outline', size: 'sm' })}>
               <BookOpen {...ICON} />
               Read
             </a>
           ) : (
             <Link
-              to={
-                isAuthenticated
-                  ? `/library?subject=${encodeURIComponent(displayCodeFromSlug(slug).replace(' ', ''))}`
-                  : authPathWithNext(LOGIN_PATH, coursePath(slug))
-              }
+              to={isAuthenticated ? libraryHref : authPathWithNext(LOGIN_PATH, libraryHref)}
               className={buttonClasses({ variant: 'outline', size: 'sm' })}
             >
               <BookOpen {...ICON} />
@@ -586,9 +576,6 @@ function MaterialCard({ item, isAuthenticated, slug }) {
             </Button>
           ) : null}
         </div>
-        {item.access === 'pass' ? (
-          <p className="mt-2 text-xs text-muted">Reading is free with a link; downloads need the Student Pass.</p>
-        ) : null}
       </Card>
     </li>
   );

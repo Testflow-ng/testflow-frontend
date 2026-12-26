@@ -10,6 +10,7 @@ import { libraryApi } from './api.js';
 vi.mock('./api.js', () => ({
   libraryApi: { getPublicCourse: vi.fn(), requestMaterial: vi.fn() },
 }));
+vi.mock('./flags.js', () => ({ useLibraryGated: () => false }));
 vi.mock('../auth/useAuth.js', () => ({
   useAuth: () => ({ isAuthenticated: false, isLoading: false, user: null }),
 }));
@@ -91,9 +92,11 @@ describe('PublicCoursePage', () => {
 
     const titles = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
     expect(titles.indexOf('Limits slides')).toBeLessThan(titles.indexOf('Elementary Mathematics I'));
-    expect(screen.getAllByText('Free to read')).toHaveLength(2);
-    expect(screen.getByText('Student Pass')).toBeInTheDocument();
-    expect(screen.getByText('Locked')).toBeInTheDocument();
+    expect(screen.getAllByText('Free to read')).toHaveLength(3);
+    expect(screen.getByText('In Library')).toBeInTheDocument();
+    expect(screen.queryByText(/Student Pass/i)).not.toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Open in library' }).map((link) => link.getAttribute('href')))
+      .toContain('/login?next=%2Flibrary%3Fsubject%3DMTH101%26type%3Dnotes');
 
     const practise = screen.getByRole('link', {
       name: /Practise MTH 101 questions/,

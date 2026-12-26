@@ -1,6 +1,4 @@
 import AdSlot from '../advertising/AdSlot.jsx';
-import { hasLibraryAccess, useEntitlement } from '../billing/useBilling.js';
-import { useAuth } from '../auth/useAuth.js';
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { AlertTriangle, Bookmark, Search, Share2 } from 'lucide-react';
@@ -83,10 +81,7 @@ function LibraryPage({ isGatedPreview = false }) {
   const { data: reading } = useReading();
   const setBookmark = useSetBookmark();
   const download = useDownloadBook();
-  const { data: held } = useEntitlement();
-  const { user } = useAuth();
   const { shareBook, shareNote, pending: sharePending } = useLibraryShare();
-  const locked = !hasLibraryAccess(held, user);
 
   const books = data?.books ?? [];
   const notes = notesData?.notes ?? [];
@@ -361,13 +356,11 @@ function LibraryPage({ isGatedPreview = false }) {
         bookmarkBusy={setBookmark.isPending}
         downloading={download.isPending}
         sharing={sharePending}
-        locked={locked}
       />
       <NoteDetailModal
         note={selectedNote}
         open={Boolean(selectedNote)}
         onOpenChange={(next) => !next && setSelectedNote(null)}
-        locked={locked}
         onShare={() => selectedNote && shareNote(selectedNote)}
         sharing={sharePending}
       />

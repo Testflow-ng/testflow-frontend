@@ -19,7 +19,6 @@ vi.mock('./useBilling.js', () => ({
   useProducts: vi.fn(),
   useEntitlement: vi.fn(),
   usePurchases: vi.fn(),
-  hasLibraryAccess: vi.fn(() => true),
   hasAiEarlyAccess: vi.fn(() => false),
   hasCustomCbtAccess: vi.fn(() => false),
 }));

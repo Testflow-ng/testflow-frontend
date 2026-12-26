@@ -1,5 +1,4 @@
-import { Link } from 'react-router-dom';
-import { Bookmark, BookOpen, Download, Lock, Share2 } from 'lucide-react';
+import { Bookmark, BookOpen, Download, Share2 } from 'lucide-react';
 import { Badge, Button, IconButton, KeyValueList, Modal, ProgressBar } from '../../../components/ui/index.js';
 import { ICON } from '../../../components/ui/iconProps.js';
 import Book from '../../../components/data/Book.jsx';
@@ -26,12 +25,11 @@ function BookDetailModal({
   bookmarkBusy = false,
   downloading = false,
   sharing = false,
-  locked = false,
 }) {
   if (!book) return null;
 
   const finished = progress?.percent >= 100;
-  const shareable = (book.visibility ?? 'all_students') !== 'paid';
+  const shareable = book.visibility !== 'paid' && !(Number(book.priceMinor) > 0);
 
   return (
     <Modal
@@ -44,13 +42,9 @@ function BookDetailModal({
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
             Cancel
           </Button>
-          {locked ? (
-            <Link to="/billing"><Button leadingIcon={<Lock {...ICON} />}>Get a pass to read</Button></Link>
-          ) : (
-            <Button onClick={onRead} leadingIcon={<BookOpen {...ICON} />}>
-              {finished ? 'Read again' : progress ? 'Continue reading' : 'Read'}
-            </Button>
-          )}
+          <Button onClick={onRead} leadingIcon={<BookOpen {...ICON} />}>
+            {finished ? 'Read again' : progress ? 'Continue reading' : 'Read'}
+          </Button>
         </>
       }
     >
@@ -73,9 +67,9 @@ function BookDetailModal({
               aria-label={`Download ${book.code}`}
               title="Download"
               onClick={onDownload}
-              disabled={downloading || locked}
+              disabled={downloading}
             >
-              {locked ? <Lock {...ICON} /> : <Download {...ICON} />}
+              <Download {...ICON} />
             </IconButton>
             <IconButton
               aria-label={book.bookmarked ? `Remove bookmark for ${book.code}` : `Bookmark ${book.code}`}

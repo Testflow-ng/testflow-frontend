@@ -33,8 +33,8 @@ Set `VITE_API_URL` in `.env.development` to the API origin. Production deploymen
 
 ```env
 VITE_API_URL=http://localhost:5001
-# Optional. Unset or false opens the student library to all students;
-# true re-gates it ("Adding books"). Public course pages work either way.
+# Optional. Unset or false respects the backend's isLibraryOpen setting.
+# true shows "Adding books". Public course pages work either way.
 VITE_LIBRARY_GATED=false
 ```
 

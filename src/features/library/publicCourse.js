@@ -8,8 +8,7 @@ import { courseCodeFromSlug, courseSlugFromCode, displayCodeFromSlug, normalizeC
  * but this page is the first thing a WhatsApp visitor sees, so a missing or
  * renamed field must degrade to an honest empty state, never a crash. Every
  * list is coerced to an array, every count to a non-negative number, and
- * material access to one of free | pass | paid (unknown means locked: showing
- * a locked label on a free file is recoverable, the reverse is not).
+ * material access to free or paid (metadata only on the public page).
  */
 
 const toCount = (value) => {
@@ -19,14 +18,11 @@ const toCount = (value) => {
 
 const toArray = (value) => (Array.isArray(value) ? value : []);
 
-const ACCESS = new Set(['free', 'pass', 'paid']);
+const OPEN_ACCESS = new Set(['free', 'account', 'pass', 'student-pass', 'pass-holder']);
 
 export function normalizeAccess(value) {
-  const access = String(value ?? '').trim().toLowerCase();
-  if (ACCESS.has(access)) return access;
-  if (access === 'locked' || access === 'premium') return 'paid';
-  if (access === 'student-pass' || access === 'pass-holder') return 'pass';
-  return 'paid';
+  const tier = typeof value === 'object' ? value?.tier ?? value?.read : value;
+  return OPEN_ACCESS.has(String(tier ?? '').trim().toLowerCase()) ? 'free' : 'paid';
 }
 
 /** Slides first, then textbooks, then everything else: slides are what students share. */
@@ -44,6 +40,9 @@ export function normalizeMaterial(material, fallbackType) {
   if (!material || typeof material !== 'object') return null;
   const title = String(material.title ?? material.name ?? '').trim();
   if (!title) return null;
+  const access = material.visibility === 'paid' || Number(material.priceMinor) > 0
+    ? 'paid'
+    : normalizeAccess(material.access);
   return {
     id: String(material.id ?? material._id ?? title),
     title,
@@ -52,10 +51,9 @@ export function normalizeMaterial(material, fallbackType) {
     sizeBytes: toCount(material.sizeBytes ?? material.fileSizeBytes) || null,
     topics: toArray(material.topics).map((t) => String(t?.name ?? t ?? '').trim()).filter(Boolean),
     updatedAt: material.updatedAt ?? material.createdAt ?? null,
-    access: normalizeAccess(material.access),
-    // Only ever a server-minted public link. Paid items must not carry one;
-    // if the backend sends one anyway for a paid item, drop it here.
-    shareUrl: normalizeAccess(material.access) === 'paid' ? null : (material.shareUrl ?? null),
+    access,
+    // Only ever a server-minted public link; account-only materials cannot carry one.
+    shareUrl: access === 'paid' ? null : (material.shareUrl ?? null),
     color: material.color ?? null,
   };
 }
@@ -74,11 +72,18 @@ export function normalizePublicCourse(raw, requestedSlug) {
   const course = data.course ?? data.subject ?? {};
   const code = String(course.code ?? courseCodeFromSlug(slug)).toUpperCase();
 
+  const grouped = data.materials && !Array.isArray(data.materials) ? data.materials : null;
   const materials = sortMaterials(
-    toArray(data.materials ?? data.books).map((m) => normalizeMaterial(m)).filter(Boolean),
+    (grouped
+      ? [
+          ...toArray(grouped.slides).map((m) => normalizeMaterial(m, 'slides')),
+          ...toArray(grouped.textbooks).map((m) => normalizeMaterial(m, 'textbook')),
+        ]
+      : toArray(data.materials ?? data.books).map((m) => normalizeMaterial(m))
+    ).filter(Boolean),
   );
   const notes = sortMaterials(
-    toArray(data.notes).map((m) => normalizeMaterial(m, 'notes')).filter(Boolean),
+    toArray(grouped?.notes ?? data.notes).map((m) => normalizeMaterial(m, 'notes')).filter(Boolean),
   );
 
   const counts = data.counts ?? {};

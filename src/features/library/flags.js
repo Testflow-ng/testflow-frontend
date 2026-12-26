@@ -4,9 +4,8 @@ import apiClient from '../../api/client.js';
 /**
  * Student library gate.
  * - Open (default, Daniel 2026-12-26): every student can use the shelf.
- *   Slides and notes read free, downloads keep the Student Pass gate, and
- *   paid books stay paid. Those access rules live in the backend
- *   (`src/config/libraryAccess.js`), not here.
+ *   Reading and downloading published materials only requires a session.
+ *   Material access is enforced by the backend, not this shelf toggle.
  * - Gated: students see the "Adding books" state; admins (or ?preview=1)
  *   can still view and test the shelf. Public course pages stay reachable.
  *

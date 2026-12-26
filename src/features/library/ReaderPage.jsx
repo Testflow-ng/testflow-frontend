@@ -6,9 +6,6 @@ import Screen, { PageHeader } from '../../components/layout/Screen.jsx';
 import { ICON } from '../../components/ui/iconProps.js';
 import apiClient from '../../api/client.js';
 import { saveFile } from './download.js';
-import { hasLibraryAccess, useEntitlement } from '../billing/useBilling.js';
-import { useAuth } from '../auth/useAuth.js';
-import LibraryLocked from './components/LibraryLocked.jsx';
 import { useLibraryShare } from './useLibraryShare.js';
 import { useBook, useBookPages, useDownloadBook, useReading, useSaveProgress, useSetBookmark } from './useLibrary.js';
 
@@ -41,8 +38,6 @@ function ReaderPage() {
   const saveProgress = useSaveProgress();
   const setBookmark = useSetBookmark();
   const download = useDownloadBook();
-  const { data: held } = useEntitlement();
-  const { user } = useAuth();
   const { shareBook, pending: sharePending } = useLibraryShare();
 
   const saved = reading?.find((entry) => entry.bookId === id);
@@ -58,7 +53,7 @@ function ReaderPage() {
   const hasFile = Boolean(book?.hasFile);
   const totalPages = pdfPages ?? content?.totalPages ?? book?.pages ?? 1;
   const fileUrl = book?.id ? `${apiClient.defaults.baseURL}/api/library/books/${book.id}/file` : null;
-  const shareable = (book?.visibility ?? 'all_students') !== 'paid';
+  const shareable = book?.visibility !== 'paid' && !(Number(book?.priceMinor) > 0);
   const bookmarked = bookmarkOverride ?? book?.bookmarked ?? false;
 
   /* Record the visit, so the book shows up in "Continue reading" from here on.
@@ -101,15 +96,6 @@ function ReaderPage() {
       onError: (e) => toast.error(e?.message ?? 'Could not prepare that download.'),
     });
   };
-
-  if (!hasLibraryAccess(held, user)) {
-    return (
-      <Screen width="md">
-        <PageHeader back="/library" title={book?.title ?? 'Library'} />
-        <div className="mt-8"><LibraryLocked onBack={() => navigate('/library')} /></div>
-      </Screen>
-    );
-  }
 
   /* Footer shared by the PDF and the paged-text reader. */
   const footer = (

@@ -35,9 +35,8 @@ function TermsPage() {
     </LegalSection>
 
     <LegalSection title="Library reading and downloads">
-      <p>The Library is one of the most demanding parts of TestFlow. Every book has to be sourced, checked, and prepared for the app, and every page you open and every file you download is served from our own infrastructure.</p>
-      <p>We run on modest, low-compute servers. Free and unlimited reading and downloading would let a small number of heavy users slow the Library down or take it offline for everyone else, so reading full books and downloading them are part of the Student Pass. Browsing the shelf, opening a book’s details, saving bookmarks, and keeping your reading progress stay free.</p>
-      <p>Your pass pays for the servers, the storage, and the ongoing work of gathering and maintaining the books, and it keeps the Library fast and available for every student who needs it. Library access is for your personal study. Do not scrape, bulk-download, redistribute, or resell Library content, and do not attempt to bypass the access controls that keep the Library running for everyone.</p>
+      <p>You can read and download published Library materials with a TestFlow account. You do not need a Student Pass. Some materials can also be opened from a public share link.</p>
+      <p>Library access is for your personal study. Do not scrape, bulk-download, redistribute, or resell Library content, and do not attempt to bypass the access controls that keep the Library running for everyone.</p>
     </LegalSection>
 
     <LegalSection title="Availability and changes">

@@ -84,6 +84,21 @@ describe('normalizePublicCourse', () => {
     expect(isEmptyShelf(course)).toBe(false);
   });
 
+  it('renders the backend’s grouped materials with structured access labels', () => {
+    const access = { tier: 'free', read: 'free', download: 'account' };
+    const course = normalizePublicCourse({
+      materials: {
+        slides: [{ id: 'slide', title: 'Slides', access }],
+        textbooks: [{ id: 'book', title: 'Textbook', access }],
+        notes: [{ id: 'note', title: 'Notes', access }],
+      },
+    }, 'mth-101');
+    expect(course.materials.map((item) => [item.type, item.access])).toEqual([
+      ['slides', 'free'], ['textbook', 'free'],
+    ]);
+    expect(course.notes[0]).toMatchObject({ id: 'note', type: 'notes', access: 'free' });
+  });
+
   it('never exposes a share URL for a paid item, even if the backend sends one', () => {
     const course = normalizePublicCourse(payload, 'mth-101');
     expect(course.materials.find((m) => m.id === 'p1').shareUrl).toBeNull();
@@ -91,7 +106,9 @@ describe('normalizePublicCourse', () => {
 
   it('treats unknown access as locked', () => {
     expect(normalizeAccess('free')).toBe('free');
-    expect(normalizeAccess('pass')).toBe('pass');
+    expect(normalizeAccess('pass')).toBe('free');
+    expect(normalizeAccess({ tier: 'free', read: 'free', download: 'account' })).toBe('free');
+    expect(normalizeAccess({ tier: 'paid', locked: true })).toBe('paid');
     expect(normalizeAccess(undefined)).toBe('paid');
     expect(normalizeAccess('whatever')).toBe('paid');
   });

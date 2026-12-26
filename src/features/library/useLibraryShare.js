@@ -4,8 +4,7 @@ import { useBookShare, useNoteShare } from './useLibrary.js';
 
 /**
  * Mint the public link for a book or a note and hand it to the share sheet (or the clipboard).
- * The server decides whether the caller may share — reading the book is already a pass-holder
- * privilege, and sharing is the same permission — so a refusal surfaces as the server's message.
+ * The server checks whether a material can be shared publicly.
  */
 export function useLibraryShare() {
   const toast = useToast();
