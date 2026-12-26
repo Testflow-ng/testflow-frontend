@@ -5,11 +5,12 @@ import WorkspaceMobileNav from './WorkspaceMobileNav.jsx';
 import { OrgContext } from './OrgContext.js';
 import TrialBanner from './TrialBanner.jsx';
 import { useOrganizations } from './useWorkspace.js';
+import { pickWorkspaceOrg } from './workspaceOrg.js';
 
 /** Loads the organisation once and shares it with every workspace screen. On phones a top bar with a hamburger drawer replaces the sidebar. */
 function WorkspaceLayout() {
   const { data, isLoading, error } = useOrganizations();
-  const org = Array.isArray(data) ? data[0] : null;
+  const org = pickWorkspaceOrg(data);
 
   if (isLoading) return <Screen width="full"><SkeletonCard className="mt-6 h-40" /></Screen>;
   // No organisation yet: the first-time setup (name, logo, domain, wallet) instead of an empty workspace.

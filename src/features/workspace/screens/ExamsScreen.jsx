@@ -9,6 +9,8 @@ import { formatMoney } from '../../../utils/money.js';
 import { wsApi } from '../api.js';
 import { usePlanFeatures } from '../usePlanFeatures.js';
 import { useExams, useWsMutation } from '../useWorkspace.js';
+import { useOrg } from '../OrgContext.js';
+import { canManageOrg, roleLabel } from '../workspaceOrg.js';
 
 const MODES = [
   { value: 'anytime', icon: Timer, title: 'Anytime', text: 'Students take it whenever they like.' },
@@ -21,16 +23,19 @@ function ExamsScreen() {
   const { data, isLoading } = useExams();
   const [creating, setCreating] = useState(false);
   const { maxExams } = usePlanFeatures();
+  const { org } = useOrg() ?? {};
+  const canManage = canManageOrg(org);
   const atLimit = maxExams != null && (data?.length ?? 0) >= maxExams;
   const newExam = () => setCreating(true);
 
   return (
     <Screen width="full">
-      <PageHeader title="Exams" subtitle="Create an exam, add questions, share the link, then see how your students did." action={<><Link to="/workspace/banks"><Button size="sm" variant="outline">Question banks</Button></Link><Button size="sm" disabled={atLimit} onClick={newExam} leadingIcon={<Plus size={15} />}>New exam</Button></>} />
+      <PageHeader title="Exams" subtitle="Create an exam, add questions, share the link, then see how your students did." action={<><Link to="/workspace/banks"><Button size="sm" variant="outline">Question banks</Button></Link><Button size="sm" disabled={atLimit || !canManage} onClick={newExam} leadingIcon={<Plus size={15} />}>New exam</Button></>} />
+      {!canManage && <Banner variant="warning" className="mt-6">Your role in this workspace is {roleLabel(org) ?? 'not staff'}, so you cannot create exams. Ask the workspace owner to make you an admin.</Banner>}
       {maxExams != null && !isLoading && <Banner variant={atLimit ? 'warning' : 'info'} className="mt-6" action={<Link to="/workspace/billing"><Button size="sm" variant="secondary">See Pro</Button></Link>}>{atLimit ? `You have used all ${maxExams} exams on the Free plan. Upgrade to Pro to make as many as you like.` : `Free plan: ${data?.length ?? 0} of ${maxExams} exams used.`}</Banner>}
       <div className="mt-8">
         {isLoading ? <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"><SkeletonCard className="h-44" /><SkeletonCard className="h-44" /></div> : !data?.length ? (
-          <EmptyState mood="encouraging" title="Create your first exam" description="You will add the questions next, then share a link with your students." action={<Button onClick={() => setCreating(true)}>New exam</Button>} />
+          <EmptyState mood="encouraging" title="Create your first exam" description="You will add the questions next, then share a link with your students." action={<Button disabled={!canManage} onClick={() => setCreating(true)}>New exam</Button>} />
         ) : (
           <Reveal>
             <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
