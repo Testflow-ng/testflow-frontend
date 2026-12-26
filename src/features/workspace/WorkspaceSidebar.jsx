@@ -9,6 +9,7 @@ import { authApi } from '../auth/api.js';
 import { useAuth } from '../auth/useAuth.js';
 import { WORKSPACE_NAV } from './workspaceNav.js';
 import { useOrganizations } from './useWorkspace.js';
+import { pickWorkspaceOrg, roleLabel } from './workspaceOrg.js';
 
 /** The organisation console's menu, in the same sidebar design as the rest of Testflow. */
 function WorkspaceSidebar() {
@@ -16,13 +17,13 @@ function WorkspaceSidebar() {
   const navigate = useNavigate();
   const [leaveModalOpen, setLeaveModalOpen] = useState(false);
   const { data: orgs } = useOrganizations();
-  const org = Array.isArray(orgs) && orgs.length > 0 ? orgs[0] : null;
+  const org = pickWorkspaceOrg(orgs);
 
   const productSwitcherItems = [
     {
       key: 'everybody',
       label: org ? org.name : 'Everyone Workspace',
-      description: 'Organization Workspace',
+      description: roleLabel(org) ? `Organization Workspace · ${roleLabel(org)}` : 'Organization Workspace',
       icon: Building2,
       onSelect: () => navigate('/workspace'),
     },
