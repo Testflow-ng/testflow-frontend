@@ -28,6 +28,12 @@ let verifications = [
   { id: 'v3', status: 'approved', transactionRef: 'TRX-88001', receiptImage: null, createdAt: ago(80), student: { fullName: 'Chioma Eze', verificationCode: 'TF-7752' } },
 ];
 let settings = { isPostUtmeActive: true, postUtmePrice: 2000, paymentBankName: 'Test Bank', paymentAccountNumber: '1234567890', paymentAccountName: 'Testflow Admin', updatedAt: 'v1' };
+// Sample only, no real secrets. The mock user is a normal admin, so the card
+// shows its super-admin explanation until mockData's role is flipped locally.
+let apiTokens = [
+  { id: 'tok1', name: 'Muse manager (sample)', prefix: 'tf_mcp_sample01', scopes: ['subjects:read', 'library:read', 'library:draft', 'questions:read', 'questions:draft', 'reviews:read', 'reports:read', 'audit:read'], owner: 'a1', expiresAt: ago(-24 * 60), revokedAt: null, lastUsedAt: ago(2), createdAt: ago(24 * 30) },
+  { id: 'tok2', name: 'Old script (sample)', prefix: 'tf_mcp_sample02', scopes: ['subjects:read'], owner: 'a1', expiresAt: null, revokedAt: ago(24), lastUsedAt: null, createdAt: ago(24 * 90) },
+];
 let books = [
   { id: 'kb1', title: 'Elementary Mathematics I', code: 'MTH101', bookType: 'textbook', description: 'Algebra, calculus and statistics.', level: 100, semester: 'first', priceMinor: 0, visibility: 'all_students', color: 'violet', fileName: 'MTH101.pdf', createdAt: ago(72) },
   { id: 'kb2', title: 'Use of English I', code: 'GST101', bookType: 'textbook', description: 'Comprehension and lexis practice.', level: 100, semester: 'first', priceMinor: 150000, visibility: 'paid', color: 'blue', fileName: 'GST101.pdf', createdAt: ago(48) },
@@ -66,6 +72,18 @@ export function adminConsoleRoute(method, path, body, config = {}) {
   if (/^\/api\/admin\/demote\//.test(path)) return { user: {} };
   if (/^\/api\/admin\/users\//.test(path)) return {};
   if (path === '/api/admin/settings') { if (method === 'PATCH') settings = { ...settings, ...body }; return { settings }; }
+  if (path === '/api/admin/api-tokens' && method === 'GET') return { tokens: apiTokens };
+  if (path === '/api/admin/api-tokens' && method === 'POST') {
+    const apiToken = { id: `tok${apiTokens.length + 1}`, name: body.name, prefix: 'tf_mcp_sample99', scopes: body.scopes ?? [], owner: 'a1', expiresAt: body.expiresAt ?? null, revokedAt: null, lastUsedAt: null, createdAt: new Date().toISOString() };
+    apiTokens = [apiToken, ...apiTokens];
+    return { token: 'tf_mcp_sample99.sample-plaintext-shown-once', apiToken };
+  }
+  const apiTokenMatch = path.match(/^\/api\/admin\/api-tokens\/([^/]+)$/);
+  if (apiTokenMatch && method === 'DELETE') {
+    const revokedAt = new Date().toISOString();
+    apiTokens = apiTokens.map((t) => (t.id === apiTokenMatch[1] ? { ...t, revokedAt } : t));
+    return { id: apiTokenMatch[1], revokedAt };
+  }
   if (path === '/api/admin/question-flags' && method === 'GET') return { flags, counts: { open: flags.filter((f) => f.status === 'open').length, resolved: flags.filter((f) => f.status === 'resolved').length, dismissed: flags.filter((f) => f.status === 'dismissed').length, questionCount: 3 } };
   const flag = path.match(/^\/api\/admin\/question-flags\/([^/]+)$/);
   if (flag) { const f = flags.find((x) => x.id === flag[1]); Object.assign(f, { status: body.status, resolution: body.resolution }); return { flag: f }; }
@@ -154,7 +172,7 @@ export function adminConsoleRoute(method, path, body, config = {}) {
 
 export const ADMIN_CONSOLE_PREFIXES = [
   '/api/admin/students', '/api/admin/roster', '/api/admin/promote', '/api/admin/create', '/api/admin/demote', '/api/admin/users',
-  '/api/admin/settings', '/api/admin/question-flags', '/api/admin/feedback', '/api/admin/questions', '/api/admin/ads',
+  '/api/admin/settings', '/api/admin/api-tokens', '/api/admin/question-flags', '/api/admin/feedback', '/api/admin/questions', '/api/admin/ads',
   '/api/questions', '/api/verifications/queue', '/api/verifications/', '/api/advertising/admin', '/api/billing/ad-free/entitlements',
   '/api/library/books', '/api/library/notes',
 ];

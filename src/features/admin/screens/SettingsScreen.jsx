@@ -7,6 +7,7 @@ import { formatMoney } from '../../../utils/money.js';
 import { adminApi } from '../api.js';
 import { useAdminMutation, useAdminSettings, useRetentionOverview } from '../useAdmin.js';
 import { LoadError } from './shared.jsx';
+import ApiTokensCard from './ApiTokensCard.jsx';
 
 const DEFAULT_STUDENT_PLANS = [
   { key: 'pass_30d', name: 'Plus', durationDays: 30, priceMinor: 50000, available: true, comingSoon: false, description: '30 days of ad-free study, Live CBT, early AI access, and custom CBT creation.' },
@@ -367,6 +368,9 @@ function Form({ settings }) {
 
         {/* 5. Data Retention & Lifecycle */}
         <DataRetentionCard />
+
+        {/* 6. API Tokens (super admin only; manages itself, not part of Save) */}
+        <ApiTokensCard />
       </div>
 
       <StickyActionBar
