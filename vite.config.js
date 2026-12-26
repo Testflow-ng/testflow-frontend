@@ -90,7 +90,7 @@ export default defineConfig({
     adsPrerender(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'favicons/favicon.png', 'icons/apple-touch-icon.png', 'robots.txt', 'sitemap.xml'],
+      includeAssets: ['favicon.svg', 'favicons/favicon.png', 'icons/apple-touch-icon.png', 'robots.txt'],
       manifest: {
         name: 'TestFlow | OAU CBT Practice',
         short_name: 'TestFlow',
@@ -112,9 +112,11 @@ export default defineConfig({
         // entry for navigations. API calls stay network-only (server-authoritative).
         globPatterns: ['**/*.{js,css,html,svg,png,webp,woff,woff2,ttf}'],
         navigateFallback: '/index.html',
-        // `/r/:token` is a server-rendered page (the Open Graph share link), not an app route:
-        // letting the worker answer it would hand a crawler the SPA shell instead of the tags.
-        navigateFallbackDenylist: [/^\/api\//, /^\/r\//, /^\/ads\.txt$/],
+        // `/r/:token` and `/s/book|note/:token` are server-rendered pages (the Open Graph
+        // share links), not app routes: letting the worker answer them would hand a crawler
+        // or an installed-PWA user the SPA shell instead of the share page. `/sitemap.xml`
+        // is rewritten to the API. Public course pages (`/library/:slug`) stay app routes.
+        navigateFallbackDenylist: [/^\/api\//, /^\/r\//, /^\/s\//, /^\/sitemap\.xml$/, /^\/ads\.txt$/],
         cleanupOutdatedCaches: true,
         skipWaiting: true, // a new deploy replaces the old worker immediately
         clientsClaim: true,

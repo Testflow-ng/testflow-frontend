@@ -1,5 +1,5 @@
-import { motion, AnimatePresence } from 'framer-motion';
-import { Lock, MessageCircle, Copy, CheckCircle2, ShieldCheck, Zap, Upload, FileImage, X, Check, Clock } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Lock, Copy, CheckCircle2, ShieldCheck, Zap, Upload, FileImage, X, Check, Clock } from 'lucide-react';
 import { useState, useRef } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button, Card, Alert, Spinner } from '../../../components/ui/index.js';
@@ -11,7 +11,6 @@ import CryptoJS from 'crypto-js';
 function PostUtmeLockScreen({ config }) {
   const { user } = useAuth();
   const queryClient = useQueryClient();
-  const [copied, setCopied] = useState(false);
   const [copiedAcc, setCopiedAcc] = useState(false);
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState(null);
@@ -113,12 +112,6 @@ function PostUtmeLockScreen({ config }) {
   const handleUpload = () => {
     if (!file || fileError) return;
     uploadMutation.mutate();
-  };
-
-  const copyCode = () => {
-    navigator.clipboard.writeText(user.verificationCode);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
   };
 
   const copyAccount = () => {

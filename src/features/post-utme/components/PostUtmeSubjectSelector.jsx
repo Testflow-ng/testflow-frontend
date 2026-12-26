@@ -1,10 +1,9 @@
 import { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Check, Info, Search, Target, Zap } from 'lucide-react';
-import { Button, Modal, Card, SkeletonCard, Alert } from '../../../components/ui/index.js';
+import { Button, Modal, SkeletonCard, Alert } from '../../../components/ui/index.js';
 import { cn } from '../../../utils/cn.js';
 
-import { adminApi } from '../../admin/api.js';
 import apiClient from '../../../api/client.js';
 
 function PostUtmeSubjectSelector({ open, onOpenChange, onStart }) {

@@ -11,6 +11,22 @@ import { Card } from '../../../components/ui/index.js';
 import { useMemo } from 'react';
 import { Target, Info } from 'lucide-react';
 
+const CustomTooltip = ({ active, payload }) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="rounded-xl border border-border bg-background p-3 shadow-xl">
+        <p className="text-[10px] font-black uppercase tracking-widest text-muted mb-1">
+          {payload[0].payload.subject}
+        </p>
+        <p className="text-sm font-black text-foreground-strong">
+          {payload[0].value} <span className="text-muted text-xs">/ {payload[0].payload.fullMark}</span>
+        </p>
+      </div>
+    );
+  }
+  return null;
+};
+
 function PostUtmeRadarChart({ stats = [] }) {
   // Aggregate dynamic data from stats
   const chartData = useMemo(() => {
@@ -31,7 +47,6 @@ function PostUtmeRadarChart({ stats = [] }) {
         // or the scores map if available.
         if (session.scores) {
             // If scores is a plain object (due to JSON serialization)
-            const scoresObj = session.scores;
             // Since we don't have the subject name for the ID here,
             // we'll fallback to a generic subject-level mapping if possible.
             // Better: Let's extract subject performance from the questions array
@@ -68,22 +83,6 @@ function PostUtmeRadarChart({ stats = [] }) {
     })).sort((a,b) => a.subject.localeCompare(b.subject));
 
   }, [stats]);
-
-  const CustomTooltip = ({ active, payload }) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="rounded-xl border border-border bg-background p-3 shadow-xl">
-          <p className="text-[10px] font-black uppercase tracking-widest text-muted mb-1">
-            {payload[0].payload.subject}
-          </p>
-          <p className="text-sm font-black text-foreground-strong">
-            {payload[0].value} <span className="text-muted text-xs">/ {payload[0].payload.fullMark}</span>
-          </p>
-        </div>
-      );
-    }
-    return null;
-  };
 
   const hasData = chartData.length >= 3;
 
