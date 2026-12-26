@@ -2,7 +2,10 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen, fireEvent, waitFor } from '@testing-library/react';
 import { render } from '../../../test/customRender.jsx';
 import ApiTokensCard from './ApiTokensCard.jsx';
-import { DEFAULT_API_TOKEN_SCOPES } from '../apiTokenScopes.js';
+import {
+  ADMIN_API_TOKEN_SCOPES, ALL_API_TOKEN_SCOPES, DEFAULT_API_TOKEN_SCOPES,
+  ELEVATED_API_TOKEN_SCOPES,
+} from '../apiTokenScopes.js';
 
 vi.mock('../api.js', () => ({
   adminApi: {
@@ -46,9 +49,13 @@ describe('ApiTokensCard', () => {
     expect(screen.getByRole('button', { name: /create token/i })).toBeInTheDocument();
     expect(screen.getByLabelText(/token name/i)).toBeInTheDocument();
     expect(screen.getByText(/read and draft scopes only/i)).toBeInTheDocument();
-    for (const scope of ['subjects:write', 'reviews:write', 'library:publish', 'questions:publish']) {
+    for (const scope of ELEVATED_API_TOKEN_SCOPES) {
       expect(screen.queryByRole('checkbox', { name: new RegExp(scope) })).not.toBeInTheDocument();
     }
+    for (const scope of ADMIN_API_TOKEN_SCOPES) {
+      expect(screen.getByRole('checkbox', { name: new RegExp(scope) })).toBeInTheDocument();
+    }
+    expect(screen.queryByRole('button', { name: /select all scopes/i })).not.toBeInTheDocument();
     expect(adminApi.listApiTokens).toHaveBeenCalled();
   });
 
@@ -70,10 +77,32 @@ describe('ApiTokensCard', () => {
     for (const scope of DEFAULT_API_TOKEN_SCOPES) {
       expect(screen.getByRole('checkbox', { name: new RegExp(scope) })).toBeChecked();
     }
-    for (const scope of ['subjects:write', 'reviews:write', 'library:publish', 'questions:publish']) {
+    for (const scope of ALL_API_TOKEN_SCOPES.filter((s) => !DEFAULT_API_TOKEN_SCOPES.includes(s))) {
       expect(screen.getByRole('checkbox', { name: new RegExp(scope) })).not.toBeChecked();
     }
-    expect(screen.getByText(/publish scopes let a token make content live/i)).toBeInTheDocument();
+    expect(ALL_API_TOKEN_SCOPES).toHaveLength(32);
+    expect(screen.getByText(/change live content, delete data, move money/i)).toBeInTheDocument();
+  });
+
+  it('selects every scope for a full manager token and sends them in canonical order', async () => {
+    adminApi.createApiToken.mockResolvedValue({
+      token: 'tf_mcp_full123.plaintext-secret',
+      apiToken: { ...existingToken, id: 'tok3', name: 'Muse manager', scopes: ALL_API_TOKEN_SCOPES },
+    });
+    render(<ApiTokensCard />);
+    await screen.findByText('Muse manager');
+
+    fireEvent.click(screen.getByRole('button', { name: /select all scopes/i }));
+    for (const scope of ALL_API_TOKEN_SCOPES) {
+      expect(screen.getByRole('checkbox', { name: new RegExp(scope) })).toBeChecked();
+    }
+    expect(screen.getByText(/full manager token/i)).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText(/token name/i), { target: { value: 'Muse manager' } });
+    fireEvent.click(screen.getByRole('button', { name: /create token/i }));
+
+    await waitFor(() => expect(adminApi.createApiToken).toHaveBeenCalledTimes(1));
+    expect(adminApi.createApiToken.mock.calls[0][0].scopes).toEqual(ALL_API_TOKEN_SCOPES);
   });
 
   it('creates a token with name, scopes and expiry days, then shows the plaintext once with copy', async () => {
