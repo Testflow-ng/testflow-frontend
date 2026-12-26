@@ -31,7 +31,7 @@ import { useAuth } from '../auth/useAuth.js';
 import { LOGIN_PATH, REGISTER_PATH, authPathWithNext } from '../auth/paths.js';
 import { shareLink } from '../../utils/share.js';
 import { libraryApi } from './api.js';
-import { LIBRARY_GATED } from './flags.js';
+import { useLibraryGated } from './flags.js';
 import {
   coursePath,
   courseShareCaption,
@@ -100,6 +100,7 @@ function PublicCoursePage() {
 }
 
 function CourseShelf({ slug, refSource }) {
+  const libraryGated = useLibraryGated();
   const toast = useToast();
   const { isAuthenticated, isLoading: authLoading } = useAuth();
   const displayCode = displayCodeFromSlug(slug);
@@ -215,7 +216,7 @@ function CourseShelf({ slug, refSource }) {
         </p>
       ) : null}
 
-      {LIBRARY_GATED ? (
+      {libraryGated ? (
         <Alert variant="info" className="mt-5">
           The full library is still being stocked. This page shows what is ready for {course.displayCode}; anything
           missing can be requested below.

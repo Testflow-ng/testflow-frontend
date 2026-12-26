@@ -62,6 +62,7 @@ function Form({ settings }) {
       qc.invalidateQueries({ queryKey: ['landing'] });
       qc.invalidateQueries({ queryKey: ['tenant'] });
       qc.invalidateQueries({ queryKey: ['billing'] });
+      qc.invalidateQueries({ queryKey: ['publicConfig'] });
       toast.success('Settings and plan prices saved successfully!');
     },
     onError: (e) => toast.error('Could not save', e.message),
@@ -70,6 +71,7 @@ function Form({ settings }) {
   const handleSave = () => {
     save.mutate({
       isPostUtmeActive: f.isPostUtmeActive,
+      isLibraryOpen: f.isLibraryOpen !== false,
       postUtmePrice: f.postUtmePrice,
       paymentBankName: f.paymentBankName,
       paymentAccountNumber: f.paymentAccountNumber,
@@ -326,6 +328,21 @@ function Form({ settings }) {
                 </Field>
               </div>
             </div>
+          </div>
+        </Card>
+
+        {/* Library */}
+        <Card padding="lg" className="space-y-5">
+          <div>
+            <h2 className="font-heading text-base font-bold text-foreground-strong">Library</h2>
+            <p className="text-sm text-muted">Student library shelf: slides and notes free to read, downloads on Student Pass, paid books stay paid.</p>
+          </div>
+          <div className="flex items-center justify-between gap-4 rounded-xl border border-border p-4">
+            <div>
+              <p className="text-sm font-semibold text-foreground-strong">Library is open</p>
+              <p className="text-xs text-muted">Turn off to show students the &ldquo;Adding books&rdquo; screen while materials are curated. Public course pages stay up.</p>
+            </div>
+            <Switch checked={f.isLibraryOpen !== false} onCheckedChange={(v) => set('isLibraryOpen', v)} aria-label="Library is open" />
           </div>
         </Card>
 

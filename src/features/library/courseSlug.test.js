@@ -9,7 +9,7 @@ import {
   normalizeCourseSlug,
 } from './courseSlug.js';
 import { formatBytes, isEmptyShelf, normalizeAccess, normalizePublicCourse } from './publicCourse.js';
-import { libraryGatedFromEnv } from './flags.js';
+import { libraryGated, libraryGatedFromEnv } from './flags.js';
 import { applyLibraryFilters, libraryFiltersFromParams } from './libraryFilters.js';
 
 describe('course slug conversion', () => {
@@ -115,11 +115,19 @@ describe('normalizePublicCourse', () => {
 });
 
 describe('library gate flag', () => {
-  it('defaults to gated and only opens on an explicit false', () => {
-    expect(libraryGatedFromEnv(undefined)).toBe(true);
+  it('defaults to open and only gates on an explicit true', () => {
+    expect(libraryGatedFromEnv(undefined)).toBe(false);
     expect(libraryGatedFromEnv('true')).toBe(true);
     expect(libraryGatedFromEnv('false')).toBe(false);
-    expect(libraryGatedFromEnv('yes')).toBe(true);
+    expect(libraryGatedFromEnv('yes')).toBe(false);
+  });
+
+  it('admin toggle gates only on an explicit isLibraryOpen false', () => {
+    expect(libraryGated(undefined, undefined)).toBe(false);
+    expect(libraryGated({}, undefined)).toBe(false);
+    expect(libraryGated({ isLibraryOpen: true }, undefined)).toBe(false);
+    expect(libraryGated({ isLibraryOpen: false }, undefined)).toBe(true);
+    expect(libraryGated({ isLibraryOpen: true }, 'true')).toBe(true);
   });
 });
 
