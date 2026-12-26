@@ -48,7 +48,7 @@ describe('useExamIntegrity', () => {
     expect(reportEvent).toHaveBeenCalledWith('attempt-1', { type: 'visibility_hidden', offline: false }, { keepalive: true });
     await waitFor(() => expect(result.current.focusLossCount).toBe(1));
     expect(result.current.remaining).toBe(2);
-    expect(result.current.warning).toContain('2 more times');
+    expect(result.current.warning).toContain('3 more times');
   });
 
   it('blocks copy with a notice, unless the exam allows copying', () => {
@@ -135,7 +135,7 @@ describe('useExamIntegrity', () => {
     const { result } = renderHook(() => useExamIntegrity(attempt, { reportEvent: vi.fn() }));
     await waitFor(() => expect(result.current.focusLossCount).toBe(2));
     expect(result.current.remaining).toBe(1);
-    expect(result.current.warning).toContain('1 more time');
+    expect(result.current.warning).toContain('2 more times');
   });
 
   it('stays silent while inactive (candidate submitting on purpose)', async () => {

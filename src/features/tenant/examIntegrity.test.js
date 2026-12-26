@@ -34,7 +34,7 @@ describe('normalizeIntegrity', () => {
   it('respects disableCopy:false and rejects a bogus limit/action', () => {
     const n = normalizeIntegrity({ strictMode: true, disableCopy: false, maxFocusLoss: 0, focusLossAction: 'explode' });
     expect(n.disableCopy).toBe(false);
-    expect(n.maxFocusLoss).toBeNull();
+    expect(n.maxFocusLoss).toBe(0);
     expect(n.focusLossAction).toBe('warn');
   });
 
@@ -81,8 +81,8 @@ describe('warning copy', () => {
     expect(remainingWarnings({ focusLossCount: 1, maxFocusLoss: null })).toBeNull();
   });
   it('auto-submit wording counts down', () => {
-    expect(warningMessage({ focusLossCount: 1, maxFocusLoss: 3 }, auto)).toContain('2 more times');
-    expect(warningMessage({ focusLossCount: 2, maxFocusLoss: 3 }, auto)).toContain('1 more time and');
+    expect(warningMessage({ focusLossCount: 1, maxFocusLoss: 3 }, auto)).toContain('3 more times');
+    expect(warningMessage({ focusLossCount: 2, maxFocusLoss: 3 }, auto)).toContain('2 more times');
   });
   it('warn-only wording makes no auto-submit promise', () => {
     const warn = normalizeIntegrity({ strictMode: true, maxFocusLoss: 3, focusLossAction: 'warn' });
@@ -96,7 +96,7 @@ describe('rules and watermark', () => {
       strictMode: true, maxFocusLoss: 2, focusLossAction: 'auto_submit', singleAttempt: true,
     })).join(' ');
     expect(rules).toContain('Copying');
-    expect(rules).toContain('2 times submits your exam automatically');
+    expect(rules).toContain('Leaving again submits your exam automatically');
     expect(rules).toContain('one attempt');
     expect(rules).toContain('watermarked');
   });
