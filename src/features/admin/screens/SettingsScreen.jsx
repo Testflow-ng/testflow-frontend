@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { Building2, Clock, Database, GraduationCap, Layers, Percent, RefreshCw, Sparkles, Trash2 } from 'lucide-react';
-import { Badge, Button, Card, Field, Input, KeyValueList, Skeleton, StickyActionBar, Switch, useToast } from '../../../components/ui/index.js';
+import { Building2, Clock, Database, GraduationCap, RefreshCw } from 'lucide-react';
+import { Badge, Button, Card, Field, Input, Skeleton, StickyActionBar, Switch, useToast } from '../../../components/ui/index.js';
 import Screen, { PageHeader } from '../../../components/layout/Screen.jsx';
 import { formatMoney } from '../../../utils/money.js';
 import { adminApi } from '../api.js';
