@@ -15,7 +15,7 @@ import NoteDetailModal from './components/NoteDetailModal.jsx';
 import ContinueReading from './components/ContinueReading.jsx';
 import { useLibraryShare } from './useLibraryShare.js';
 import ShareDialog from '../../components/share/ShareDialog.jsx';
-import { courseShareCaption, courseShareUrl } from './courseSlug.js';
+import { courseShareCaption, courseShareUrl, courseSlugFromCode, displayCourseCode } from './courseSlug.js';
 import { LEVEL_FILTERS, TYPE_FILTERS, applyLibraryFilters, libraryFiltersFromParams } from './libraryFilters.js';
 
 const PAGE_SIZE = 12;
@@ -98,6 +98,10 @@ function LibraryPage({ isGatedPreview = false }) {
   const activeError = notesView ? notesErrorFlag : isError;
   const activeErrorDetail = notesView ? notesError : error;
   const retry = notesView ? refetchNotes : refetch;
+  const resultsTitle = query ? `Results for “${query}”` : bookmarksOnly ? 'Your bookmarks' : headingFor(typeFilter);
+  const courseName = displayCourseCode({ code: subjectFilter });
+  const canShareCourse = Boolean(courseSlugFromCode(subjectFilter));
+  const shareCourseLabel = `Share ${courseName} library`;
 
   const submitSearch = (event) => {
     event.preventDefault();
@@ -221,16 +225,6 @@ function LibraryPage({ isGatedPreview = false }) {
           <div className="sm:w-44">
             <Select value={levelFilter} onValueChange={onLevelChange} options={LEVEL_FILTERS} aria-label="Filter by level" />
           </div>
-          {subjectFilter ? (
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setShareCourseOpen(true)}
-              leadingIcon={<Share2 {...ICON} />}
-            >
-              Share {subjectFilter} course
-            </Button>
-          ) : null}
         </div>
       </div>
 
@@ -242,11 +236,27 @@ function LibraryPage({ isGatedPreview = false }) {
       ) : null}
 
       <section className="mt-9" aria-labelledby="library-results">
-        <div className="flex items-baseline justify-between gap-3">
-          <h2 id="library-results" className="font-heading text-lg font-bold tracking-tight text-foreground-strong">
-            {query ? `Results for “${query}”` : bookmarksOnly ? 'Your bookmarks' : headingFor(typeFilter)}
-          </h2>
-          {activeFetching && !activePending ? <span className="text-xs text-muted">Updating…</span> : null}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 id="library-results" className="font-heading text-lg font-bold tracking-tight text-foreground-strong">
+              {courseName ? `${courseName} library` : resultsTitle}
+            </h2>
+            {courseName ? <p className="mt-0.5 text-sm text-muted">{resultsTitle}</p> : null}
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            {activeFetching && !activePending ? <span className="text-xs text-muted">Updating…</span> : null}
+            {canShareCourse ? (
+              <Button
+                type="button"
+                variant="outline"
+                size="lg"
+                onClick={() => setShareCourseOpen(true)}
+                leadingIcon={<Share2 {...ICON} />}
+              >
+                {shareCourseLabel}
+              </Button>
+            ) : null}
+          </div>
         </div>
 
         {activePending ? (
@@ -365,11 +375,11 @@ function LibraryPage({ isGatedPreview = false }) {
         sharing={sharePending}
       />
       <ShareDialog
-        open={shareCourseOpen && Boolean(subjectFilter)}
+        open={shareCourseOpen && canShareCourse}
         onOpenChange={setShareCourseOpen}
-        title={`Share ${subjectFilter}`}
-        description="Anyone with this link can see the course shelf, no account needed. It is made for class groups."
-        url={subjectFilter ? courseShareUrl(window.location.origin, subjectFilter, 'library') : ''}
+        title={shareCourseLabel}
+        description={`Anyone with this link can browse the full ${courseName} library. Your filters aren’t included.`}
+        url={canShareCourse ? courseShareUrl(window.location.origin, subjectFilter, 'library') : ''}
         caption={courseShareCaption({ code: subjectFilter })}
       />
       {/* One quiet slot under the shelf. The reader itself stays ad-free so reading is never interrupted. */}
