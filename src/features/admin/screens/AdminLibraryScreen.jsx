@@ -11,6 +11,7 @@ import {
   IconButton,
   Input,
   Modal,
+  SearchField,
   Select,
   SegmentedControl,
   Textarea,
@@ -24,6 +25,7 @@ import { adminApi } from '../api.js';
 import { useAdminMutation, useAdminBooks, useAdminNotes } from '../useAdmin.js';
 import { LoadError, TableSkeleton } from './shared.jsx';
 import BookPublishToggle from './BookPublishToggle.jsx';
+import { adminBookParams, adminNoteParams, mergeBooks, sortDraftsFirst } from './adminLibraryFilters.js';
 
 const BLANK = {
   title: '',
@@ -78,15 +80,33 @@ function AdminLibraryScreen() {
   const toast = useToast();
   const [typeFilter, setTypeFilter] = useState('all');
   const [levelFilter, setLevelFilter] = useState('');
-  const bookParams = {
-    ...(typeFilter === 'textbook' || typeFilter === 'slides' ? { bookType: typeFilter } : {}),
-    ...(levelFilter ? { level: Number(levelFilter) } : {}),
-  };
-  const noteParams = { ...(levelFilter ? { level: Number(levelFilter) } : {}) };
-  const { data, error, isLoading } = useAdminBooks(bookParams);
+  const [search, setSearch] = useState('');
+  const [course, setCourse] = useState('');
+  const [page, setPage] = useState(1);
+  const [loaded, setLoaded] = useState({ signature: '', books: [] });
+  const { data: subjects } = useSubjects();
+  const resetPage = (setter) => (value) => { setter(value); setPage(1); };
+  const signature = JSON.stringify([typeFilter, levelFilter, search.trim(), course]);
+  const bookParams = adminBookParams({ typeFilter, levelFilter, search, course, page });
+  const noteParams = adminNoteParams({ levelFilter, search, course });
+  const { data, error, isLoading, isFetching } = useAdminBooks(bookParams);
   const { data: notesData, error: notesError, isLoading: notesLoading } = useAdminNotes(noteParams);
-  const books = data?.books ?? [];
+  // Accumulate loaded pages during render when fresh data arrives, so Load
+  // more appends instead of replacing the shelf.
+  const [seenData, setSeenData] = useState(null);
+  if (data?.books && data !== seenData) {
+    setSeenData(data);
+    setLoaded((current) => ({
+      signature,
+      books: current.signature === signature ? mergeBooks(current.books, data.books) : data.books,
+    }));
+  }
+  const books = sortDraftsFirst(loaded.signature === signature ? loaded.books : []);
   const notes = notesData?.notes ?? [];
+  const courseOptions = [
+    { value: '', label: 'All courses' },
+    ...(subjects ?? []).map((subject) => ({ value: subject.code, label: `${subject.code} · ${subject.title}` })),
+  ];
   const showBooks = typeFilter !== 'notes';
   const showNotes = typeFilter === 'notes' || typeFilter === 'all';
   const bothShown = showBooks && showNotes;
@@ -149,12 +169,18 @@ function AdminLibraryScreen() {
         }
       />
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Field label="Search">
+          <SearchField value={search} onChange={(e) => resetPage(setSearch)(e.target.value)} onClear={() => resetPage(setSearch)('')} placeholder="Search title or code, e.g. MTH201" />
+        </Field>
+        <Field label="Course">
+          <Select value={course} onValueChange={resetPage(setCourse)} options={courseOptions} placeholder="All courses" searchable />
+        </Field>
         <Field label="Type">
-          <SegmentedControl options={TYPE_FILTERS} value={typeFilter} onValueChange={setTypeFilter} label="Item type" className="max-w-full" />
+          <SegmentedControl options={TYPE_FILTERS} value={typeFilter} onValueChange={resetPage(setTypeFilter)} label="Item type" className="max-w-full" />
         </Field>
         <Field label="Level">
-          <Select value={levelFilter} onValueChange={setLevelFilter} options={LEVEL_FILTERS} placeholder="All levels" />
+          <Select value={levelFilter} onValueChange={resetPage(setLevelFilter)} options={LEVEL_FILTERS} placeholder="All levels" />
         </Field>
       </div>
 
@@ -170,11 +196,12 @@ function AdminLibraryScreen() {
               <EmptyState
                 className="mt-3"
                 icon={BookOpen}
-                title="No books here"
+                title={search || course ? 'No books match' : 'No books here'}
                 description={typeFilter === 'slides' ? 'Slides appear here when you publish them.' : 'Add a PDF and choose who can read it.'}
                 action={<Button onClick={() => setEditing(BLANK)}>Add first book</Button>}
               />
             ) : (
+              <>
               <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
                 {books.map((b) => (
                   <li key={b.id}>
@@ -207,6 +234,17 @@ function AdminLibraryScreen() {
                   </li>
                 ))}
               </ul>
+              {data && data.page < data.pageCount ? (
+                <div className="mt-8 flex flex-col items-center gap-2">
+                  <Button variant="outline" loading={isFetching} onClick={() => setPage((current) => current + 1)}>
+                    Load more books
+                  </Button>
+                  <p className="text-xs text-muted">Showing {books.length} of {data.total}</p>
+                </div>
+              ) : data?.total ? (
+                <p className="mt-8 text-center text-xs text-muted">Showing {books.length} of {data.total}</p>
+              ) : null}
+              </>
             )}
           </section>
         ) : null}
