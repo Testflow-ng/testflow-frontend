@@ -1,5 +1,5 @@
 import {
-  Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, PolarAngleAxis, PolarGrid, Radar, RadarChart,
+  Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, PolarAngleAxis, PolarGrid, Radar, RadarChart,
   ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts';
 import { useBrandColors } from './useBrandColors.js';
@@ -89,6 +89,45 @@ export function BrandRadarChart({ data, label, height = 260, animate = false }) 
         <Tooltip contentStyle={tooltipStyle} />
         <Radar isAnimationActive={animate} animationDuration={900} animationEasing="ease-out" dataKey="value" stroke={c.indigo} strokeWidth={2.5} fill={c.indigo} fillOpacity={0.18} />
       </RadarChart>
+    </Frame>
+  );
+}
+
+/** data: [{ name, value }]; filled line for a single trend (revenue, signups). */
+export function BrandAreaChart({ data, label, height, animate = false, valueFormatter }) {
+  const c = useBrandColors();
+  return (
+    <Frame label={label} height={height}>
+      <AreaChart data={data} margin={{ top: 8, right: 8, left: -6, bottom: 0 }}>
+        <CartesianGrid vertical={false} stroke={c.grid} />
+        <XAxis dataKey="name" tickLine={false} axisLine={false} tick={{ fill: c.muted, fontSize: 12 }} minTickGap={24} />
+        <YAxis tickLine={false} axisLine={false} tick={{ fill: c.muted, fontSize: 12 }} tickFormatter={valueFormatter} width={56} />
+        <Tooltip contentStyle={tooltipStyle} formatter={valueFormatter ? (v) => valueFormatter(v) : undefined} />
+        <Area type="monotone" isAnimationActive={animate} animationDuration={900} animationEasing="ease-out" dataKey="value" stroke={c.indigo} strokeWidth={3} fill={c.lavender} fillOpacity={0.65} activeDot={{ r: 6, fill: c.lime, stroke: c.ink }} />
+      </AreaChart>
+    </Frame>
+  );
+}
+
+/**
+ * Multi-series trend. data: [{ name, <key>: number }], series: [{ key, label }].
+ * Colours cycle the brand palette; a legend names each line.
+ */
+export function BrandMultiLineChart({ data, series, label, height, animate = false }) {
+  const c = useBrandColors();
+  const palette = [c.indigo, c.ink, '#b9b0f0', c.sage];
+  return (
+    <Frame label={label} height={height}>
+      <LineChart data={data} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
+        <CartesianGrid vertical={false} stroke={c.grid} />
+        <XAxis dataKey="name" tickLine={false} axisLine={false} tick={{ fill: c.muted, fontSize: 12 }} minTickGap={24} />
+        <YAxis tickLine={false} axisLine={false} tick={{ fill: c.muted, fontSize: 12 }} />
+        <Tooltip contentStyle={tooltipStyle} />
+        <Legend wrapperStyle={{ fontSize: 12 }} />
+        {series.map((s, i) => (
+          <Line key={s.key} type="monotone" isAnimationActive={animate} animationDuration={900} animationEasing="ease-out" dataKey={s.key} name={s.label} stroke={palette[i % palette.length]} strokeWidth={2.5} dot={false} activeDot={{ r: 5 }} />
+        ))}
+      </LineChart>
     </Frame>
   );
 }

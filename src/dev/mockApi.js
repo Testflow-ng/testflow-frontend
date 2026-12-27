@@ -6,6 +6,7 @@ import { studyRoute, STUDY_PREFIXES } from './mockStudy.js';
 import { feedbackRoute, FEEDBACK_PREFIXES } from './mockFeedback.js';
 import { adminRoute, ADMIN_PREFIXES } from './mockAdmin.js';
 import { adminConsoleRoute, ADMIN_CONSOLE_PREFIXES } from './mockAdminConsole.js';
+import { commandRoute, COMMAND_PREFIXES } from './mockCommand.js';
 import { workspaceRoute, WORKSPACE_PREFIXES } from './mockWorkspace.js';
 import { mockBooks, mockNotes, mockReading, mockSessions, mockStats, mockSubjects, mockUser } from './mockData.js';
 
@@ -261,6 +262,7 @@ const DELEGATES = [
   { owns: (path) => path.startsWith('/api/exam-sessions'), route: examRoute },
   { owns: (path) => STUDY_PREFIXES.some((prefix) => path.startsWith(prefix)), route: studyRoute },
   { owns: (path) => FEEDBACK_PREFIXES.some((prefix) => path.startsWith(prefix)), route: feedbackRoute },
+  { owns: (path) => COMMAND_PREFIXES.some((prefix) => path.startsWith(prefix)), route: commandRoute },
   { owns: (path) => ADMIN_PREFIXES.some((prefix) => path.startsWith(prefix)), route: adminRoute },
   { owns: (path) => ADMIN_CONSOLE_PREFIXES.some((prefix) => path.startsWith(prefix)), route: adminConsoleRoute },
   { owns: (path) => WORKSPACE_PREFIXES.some((prefix) => path.startsWith(prefix)), route: workspaceRoute },

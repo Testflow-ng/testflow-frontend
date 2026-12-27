@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Award, BookOpen, Target, Users, Zap, Settings, User, LogOut } from 'lucide-react';
 import { Badge, Button, DropdownMenu, IconButton, SearchField, useToast } from '../../../components/ui/index.js';
 import StatCard from '../../../components/data/StatCard.jsx';
-import { BrandBarChart, BrandDonutChart, BrandLineChart, BrandRadarChart } from '../../../components/data/charts.jsx';
+import { BrandAreaChart, BrandBarChart, BrandDonutChart, BrandLineChart, BrandMultiLineChart, BrandRadarChart } from '../../../components/data/charts.jsx';
 import DataTable from '../../../components/data/DataTable.jsx';
 import FilterableList from '../../../components/data/FilterableList.jsx';
 import LeaderboardRow from '../../../components/data/LeaderboardRow.jsx';
@@ -39,7 +39,7 @@ import { AchievementBadge, StreakBadge } from '../components/data/Badges.jsx';
   },
   {
     id: 'charts', name: 'Charts', category: 'Data', source: ['data/charts.jsx', 'data/useBrandColors.js'],
-    description: 'Brand-coloured Recharts: bar, line, donut and radar. Animations are opt-in with `animate`.',
+    description: 'Brand-coloured Recharts: bar, line, area, multi-line, donut and radar. Animations are opt-in with `animate`.',
     keywords: ['graph', 'bar', 'line', 'donut', 'pie', 'radar', 'analytics', 'recharts', 'plot'],
     Preview: () => (
       <div className="grid gap-6 md:grid-cols-2">
@@ -47,9 +47,11 @@ import { AchievementBadge, StreakBadge } from '../components/data/Badges.jsx';
         <BrandLineChart label="Score over time" data={weekly} height={220} />
         <BrandDonutChart label="Results split" data={split} centerLabel="62%" height={200} />
         <BrandRadarChart label="Strength by topic" data={topics} height={240} />
+        <BrandAreaChart label="Revenue over time" data={weekly} height={220} />
+        <BrandMultiLineChart label="Signups and exams" data={weekly.map((d) => ({ name: d.name, signups: d.value, exams: Math.round(d.value / 2) }))} series={[{ key: 'signups', label: 'Signups' }, { key: 'exams', label: 'Exams' }]} height={220} />
       </div>
     ),
-    usage: `import { BrandBarChart, BrandLineChart, BrandDonutChart, BrandRadarChart } from '../components/data/charts.jsx';
+    usage: `import { BrandAreaChart, BrandBarChart, BrandDonutChart, BrandLineChart, BrandMultiLineChart, BrandRadarChart } from '../components/data/charts.jsx';
 
 // data is [{ name, value }]. Pass \`label\` for screen readers and \`animate\` to draw it in.
 <BrandBarChart label="Questions answered this week" data={weekly} height={240} animate />

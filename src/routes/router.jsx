@@ -68,7 +68,6 @@ import WorkspaceDomains from '../features/workspace/screens/DomainsScreen.jsx';
 import WorkspaceBillingComplete from '../features/workspace/screens/BillingCompleteScreen.jsx';
 import WorkspaceBilling from '../features/workspace/screens/BillingScreen.jsx';
 import WorkspaceBillingCheckout from '../features/workspace/screens/BillingCheckoutScreen.jsx';
-import OverviewScreen from '../features/admin/screens/OverviewScreen.jsx';
 import UsersScreen from '../features/admin/screens/UsersScreen.jsx';
 import QuestionsScreen from '../features/admin/screens/QuestionsScreen.jsx';
 import QuestionEditorScreen from '../features/admin/screens/QuestionEditorScreen.jsx';
@@ -77,12 +76,18 @@ import ReportsScreen from '../features/admin/screens/ReportsScreen.jsx';
 import FeedbackScreen from '../features/admin/screens/FeedbackScreen.jsx';
 import VerificationsScreen from '../features/admin/screens/VerificationsScreen.jsx';
 import AdsScreen from '../features/admin/screens/AdsScreen.jsx';
-import ActivityScreen from '../features/admin/screens/ActivityScreen.jsx';
 import SettingsScreen from '../features/admin/screens/SettingsScreen.jsx';
 import BroadcastScreen from '../features/admin/screens/BroadcastScreen.jsx';
 import PublicQuestionPage from '../features/public-questions/pages/PublicQuestionPage.jsx';
 
 const uiKit = async () => ({ Component: (await import('../features/ui-kit/UiKitPage.jsx')).default });
+
+// Command centre screens are lazy: charts and finance tables should not
+// ride in the student bundle. Each resolves to a named/default export.
+const commandRoute = (load, name = 'default') => ({
+  lazy: async () => ({ Component: (await load())[name] }),
+  HydrateFallback: PageLoader,
+});
 
 export const routes = [
   {
@@ -243,9 +248,18 @@ export const routes = [
               {
                 element: <AdminLayout />,
                 children: [
-                  { path: 'admin', element: <OverviewScreen /> },
+                  { path: 'admin', ...commandRoute(() => import('../features/admin/screens/command/CommandOverviewScreen.jsx')) },
+                  { path: 'admin/organizations', ...commandRoute(() => import('../features/admin/screens/command/OrganizationsScreen.jsx')) },
+                  { path: 'admin/organizations/:id', ...commandRoute(() => import('../features/admin/screens/command/OrganizationsScreen.jsx'), 'OrganizationDetailScreen') },
+                  { path: 'admin/finance', ...commandRoute(() => import('../features/admin/screens/command/FinanceScreen.jsx')) },
+                  { path: 'admin/subscriptions', ...commandRoute(() => import('../features/admin/screens/command/SubscriptionsScreen.jsx')) },
+                  { path: 'admin/exams', ...commandRoute(() => import('../features/admin/screens/command/ExamsScreen.jsx')) },
+                  { path: 'admin/domains', ...commandRoute(() => import('../features/admin/screens/command/DomainsScreen.jsx')) },
+                  { path: 'admin/everybody', ...commandRoute(() => import('../features/admin/screens/command/EverybodyScreen.jsx')) },
+                  { path: 'admin/system', ...commandRoute(() => import('../features/admin/screens/command/SystemScreen.jsx')) },
                   { path: 'admin/broadcast', element: <BroadcastScreen /> },
                   { path: 'admin/users', element: <UsersScreen /> },
+                  { path: 'admin/users/:id', ...commandRoute(() => import('../features/admin/screens/command/UserDetailScreen.jsx')) },
                   { path: 'admin/questions', element: <QuestionsScreen /> },
                   { path: 'admin/questions/new', element: <QuestionEditorScreen /> },
                   { path: 'admin/questions/:id/edit', element: <QuestionEditorScreen /> },
@@ -255,7 +269,7 @@ export const routes = [
                   { path: 'admin/library', element: <AdminLibraryScreen /> },
                   { path: 'admin/verifications', element: <VerificationsScreen /> },
                   { path: 'admin/ads', element: <AdsScreen /> },
-                  { path: 'admin/activity', element: <ActivityScreen /> },
+                  { path: 'admin/activity', ...commandRoute(() => import('../features/admin/screens/command/ActivityCommandScreen.jsx')) },
                   { path: 'admin/settings', element: <SettingsScreen /> },
                   // Old addresses, kept so bookmarks still work.
                   { path: 'admin/students', element: <Navigate to="/admin/users" replace /> },

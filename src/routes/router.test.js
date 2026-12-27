@@ -20,3 +20,20 @@ describe('library routes', () => {
     expect(leafPath('/library')).toBe('library');
   });
 });
+
+describe('admin command centre routes', () => {
+  it('matches every command page', () => {
+    for (const path of [
+      '/admin', '/admin/organizations', '/admin/finance', '/admin/subscriptions',
+      '/admin/exams', '/admin/domains', '/admin/everybody', '/admin/system', '/admin/activity',
+    ]) {
+      expect(leafPath(path), path).toBe(path.slice(1));
+    }
+  });
+
+  it('keeps detail routes distinct from list routes', () => {
+    expect(leafPath('/admin/organizations/org1')).toBe('admin/organizations/:id');
+    expect(leafPath('/admin/users')).toBe('admin/users');
+    expect(leafPath('/admin/users/u1')).toBe('admin/users/:id');
+  });
+});
