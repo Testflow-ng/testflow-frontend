@@ -7,8 +7,9 @@ import { useOrganizations } from '../../features/workspace/useWorkspace.js';
 import { LOGIN_PATH, REGISTER_PATH } from '../../features/auth/paths.js';
 
 const DEFAULT_LINKS = [
-  { to: '/#approach', label: 'Our approach' },
+  { to: '/#approach', label: 'Approach' },
   { to: '/#subjects', label: 'Courses' },
+  { to: '/everybody', label: 'For schools' },
   { to: '/#how-it-works', label: 'How it works' },
   { to: '/#faq', label: 'FAQs' },
   { to: '/ads', label: 'Advertise' },
@@ -24,7 +25,7 @@ function LandingNav({
   const { isAuthenticated } = useAuth();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
-  const { data: orgs } = useOrganizations();
+  const { data: orgs } = useOrganizations({ enabled: isAuthenticated });
   const hasOrg = Boolean(Array.isArray(orgs) && orgs.length > 0);
   const org = hasOrg ? orgs[0] : null;
 
@@ -49,8 +50,8 @@ function LandingNav({
     <div className="nav-shell">
       <header className="container nav">
         <Link to="/" className="logo" aria-label="Testflow home">
-          <Logo size={28} withWordmark={false} />
-          Testflow
+          <span className="logo-chip"><Logo size={20} withWordmark={false} /></span>
+          <span className="logo-word">Testflow</span>
         </Link>
         <nav aria-label="Main">
           {links.map(({ to, label }) => (
@@ -59,8 +60,8 @@ function LandingNav({
             </Link>
           ))}
           {isAuthenticated && hasOrg && !isEverybodyPage && (
-            <Link to="/workspace" className="flex items-center gap-1 font-semibold text-primary">
-              <Building2 size={14} /> Workspace
+            <Link to="/workspace" className="nav-workspace">
+              <Building2 size={14} aria-hidden="true" /> Workspace
             </Link>
           )}
         </nav>

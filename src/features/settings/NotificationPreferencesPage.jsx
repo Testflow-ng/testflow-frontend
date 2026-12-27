@@ -152,7 +152,7 @@ function NotificationPreferencesPage() {
       {/* Push Notification Device Status Card */}
       <Card padding="md" className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3.5">
-          <span className={`flex size-11 shrink-0 items-center justify-center rounded-2xl ${
+          <span className={`flex size-11 shrink-0 items-center justify-center rounded-[12px] ${
             isGranted ? 'bg-success/10 text-success' : isDenied ? 'bg-danger/10 text-danger' : 'bg-primary/10 text-primary'
           }`}>
             <Smartphone size={20} aria-hidden="true" />

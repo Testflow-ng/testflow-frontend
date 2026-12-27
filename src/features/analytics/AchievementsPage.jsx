@@ -1,6 +1,5 @@
 import { Trophy } from 'lucide-react';
 import { Banner, Card, ProgressBar, ProgressRing, SkeletonCard } from '../../components/ui/index.js';
-import Mascot from '../../components/brand/Mascot.jsx';
 import Screen, { PageHeader } from '../../components/layout/Screen.jsx';
 import { AchievementBadge } from '../../components/data/Badges.jsx';
 import { useStats } from './useStats.js';
@@ -44,9 +43,9 @@ function AchievementsPage() {
         ) : stats ? (
           <>
             <Card padding="lg" className="grid items-center gap-6 bg-[var(--brand-lavender)] sm:grid-cols-[auto_1fr_auto]">
-              <Mascot mood={flo.mood} animation="float" size={120} className="mx-auto" />
+              <span className="mx-auto flex size-16 items-center justify-center rounded-[14px] border border-primary/15 bg-surface text-primary"><Trophy size={28} aria-hidden="true" /></span>
               <div className="text-center sm:text-left">
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">Your collection</p>
+                <p className="tf-kicker text-primary">Your collection</p>
                 <h2 className="mt-1 font-heading text-2xl font-extrabold tracking-tight text-foreground-strong">
                   {earned} of {list.length} <em className="tf-accent font-normal">earned</em>
                 </h2>
@@ -61,7 +60,7 @@ function AchievementsPage() {
 
             {next && (
               <section aria-labelledby="next-up">
-                <h2 id="next-up" className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-muted">Next up</h2>
+                <h2 id="next-up" className="mb-3 tf-kicker text-muted">Next up</h2>
                 <Card className="flex flex-col gap-4 sm:flex-row sm:items-center">
                   <div className="sm:w-80">
                     <AchievementBadge

@@ -120,7 +120,7 @@ function PostUtmeRadarChart({ stats = [] }) {
             </ResponsiveContainer>
         ) : (
             <div className="text-center p-8">
-                <div className="size-16 rounded-3xl bg-surface-strong border border-border flex items-center justify-center mx-auto mb-4 text-muted/30">
+                <div className="size-16 rounded-[16px] bg-surface-strong border border-border flex items-center justify-center mx-auto mb-4 text-muted/30">
                     <Target size={32} />
                 </div>
                 <h4 className="text-xs font-black text-foreground-strong uppercase tracking-tight">Insufficient Data</h4>

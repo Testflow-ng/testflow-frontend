@@ -33,7 +33,7 @@ function Screen({
   return (
     <Component
       className={cn(
-        'mx-auto w-full min-w-0 max-w-full flex-1 pt-5 tf-gutter tf-nav-clearance sm:pt-6',
+        'mx-auto w-full min-w-0 max-w-full flex-1 pt-6 tf-gutter tf-nav-clearance sm:pt-8',
         widths[width] ?? widths.lg,
         className,
       )}
@@ -52,18 +52,18 @@ function Screen({
  */
 function ScreenHeader({ title, subtitle, action, eyebrow, breadcrumbs, back, className }) {
   return (
-    <header className={cn('flex flex-col gap-3', className)}>
+    <header className={cn('flex flex-col gap-3 border-b border-border pb-5', className)}>
       {back ? <BackButton to={back === true ? undefined : back} className="-mb-1 self-start" /> : null}
       {breadcrumbs ? <Breadcrumb items={breadcrumbs} /> : null}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
-          {eyebrow ? <p className="mb-1 text-xs font-bold uppercase tracking-[0.12em] text-primary">{eyebrow}</p> : null}
-          <h1 className="font-heading text-[1.75rem] font-extrabold leading-tight tracking-tight text-foreground-strong">
+          {eyebrow ? <p className="tf-kicker mb-1.5 text-primary">{eyebrow}</p> : null}
+          <h1 className="font-heading text-[1.9rem] font-extrabold leading-[1.04] tracking-tight text-foreground-strong sm:text-[2.15rem]">
             {title}
           </h1>
-          {subtitle ? <p className="mt-1.5 text-[15px] leading-snug text-muted">{subtitle}</p> : null}
+          {subtitle ? <p className="mt-2 max-w-[64ch] text-sm leading-relaxed text-muted sm:text-[15px]">{subtitle}</p> : null}
         </div>
-        {action ? <div className="flex flex-wrap items-center gap-2 sm:shrink-0 sm:pt-1">{action}</div> : null}
+        {action ? <div className="flex flex-wrap items-center gap-2 sm:shrink-0 sm:pb-0.5">{action}</div> : null}
       </div>
     </header>
   );

@@ -1,5 +1,5 @@
 import { Modal, Button } from '../../components/ui/index.js';
-import Mascot from '../../components/brand/Mascot.jsx';
+import { Trophy } from 'lucide-react';
 import Confetti from '../../components/brand/Confetti.jsx';
 
 /**
@@ -38,18 +38,13 @@ function AchievementUnlock({ achievements, open, onClose }) {
       <div className="relative overflow-hidden py-1">
         <Confetti active={open} />
 
-        <Mascot
-          mood="applauding"
-          animation="bounce"
-          size={104}
-          className="relative mx-auto text-score-good"
-        />
+<span className="flex size-14 shrink-0 items-center justify-center rounded-[14px] border relative mx-auto border-success/30 bg-success/10 text-score-good"><Trophy size={26} aria-hidden="true" /></span>
 
         <ul className="relative mt-4 flex flex-col gap-2">
           {achievements.map((a) => (
             <li
               key={a.key}
-              className="rounded-2xl border border-success/25 bg-success/5 px-4 py-3 text-center"
+              className="rounded-[12px] border border-success/25 bg-success/5 px-4 py-3 text-center"
             >
               <p className="text-[15px] font-bold text-foreground-strong">{a.label}</p>
               <p className="mt-0.5 text-[13px] text-muted">{a.description}</p>

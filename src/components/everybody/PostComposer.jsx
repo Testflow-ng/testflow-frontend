@@ -21,7 +21,7 @@ function PostComposer({ onSubmit, canAnnounce = false, max = 2000, placeholder =
     }
   };
   return (
-    <form onSubmit={send} className="space-y-3 rounded-[20px] border border-border bg-surface p-4">
+    <form onSubmit={send} className="space-y-3 rounded-[14px] border border-border bg-surface p-4">
       <Textarea rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder={placeholder} aria-label="Write a post" aria-invalid={over || undefined} />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">

@@ -1,5 +1,5 @@
 import { Outlet, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import Header from '../components/Header.jsx';
 import AppSidebar from '../components/AppSidebar.jsx';
 import TourProvider from '../features/tour/TourProvider.jsx';
@@ -23,13 +23,14 @@ const EXAM_PATTERN = /^\/exam\/[^/]+(\/report)?$/;
 const LIVE_ROOM_PATTERN = /^\/(live|live-cbt)\/[^/]+$/;
 
 const pageVariants = {
-  initial: { opacity: 0 },
-  animate: { opacity: 1 },
+  initial: { opacity: 0, y: 6 },
+  animate: { opacity: 1, y: 0 },
 };
 
 function RootLayout() {
   const { isAuthenticated, isLoading } = useAuth();
   const location = useLocation();
+  const reduceMotion = useReducedMotion();
 
   const isLanding = isLandingPath(location.pathname);
   const isExamPage = EXAM_PATTERN.test(location.pathname);
@@ -73,10 +74,10 @@ function RootLayout() {
             entry beside it changes.
           */
           key={isKit ? 'ui-kit' : location.pathname}
-          variants={pageVariants}
-          initial="initial"
-          animate="animate"
-          transition={{ duration: 0.15, ease: 'easeOut' }}
+          variants={reduceMotion ? undefined : pageVariants}
+          initial={reduceMotion ? false : 'initial'}
+          animate={reduceMotion ? undefined : 'animate'}
+          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
           className="flex w-full min-w-0 max-w-full flex-1 flex-col"
         >
           <Outlet />

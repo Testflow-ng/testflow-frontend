@@ -1,7 +1,7 @@
 // DEV ONLY: sample data for the organisation console (Testflow for Everyone). Edit freely.
 const ago = (d) => new Date(Date.now() - d * 86400000).toISOString();
 
-let org = { id: 'o1', name: 'Grace CBT', slug: 'grace', plan: 'pro', payout: { status: 'none', platformPercent: 10 } };
+let org = { id: 'o1', name: 'Grace CBT', slug: 'grace', plan: 'pro', myRole: 'owner', payout: { status: 'none', platformPercent: 10 } };
 let site = {
   version: 1, publishedAt: null, hasUnpublished: true, template: 'modern',
   brand: { name: 'Grace CBT', tagline: 'Pass JAMB with Grace', logoUrl: '', primaryColor: '#163a5f', accentColor: '#f5c542' },
@@ -76,6 +76,8 @@ export function workspaceRoute(method, path, body, config = {}) {
   // org subscription checkout (new native bank transfer)
   const oco = p.match(/^\/organizations\/([^/]+)\/subscriptions\/([^/]+)\/checkout$/);
   if (oco && method === 'POST') { const amt = subscription.priceMinor || 700000; return { reference: 'SUB-MOCK1', amountKobo: amt, currency: 'NGN', status: 'initialized', transferInstructions: { bankName: 'Wema Bank', accountName: 'TestFlow Ltd', accountNumber: '0123456789', amountKobo: amt, currency: 'NGN', transferReference: 'SUB-MOCK1', expiresAt: new Date(Date.now()+3600000).toISOString(), displayText: 'Transfer exact amount.' } }; }
+  const occ = p.match(/^\/organizations\/([^/]+)\/subscriptions\/([^/]+)\/checkout\/cancel$/);
+  if (occ && method === 'POST') return { status: 'abandoned', cancelled: true, reference: body.reference ?? 'SUB-MOCK1' };
   const ocs = p.match(/^\/organizations\/([^/]+)\/subscriptions\/([^/]+)\/checkout-status$/);
   if (ocs && method === 'GET') { return { reference: params.reference ?? 'SUB-MOCK1', status: 'initialized', amountKobo: 1300000, currency: 'NGN', transferInstructions: { bankName: 'Wema Bank', accountName: 'TestFlow Ltd', accountNumber: '0123456789', amountKobo: 1300000, currency: 'NGN', transferReference: params.reference ?? 'SUB-MOCK1', expiresAt: new Date(Date.now()+3600000).toISOString(), displayText: 'Transfer exact amount.' } }; }
   const ops = p.match(/^\/organizations\/([^/]+)\/subscriptions\/([^/]+)\/payment-status$/);

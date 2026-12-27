@@ -57,7 +57,7 @@ function MigrationModal({ open, onOpenChange }) {
                <h3 className="text-xl font-black text-foreground-strong">Account Migrated Successfully</h3>
                <p className="text-sm text-muted mt-2">Your account has been upgraded to University Mode. You now have access to 100L courses.</p>
             </div>
-            <Button fullWidth onClick={() => { onOpenChange(false); navigate('/courses'); }} className="h-12 rounded-2xl">
+            <Button fullWidth onClick={() => { onOpenChange(false); navigate('/courses'); }} className="h-12 rounded-[12px]">
                Start 100L Practice
                <ChevronRight size={18} className="ml-2" />
             </Button>
@@ -75,7 +75,7 @@ function MigrationModal({ open, onOpenChange }) {
       size="md"
     >
       <div className="space-y-6 pt-4">
-        <div className="rounded-2xl bg-primary/5 p-4 border border-primary/10 flex items-start gap-3">
+        <div className="rounded-[12px] bg-primary/5 p-4 border border-primary/10 flex items-start gap-3">
            <Sparkles size={20} className="text-primary shrink-0 mt-0.5" />
            <p className="text-xs leading-relaxed text-foreground-strong font-medium">
              Congratulations on your admission! Migrating will hide Post-UTME features and unlock the full University course bank for your department.
@@ -87,7 +87,7 @@ function MigrationModal({ open, onOpenChange }) {
            <select
               value={department}
               onChange={(e) => setDepartment(e.target.value)}
-              className="h-12 w-full rounded-2xl border border-border bg-surface-strong px-4 font-bold text-foreground-strong outline-none focus:border-primary transition-all appearance-none"
+              className="h-12 w-full rounded-[12px] border border-border bg-surface-strong px-4 font-bold text-foreground-strong outline-none focus:border-primary transition-all appearance-none"
            >
               <option value="" disabled>Select Department</option>
               {DEPARTMENTS.map(dept => (
@@ -103,11 +103,11 @@ function MigrationModal({ open, onOpenChange }) {
               value={matricNumber}
               onChange={(e) => setMatricNumber(e.target.value.toUpperCase())}
               placeholder="e.g. CSC/2024/001"
-              className="h-12 w-full rounded-2xl border border-border bg-surface-strong px-4 font-bold text-foreground-strong outline-none focus:border-primary transition-all"
+              className="h-12 w-full rounded-[12px] border border-border bg-surface-strong px-4 font-bold text-foreground-strong outline-none focus:border-primary transition-all"
            />
         </div>
 
-        <Alert variant="warning" className="rounded-2xl">
+        <Alert variant="warning" className="rounded-[12px]">
            This action is permanent. You will not be able to return to Post-UTME mode after migrating.
         </Alert>
 
@@ -116,7 +116,7 @@ function MigrationModal({ open, onOpenChange }) {
           onClick={handleMigrate}
           disabled={!department}
           loading={mutation.isPending}
-          className="h-14 rounded-2xl shadow-xl shadow-primary/20"
+          className="h-14 rounded-[12px] shadow-xl shadow-primary/20"
           leadingIcon={<GraduationCap size={24} />}
         >
           Migrate My Account

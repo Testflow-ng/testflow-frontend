@@ -30,7 +30,7 @@ function ToastItem({ toast, onClose }) {
       onMouseLeave={arm}
       onFocus={() => clearTimeout(timer.current)}
       onBlur={arm}
-      className="tf-toast pointer-events-auto flex w-fit min-w-[15rem] max-w-[min(22rem,calc(100vw-2rem))] items-start gap-2.5 rounded-2xl border border-border bg-surface py-2.5 pl-3.5 pr-2.5 shadow-[0_10px_30px_-12px_rgba(27,67,50,0.3)]"
+      className="tf-toast pointer-events-auto flex w-fit min-w-[15rem] max-w-[min(22rem,calc(100vw-2rem))] items-start gap-2.5 rounded-[12px] border border-border-strong bg-surface py-2.5 pl-3.5 pr-2.5 shadow-[var(--shadow-md)]"
     >
       <Icon size={18} strokeWidth={1.8} aria-hidden="true" className={cn('mt-0.5 shrink-0', ring)} />
       <div className="min-w-0 flex-1">
@@ -41,7 +41,7 @@ function ToastItem({ toast, onClose }) {
         type="button"
         onClick={() => onClose(toast.id)}
         aria-label="Dismiss notification"
-        className="-my-0.5 flex size-7 shrink-0 items-center justify-center rounded-full text-muted hover:bg-surface-strong hover:text-foreground-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="-my-0.5 flex size-7 shrink-0 items-center justify-center rounded-[6px] text-muted hover:bg-surface-strong hover:text-foreground-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         <X size={15} aria-hidden="true" />
       </button>

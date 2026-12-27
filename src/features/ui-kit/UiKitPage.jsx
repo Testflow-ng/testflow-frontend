@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { Monitor, Package } from 'lucide-react';
 import { Badge, Button, Card } from '../../components/ui/index.js';
-import Mascot from '../../components/brand/Mascot.jsx';
 import { ENTRIES, searchEntries } from './registry.js';
 import UiKitSidebar from './UiKitSidebar.jsx';
 import KitEntry from './KitEntry.jsx';
@@ -33,7 +32,7 @@ function UiKitPage() {
     <>
       <div className="lg:hidden">
         <div className="mx-auto flex min-h-svh max-w-[26rem] flex-col items-center justify-center gap-5 px-6 text-center">
-          <Mascot mood="thinking" size={96} />
+          <span className="flex size-14 shrink-0 items-center justify-center rounded-[14px] border border-border bg-surface-strong text-muted"><Monitor size={26} aria-hidden="true" /></span>
           <h1 className="font-heading text-2xl font-extrabold tracking-tight text-foreground-strong">The UI Kit is made for desktop</h1>
           <p className="text-sm leading-relaxed text-muted">It shows live components next to their code, which needs a wide screen. Open this page on a laptop or desktop.</p>
           <Link to="/"><Button variant="outline" leadingIcon={<Monitor size={16} />}>Back to Testflow</Button></Link>
@@ -46,7 +45,7 @@ function UiKitPage() {
         <div className="mx-auto w-full max-w-[100rem] px-8 pb-24 pt-12 2xl:px-12">
           <header className="flex items-start justify-between gap-6">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">Developers</p>
+              <p className="tf-kicker text-primary">Developers</p>
               <h1 className="mt-2 font-heading text-[2rem] font-extrabold leading-tight tracking-tight text-foreground-strong">UI Kit</h1>
               <p className="mt-2 text-[15px] text-muted">Every shared component, live. Pick one in the sidebar, try it, then copy its code.</p>
             </div>
@@ -63,7 +62,7 @@ function UiKitPage() {
             ) : (
               <>
                 <div className="mb-8 max-w-[70ch]">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">{entry.category}</p>
+                  <p className="tf-kicker text-primary">{entry.category}</p>
                   <h2 id="entry-title" className="mt-2 font-heading text-2xl font-extrabold tracking-tight text-foreground-strong">{entry.name}</h2>
                   <p className="mt-2 text-[15px] leading-relaxed text-muted">{entry.description}</p>
                 </div>

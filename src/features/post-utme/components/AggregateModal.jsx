@@ -61,7 +61,7 @@ function AggregateModal({ open, onOpenChange }) {
               value={jambScore}
               onChange={(e) => setJambScore(e.target.value)}
               placeholder="e.g. 280"
-              className="h-12 w-full rounded-2xl border border-border bg-surface-strong px-4 font-bold text-foreground-strong outline-none focus:border-primary transition-all"
+              className="h-12 w-full rounded-[12px] border border-border bg-surface-strong px-4 font-bold text-foreground-strong outline-none focus:border-primary transition-all"
            />
         </div>
 
@@ -72,7 +72,7 @@ function AggregateModal({ open, onOpenChange }) {
               value={department}
               onChange={(e) => setDepartment(e.target.value)}
               placeholder="e.g. Computer Science"
-              className="h-12 w-full rounded-2xl border border-border bg-surface-strong px-4 font-bold text-foreground-strong outline-none focus:border-primary transition-all"
+              className="h-12 w-full rounded-[12px] border border-border bg-surface-strong px-4 font-bold text-foreground-strong outline-none focus:border-primary transition-all"
            />
         </div>
 
@@ -101,7 +101,7 @@ function AggregateModal({ open, onOpenChange }) {
            </div>
         </div>
 
-        <div className="rounded-2xl bg-indigo-500/5 p-4 border border-indigo-500/10">
+        <div className="rounded-[12px] bg-indigo-500/5 p-4 border border-indigo-500/10">
            <div className="flex items-center gap-2 mb-2 text-indigo-500">
               <Calculator size={16} />
               <span className="text-[10px] font-black uppercase tracking-widest">OAU Aggregate Calculation</span>
@@ -116,7 +116,7 @@ function AggregateModal({ open, onOpenChange }) {
           fullWidth
           onClick={handleSave}
           loading={mutation.isPending}
-          className="h-12 rounded-2xl shadow-xl shadow-primary/20"
+          className="h-12 rounded-[12px] shadow-xl shadow-primary/20"
           leadingIcon={<Save size={20} />}
         >
           Save & Calculate

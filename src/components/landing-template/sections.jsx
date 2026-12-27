@@ -22,7 +22,7 @@ const Heading = ({ eyebrow, title, accent, side, as: Tag = 'h2' }) => (
 
 export function Hero({ section, plans }) {
   const { isAuthenticated } = useAuth();
-  const { data: orgs } = useOrganizations();
+  const { data: orgs } = useOrganizations({ enabled: isAuthenticated });
   const hasOrg = Boolean(Array.isArray(orgs) && orgs.length > 0);
   const Visual = VISUALS[section.visual];
   const img = section.image;
@@ -302,7 +302,7 @@ export function Faq({ section }) {
 
 export function FinalCta({ section }) {
   const { isAuthenticated } = useAuth();
-  const { data: orgs } = useOrganizations();
+  const { data: orgs } = useOrganizations({ enabled: isAuthenticated });
   const hasOrg = Boolean(Array.isArray(orgs) && orgs.length > 0);
 
   let cta = section.cta;

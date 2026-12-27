@@ -22,7 +22,6 @@ import ReportQuestionDialog from './ReportQuestionDialog.jsx';
 import { useBookmarkedIds, useToggleBookmark } from '../bookmarks/useBookmarks.js';
 import StatCard from '../../components/data/StatCard.jsx';
 import OptionRow from '../../components/exam/OptionRow.jsx';
-import Mascot from '../../components/brand/Mascot.jsx';
 import Confetti from '../../components/brand/Confetti.jsx';
 import { moodForScore } from '../../components/brand/mascotMood.js';
 import { useStats } from '../analytics/useStats.js';
@@ -200,21 +199,21 @@ function ExamResultPage() {
         `relative` + `overflow-hidden` keeps the confetti inside the card rather
         than over the whole page, so it never lands on the review list below.
       */}
-      <div
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
         className={cn(
-          'relative overflow-hidden rounded-2xl border px-5 pb-7 pt-6 text-center',
+          'relative overflow-hidden rounded-[16px] border px-5 pb-7 pt-6 text-center shadow-[var(--shadow-sm)] sm:px-8 sm:pb-9 sm:pt-8',
           tone.bg,
           tone.border,
         )}
       >
         <Confetti active={reaction.confetti} />
 
-        <Mascot
-          mood={reaction.mood}
-          animation={reaction.animation}
-          size={104}
-          className={cn('relative mx-auto', tone.color)}
-        />
+        <span className="relative mx-auto flex size-14 items-center justify-center rounded-[14px] border border-border bg-surface">
+          <Award size={26} className={tone.color} aria-hidden="true" />
+        </span>
 
         <p className="relative mt-2 font-mono text-xs font-bold uppercase tracking-widest text-muted">
           {result.subjectCode}
@@ -235,13 +234,13 @@ function ExamResultPage() {
         <p className={cn('relative mt-2.5 text-[14px] font-semibold', tone.color)}>
           {reaction.line}
         </p>
-      </div>
+      </motion.div>
 
       {isPostUtme && aggregate && (
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-4 rounded-3xl bg-foreground p-6 text-background overflow-hidden relative"
+          className="mt-4 rounded-[16px] bg-foreground p-6 text-background overflow-hidden relative"
         >
           <div className="absolute -right-6 -top-6 size-24 bg-primary/20 rounded-full blur-2xl" />
           <div className="flex items-center justify-between mb-4">
@@ -366,7 +365,7 @@ function ExamResultPage() {
       </div>
 
       {visibleQuestions.length === 0 ? (
-        <p className="mt-3 rounded-[20px] border border-border bg-surface p-4 text-sm font-medium text-muted">
+        <p className="mt-3 rounded-[14px] border border-border bg-surface p-4 text-sm font-medium text-muted">
           {filter === 'wrong'
             ? 'Nothing wrong on this paper.'
             : 'You answered every question.'}

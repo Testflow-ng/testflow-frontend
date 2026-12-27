@@ -22,10 +22,10 @@ function Card({ as: Component = 'div', padding = 'md', raised = true, hover = fa
       className={cn(
         'transition-all duration-300 motion-reduce:transition-none',
         // flushMobile: no box on phones (the content sits straight on the page); the normal card from sm up.
-        flushMobile ? 'sm:rounded-[20px] sm:border sm:border-border sm:bg-surface' : 'rounded-[20px] border border-border bg-surface',
-        raised && (flushMobile ? 'sm:shadow-[0_1px_2px_rgba(27,67,50,0.04),0_8px_24px_-12px_rgba(27,67,50,0.12)]' : 'shadow-[0_1px_2px_rgba(27,67,50,0.04),0_8px_24px_-12px_rgba(27,67,50,0.12)]'),
-        hover && 'hover:shadow-md hover:-translate-y-0.5 hover:border-border-strong',
-        flushMobile ? 'sm:p-8' : paddings[padding],
+        flushMobile ? 'sm:rounded-[14px] sm:border sm:border-border sm:bg-surface' : 'rounded-[14px] border border-border bg-surface',
+        raised && (flushMobile ? 'sm:shadow-[var(--shadow-sm)]' : 'shadow-[var(--shadow-sm)]'),
+        hover && 'hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[var(--shadow-md)]',
+        flushMobile ? 'sm:p-7' : paddings[padding],
         className,
       )}
       {...props}

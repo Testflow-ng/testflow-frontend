@@ -30,7 +30,7 @@ function PlanChangeDialog({ open, onOpenChange, plans, currentKey, onConfirm, no
       <fieldset className="space-y-2.5 pb-2">
         <legend className="sr-only">Plans</legend>
         {plans.map((p) => (
-          <div key={p.key} className={`rounded-2xl border p-3.5 ${pick === p.key ? 'border-primary bg-[var(--brand-lavender)]/50' : 'border-border'}`}>
+          <div key={p.key} className={`rounded-[12px] border p-3.5 ${pick === p.key ? 'border-primary bg-[var(--brand-lavender)]/50' : 'border-border'}`}>
             <Radio name="plan" checked={pick === p.key} onChange={() => setPick(p.key)} label={<span className="flex flex-wrap items-baseline gap-x-2"><b>{p.name}</b><span>{formatMoney(p.priceMinor, p.currency)} / {p.interval}</span>{p.key === currentKey && <span className="text-xs font-bold text-primary">Current</span>}</span>} hint={p.adsEnabled ? 'Shows sponsored ads to your students' : 'Ad-free'} />
           </div>
         ))}

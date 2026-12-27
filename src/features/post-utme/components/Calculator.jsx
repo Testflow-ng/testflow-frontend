@@ -73,7 +73,7 @@ function Calculator({ onClose }) {
       dragMomentum={false}
       initial={{ opacity: 0, scale: 0.9, y: 20 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
-      className="fixed bottom-24 right-6 z-[60] w-72 overflow-hidden rounded-3xl border border-border bg-surface shadow-2xl shadow-black/20"
+      className="fixed bottom-24 right-6 z-[60] w-72 overflow-hidden rounded-[16px] border border-border bg-surface shadow-2xl shadow-black/20"
     >
       {/* Header */}
       <div className="flex cursor-move items-center justify-between bg-surface-strong px-4 py-3">

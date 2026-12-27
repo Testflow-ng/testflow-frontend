@@ -16,7 +16,7 @@ function AdSlot({ placement, minHeight = 100, className, variant = 'card' }) {
   if (variant === 'compact') {
     if (!ad.isHouseAd || !ad.houseAd) {
       return (
-        <aside aria-label="Advertisement" className={cn('rounded-2xl border border-border bg-surface p-2.5', className)}>
+        <aside aria-label="Advertisement" className={cn('rounded-[12px] border border-border bg-surface p-2.5', className)}>
           <GoogleAdUnit publisherId={ad.publisherId} slotId={ad.slotId} minHeight={60} />
         </aside>
       );
@@ -28,7 +28,7 @@ function AdSlot({ placement, minHeight = 100, className, variant = 'card' }) {
     const isExternal = isWhatsapp || ctaHref.startsWith('http');
 
     return (
-      <aside aria-label="Sponsored" className={cn('flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-border bg-surface-subtle/80 p-3 shadow-xs hover:border-primary/40 transition', className)}>
+      <aside aria-label="Sponsored" className={cn('flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-[12px] border border-border bg-surface-subtle/80 p-3 shadow-xs hover:border-primary/40 transition', className)}>
         <div className="flex items-center gap-3 min-w-0">
           {houseAd.imageUrl ? (
             <img src={houseAd.imageUrl} alt="" className="size-14 rounded-xl object-cover shrink-0 border border-border/60" />
@@ -71,7 +71,7 @@ function AdSlot({ placement, minHeight = 100, className, variant = 'card' }) {
   }
 
   return (
-    <aside aria-label="Advertisement" className={cn('rounded-[20px] border border-border bg-surface p-3', className)}>
+    <aside aria-label="Advertisement" className={cn('rounded-[14px] border border-border bg-surface p-3', className)}>
       <div className="mb-2 flex items-center justify-between px-1 text-[11px]">
         <span className="font-semibold uppercase tracking-[0.14em] text-muted">
           {ad.isHouseAd ? 'Sponsored' : 'Advertisement'}

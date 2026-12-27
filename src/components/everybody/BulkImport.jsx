@@ -47,7 +47,7 @@ function BulkImport({ validateRow = validateQuestionRow, columns = [{ key: 'stem
       {rows && (
         <>
           {bad.length > 0 ? <Alert variant="danger">{bad.length} of {rows.length} rows need fixing. Fix the file and choose it again.</Alert> : <Alert variant="success">All {rows.length} rows look good.</Alert>}
-          <div className="max-h-72 overflow-auto rounded-[20px] border border-border bg-surface">
+          <div className="max-h-72 overflow-auto rounded-[14px] border border-border bg-surface">
             <table className="w-full text-left text-sm">
               <caption className="sr-only">Import preview</caption>
               <thead><tr className="border-b border-border text-xs uppercase tracking-wide text-muted"><th className="px-3 py-2">#</th>{columns.map((c) => <th key={c.key} className="px-3 py-2">{c.header}</th>)}<th className="px-3 py-2">Check</th></tr></thead>

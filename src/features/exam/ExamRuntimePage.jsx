@@ -88,6 +88,15 @@ function ExamRuntime({ session }) {
   const pendingStrikeRef = useRef(null);
   const noticeTimerRef = useRef(null);
 
+  // Non-blocking notices: a modal alert() during a timed exam steals focus and burns seconds.
+  const flash = useCallback((message, tone = 'warning') => {
+    setNotice({ message, tone });
+    window.clearTimeout(noticeTimerRef.current);
+    noticeTimerRef.current = window.setTimeout(() => setNotice(null), 5000);
+  }, []);
+
+  useEffect(() => () => window.clearTimeout(noticeTimerRef.current), []);
+
   const persist = useCallback(
     (index, patch) => {
       setAnswers((prev) => {
@@ -96,13 +105,16 @@ function ExamRuntime({ session }) {
         return next;
       });
 
-      if (isPostUtme) {
-        apiClient.patch(saveUrl, { questionIndex: index, ...patch }).catch(() => {});
-      } else {
-        examApi.saveAnswer(id, { questionIndex: index, ...patch }).catch(() => {});
-      }
+      const request = isPostUtme
+        ? apiClient.patch(saveUrl, { questionIndex: index, ...patch })
+        : examApi.saveAnswer(id, { questionIndex: index, ...patch });
+      // There is no local sync queue in the web client yet. Tell the student when
+      // a save does not reach the server instead of assuming it will sync later.
+      request.catch(() => {
+        flash('That answer did not reach the server. Check your connection before continuing.', 'danger');
+      });
     },
-    [id, isPostUtme, saveUrl],
+    [id, isPostUtme, saveUrl, flash],
   );
 
   const submit = useCallback(async () => {
@@ -123,15 +135,20 @@ function ExamRuntime({ session }) {
       }
     } catch (err) {
       console.error('Submission Error:', err);
-    } finally {
       clearTimeout(stepA);
       clearTimeout(stepB);
+      submittingRef.current = false;
+      setSubmitting(false);
+      flash('Could not submit your paper. Check your connection and press Submit again.', 'danger');
+      return;
     }
+    clearTimeout(stepA);
+    clearTimeout(stepB);
 
     // A finished paper earns one short ad before the corrections (the result route reads this flag).
     markAdDue(id);
     navigate(`/exam/${id}/result${isPostUtme ? '?type=post-utme' : ''}`, { replace: true });
-  }, [id, navigate, isPostUtme]);
+  }, [id, navigate, isPostUtme, flash]);
 
   const remaining = useCountdown(session.expiresAt, submit);
 
@@ -205,15 +222,6 @@ function ExamRuntime({ session }) {
   const prev = useCallback(() => {
     if (current > 0) goTo(current - 1);
   }, [current, goTo]);
-
-  // Non-blocking notices: a modal alert() during a timed exam steals focus and burns seconds.
-  const flash = useCallback((message, tone = 'warning') => {
-    setNotice({ message, tone });
-    window.clearTimeout(noticeTimerRef.current);
-    noticeTimerRef.current = window.setTimeout(() => setNotice(null), 5000);
-  }, []);
-
-  useEffect(() => () => window.clearTimeout(noticeTimerRef.current), []);
 
   useEffect(() => {
     // Record the moment they leave (so a student who never returns is still counted),
@@ -709,7 +717,7 @@ function ExamRuntimePage() {
   if (isError) {
     return (
       <div className="mx-auto w-full max-w-xl px-5 py-20">
-        <Alert variant="danger" className="rounded-2xl">
+        <Alert variant="danger" className="rounded-[12px]">
           {error?.message ?? 'This exam could not be loaded.'}
         </Alert>
         <Button variant="outline" className="mt-6 w-full" onClick={() => navigate('/dashboard')}>

@@ -135,7 +135,7 @@ function PostUtmeLockScreen({ config }) {
         animate={{ opacity: 1, y: 0 }}
         className="flex flex-col items-center text-center"
       >
-        <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-3xl bg-primary/10 text-primary shadow-inner">
+        <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-[16px] bg-primary/10 text-primary shadow-inner">
           <Lock size={40} strokeWidth={1.5} />
         </div>
         <h1 className="font-heading text-3xl font-extrabold tracking-tight text-foreground-strong lg:text-4xl">
@@ -165,7 +165,7 @@ function PostUtmeLockScreen({ config }) {
               </div>
 
               <div className="space-y-6">
-                <div className="flex items-center gap-4 p-4 rounded-2xl bg-white/50 border border-white">
+                <div className="flex items-center gap-4 p-4 rounded-[12px] bg-white/50 border border-white">
                     <div className="size-10 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
                         <Check size={20} />
                     </div>
@@ -186,7 +186,7 @@ function PostUtmeLockScreen({ config }) {
                     </div>
                 </div>
 
-                <div className="flex items-center gap-4 p-4 rounded-2xl bg-white/50 border border-white">
+                <div className="flex items-center gap-4 p-4 rounded-[12px] bg-white/50 border border-white">
                     <div className="size-10 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
                         <Check size={20} />
                     </div>
@@ -201,12 +201,12 @@ function PostUtmeLockScreen({ config }) {
            </Card>
 
            <div className="grid grid-cols-2 gap-4">
-              <div className="p-5 rounded-3xl bg-surface-strong border border-border">
+              <div className="p-5 rounded-[16px] bg-surface-strong border border-border">
                  <ShieldCheck size={20} className="text-primary mb-3" />
                  <h4 className="text-xs font-black text-foreground-strong uppercase tracking-tight">Verified Secure</h4>
                  <p className="text-[10px] text-muted mt-1 leading-relaxed">Direct human verification by the admin team.</p>
               </div>
-              <div className="p-5 rounded-3xl bg-surface-strong border border-border">
+              <div className="p-5 rounded-[16px] bg-surface-strong border border-border">
                  <CheckCircle2 size={20} className="text-success mb-3" />
                  <h4 className="text-xs font-black text-foreground-strong uppercase tracking-tight">Instant Unlock</h4>
                  <p className="text-[10px] text-muted mt-1 leading-relaxed">Access granted immediately after receipt approval.</p>
@@ -235,7 +235,7 @@ function PostUtmeLockScreen({ config }) {
                  </p>
 
                  <div className="mt-10 w-full space-y-4">
-                    <div className="p-4 rounded-2xl bg-surface-strong border border-border flex items-center justify-between text-left">
+                    <div className="p-4 rounded-[12px] bg-surface-strong border border-border flex items-center justify-between text-left">
                         <div>
                             <p className="text-[9px] font-black text-muted uppercase tracking-widest">Expected Time</p>
                             <p className="text-xs font-bold text-foreground-strong">15 mins .24 hours</p>
@@ -317,7 +317,7 @@ function PostUtmeLockScreen({ config }) {
                   disabled={!file || Boolean(fileError) || uploadMutation.isPending}
                   loading={uploadMutation.isPending}
                   variant="primary"
-                  className="mt-8 w-full h-14 rounded-2xl shadow-2xl shadow-primary/30 text-base font-black"
+                  className="mt-8 w-full h-14 rounded-[12px] shadow-2xl shadow-primary/30 text-base font-black"
                   leadingIcon={<CheckCircle2 size={24} />}
                 >
                   {uploadMutation.isPending ? 'Uploading Receipt...' : 'Confirm Payment'}

@@ -27,5 +27,7 @@ docs
 !docs/
 docs/*
 !docs/ui-upgrade.md
+!docs/audit/
+!docs/audit/**
 tmp
 scripts

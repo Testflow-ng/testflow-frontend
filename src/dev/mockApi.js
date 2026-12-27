@@ -149,6 +149,7 @@ const routes = [
   ],
   ['GET', /^\/api\/subjects$/, () => ({ subjects: mockSubjects })],
   ['GET', /^\/api\/public\/config$/, () => ({ isLibraryOpen: true, isPostUtmeActive: true })],
+  ['GET', /^\/api\/public\/stats$/, () => ({ totalQuestions: 3184, totalStudents: 1284, totalExams: 4988, totalSubjects: 12 })],
   ['GET', /^\/api\/public\/library\/courses\/([a-z0-9-]+)$/, (m) => publicCourse(m[1]) ?? { error: 'not_found' }],
   ['POST', /^\/api\/public\/library\/courses\/([a-z0-9-]+)\/request-material$/, () => ({ ok: true })],
   [

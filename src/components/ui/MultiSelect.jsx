@@ -33,7 +33,7 @@ function MultiSelect({ options, value = [], onValueChange, placeholder = 'Select
   return (
     <div ref={ref} className={cn('relative', className)}>
       {label && <label htmlFor={fieldId} className="mb-1.5 block text-sm font-medium text-foreground-strong">{label}</label>}
-      <div onClick={() => (setOpen(true), input.current?.focus())} className={cn('relative flex min-h-12 cursor-text flex-wrap items-center gap-1.5 rounded-[24px] border border-border-strong bg-surface py-1.5 pl-3 pr-10', open && 'border-primary ring-4 ring-primary/15')}>
+      <div onClick={() => (setOpen(true), input.current?.focus())} className={cn('relative flex min-h-12 cursor-text flex-wrap items-center gap-1.5 rounded-[16px] border border-border-strong bg-surface py-1.5 pl-3 pr-10', open && 'border-primary ring-4 ring-primary/15')}>
         {value.map((v) => (
           <span key={v} className="inline-flex items-center gap-1 rounded-full bg-[var(--brand-lavender)] py-1 pl-3 pr-1.5 text-sm font-medium text-primary">
             {labelOf(v)}
@@ -61,7 +61,7 @@ function MultiSelect({ options, value = [], onValueChange, placeholder = 'Select
         <ChevronDown size={18} aria-hidden="true" className={cn('pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-muted transition-transform', open && 'rotate-180')} />
       </div>
       {open && (
-        <ul id={listId} role="listbox" aria-multiselectable="true" className="absolute left-0 top-full z-50 mt-2 max-h-64 w-full overflow-y-auto rounded-[20px] border border-border bg-surface p-1.5 shadow-[0_12px_40px_-12px_rgba(27,67,50,0.25)]">
+        <ul id={listId} role="listbox" aria-multiselectable="true" className="absolute left-0 top-full z-50 mt-2 max-h-64 w-full overflow-y-auto rounded-[14px] border border-border bg-surface p-1.5 shadow-[0_12px_40px_-12px_rgba(27,67,50,0.25)]">
           {shown.length === 0 && <li className="px-3 py-3 text-sm text-muted">No matches</li>}
           {shown.map((o, i) => {
             const on = value.includes(o.value);

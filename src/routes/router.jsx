@@ -80,6 +80,10 @@ import AdsScreen from '../features/admin/screens/AdsScreen.jsx';
 import ActivityScreen from '../features/admin/screens/ActivityScreen.jsx';
 import SettingsScreen from '../features/admin/screens/SettingsScreen.jsx';
 import BroadcastScreen from '../features/admin/screens/BroadcastScreen.jsx';
+import OrganizationsScreen from '../features/admin/screens/OrganizationsScreen.jsx';
+import OrganizationDetailScreen from '../features/admin/screens/OrganizationDetailScreen.jsx';
+import AdminBillingScreen from '../features/admin/screens/AdminBillingScreen.jsx';
+import ExaminationsScreen from '../features/admin/screens/ExaminationsScreen.jsx';
 import PublicQuestionPage from '../features/public-questions/pages/PublicQuestionPage.jsx';
 
 const uiKit = async () => ({ Component: (await import('../features/ui-kit/UiKitPage.jsx')).default });
@@ -244,6 +248,10 @@ export const routes = [
                 element: <AdminLayout />,
                 children: [
                   { path: 'admin', element: <OverviewScreen /> },
+                  { path: 'admin/organizations', element: <OrganizationsScreen /> },
+                  { path: 'admin/organizations/:organizationId', element: <OrganizationDetailScreen /> },
+                  { path: 'admin/examinations', element: <ExaminationsScreen /> },
+                  { path: 'admin/billing', element: <AdminBillingScreen /> },
                   { path: 'admin/broadcast', element: <BroadcastScreen /> },
                   { path: 'admin/users', element: <UsersScreen /> },
                   { path: 'admin/questions', element: <QuestionsScreen /> },

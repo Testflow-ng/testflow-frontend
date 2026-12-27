@@ -91,7 +91,7 @@ function PostUtmeWelcomeFlow({ onComplete }) {
         </div>
 
         <div className="mt-10 w-full space-y-3">
-          <Button fullWidth onClick={next} className="h-14 text-base rounded-2xl shadow-xl shadow-primary/20">
+          <Button fullWidth onClick={next} className="h-14 text-base rounded-[12px] shadow-xl shadow-primary/20">
             {isLast ? (
               <>
                 Enter the Vault

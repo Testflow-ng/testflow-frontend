@@ -55,7 +55,7 @@ function WorkspaceMobileNav({ orgName }) {
     <div className="lg:hidden">
       {/* Fixed to the top of the screen; the spacer keeps the page content from sliding underneath it. */}
       <div aria-hidden="true" className="h-[calc(3.5rem+var(--safe-top))]" />
-      <header className="fixed inset-x-0 top-0 z-30 flex h-[calc(3.5rem+var(--safe-top))] items-center gap-2 border-b border-border bg-background/95 px-3 pt-[var(--safe-top)] backdrop-blur">
+      <header className="fixed inset-x-0 top-0 z-30 flex h-[calc(3.5rem+var(--safe-top))] items-center gap-2 border-b border-border-strong bg-background/95 px-3 pt-[var(--safe-top)] backdrop-blur">
         <button
           ref={openerRef}
           type="button"
@@ -63,7 +63,7 @@ function WorkspaceMobileNav({ orgName }) {
           aria-label="Open menu"
           aria-expanded={open}
           aria-controls="workspace-drawer"
-          className={cn('flex size-10 shrink-0 items-center justify-center rounded-xl text-foreground hover:bg-black/[0.05]', focusRing)}
+          className={cn('flex size-10 shrink-0 items-center justify-center rounded-[9px] border border-border bg-surface text-foreground hover:bg-surface-strong', focusRing)}
         >
           <Menu {...ICON} size={22} />
         </button>
@@ -97,8 +97,11 @@ function WorkspaceMobileNav({ orgName }) {
               exit={{ x: '-100%' }}
               transition={{ type: 'tween', duration: 0.2, ease: 'easeOut' }}
             >
-              <div className="flex h-14 shrink-0 items-center justify-between pl-4 pr-2">
-                <Logo size={26} withWordmark={false} />
+              <div className="flex h-16 shrink-0 items-center justify-between border-b border-border pl-4 pr-2">
+                <span className="flex items-center gap-2.5">
+                  <span className="flex size-8 items-center justify-center rounded-[8px] bg-[var(--brand-ink)]"><Logo size={20} withWordmark={false} /></span>
+                  <span className="font-heading text-[16px] font-extrabold tracking-tight text-foreground-strong">TestFlow</span>
+                </span>
                 <button
                   ref={closeRef}
                   type="button"
@@ -122,15 +125,15 @@ function WorkspaceMobileNav({ orgName }) {
                         onClick={() => setOpen(false)}
                         className={({ isActive }) =>
                           cn(
-                            'flex h-11 items-center gap-3 rounded-xl px-3 text-[15px] text-foreground transition-colors hover:bg-black/[0.04]',
+                            'flex h-11 items-center gap-3 rounded-[9px] px-3 text-[14px] font-medium text-foreground transition-colors hover:bg-surface-strong',
                             focusRing,
-                            isActive && 'bg-[var(--brand-lavender)]/70 font-semibold text-[var(--brand-ink)]',
+                            isActive && 'bg-[var(--brand-ink)] font-semibold text-[var(--brand-cream)]',
                           )
                         }
                       >
                         {({ isActive }) => (
                           <>
-                            <Icon {...ICON} size={19} className={cn('shrink-0', isActive && 'text-[var(--brand-indigo)]')} />
+                            <Icon size={18} className={cn('shrink-0', isActive ? 'text-[var(--brand-lime)]' : 'text-muted')} aria-hidden="true" />
                             <span className="truncate">{label}</span>
                           </>
                         )}

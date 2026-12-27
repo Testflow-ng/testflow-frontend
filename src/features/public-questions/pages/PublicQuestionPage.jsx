@@ -122,7 +122,7 @@ function PublicQuestionPage() {
                             disabled={isAnswered || mutation.isPending}
                             onClick={() => setSelectedOption(index)}
                             className={cn(
-                                "w-full flex items-center gap-4 p-4 rounded-2xl border-2 transition-all text-left group",
+                                "w-full flex items-center gap-4 p-4 rounded-[12px] border-2 transition-all text-left group",
                                 !isAnswered && isSelected ? "border-primary bg-primary/5" : "border-border bg-surface",
                                 !isAnswered && !isSelected && "hover:border-border-strong active:scale-[0.98]",
                                 isCorrect && "border-success bg-success/5",
@@ -167,7 +167,7 @@ function PublicQuestionPage() {
                     disabled={selectedOption === null || mutation.isPending}
                     loading={mutation.isPending}
                     onClick={() => mutation.mutate(selectedOption)}
-                    className="mt-8 h-14 rounded-2xl shadow-xl shadow-primary/20 text-base font-black"
+                    className="mt-8 h-14 rounded-[12px] shadow-xl shadow-primary/20 text-base font-black"
                     leadingIcon={<Target size={20} />}
                 >
                     Submit Answer
@@ -179,7 +179,7 @@ function PublicQuestionPage() {
                     className="mt-8 space-y-6"
                 >
                     {result.explanation && (
-                        <div className="p-5 rounded-2xl bg-surface-strong border border-border">
+                        <div className="p-5 rounded-[12px] bg-surface-strong border border-border">
                             <h4 className="text-[10px] font-black uppercase tracking-widest text-primary mb-2 flex items-center gap-1.5">
                                 <Sparkles size={12} className="fill-current" />
                                 Solution

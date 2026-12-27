@@ -45,7 +45,7 @@ function FileUpload({ label, accept = 'image/*', maxBytes = 2 * 1024 * 1024, hin
     <div className={className}>
       {label && <p className="mb-1.5 text-sm font-medium text-foreground-strong">{label}</p>}
       {!multiple && (previewUrl || fileName) ? (
-        <div className="flex items-center gap-3 rounded-[20px] border border-border bg-surface p-3">
+        <div className="flex items-center gap-3 rounded-[14px] border border-border bg-surface p-3">
           {previewUrl ? <img src={previewUrl} alt="" className="size-16 shrink-0 rounded-xl object-cover" /> : <span className="flex size-16 shrink-0 items-center justify-center rounded-xl bg-surface-strong text-muted"><FileImage size={24} aria-hidden="true" /></span>}
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold text-foreground-strong">{fileName ?? 'Uploaded file'}</p>
@@ -77,7 +77,7 @@ function FileUpload({ label, accept = 'image/*', maxBytes = 2 * 1024 * 1024, hin
             if (!disabled) handle(e.dataTransfer.files);
           }}
           className={cn(
-            'flex cursor-pointer flex-col items-center justify-center gap-2 rounded-[20px] border-2 border-dashed px-6 py-8 text-center transition-colors focus-within:ring-4 focus-within:ring-primary/15',
+            'flex cursor-pointer flex-col items-center justify-center gap-2 rounded-[14px] border-2 border-dashed px-6 py-8 text-center transition-colors focus-within:ring-4 focus-within:ring-primary/15',
             drag ? 'border-primary bg-[var(--brand-lavender)]/60' : 'border-border-strong bg-surface hover:bg-surface-strong/50',
             shownError && 'border-danger',
             disabled && 'cursor-not-allowed opacity-50',

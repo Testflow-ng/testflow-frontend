@@ -148,12 +148,24 @@ describe('organisation callback page /workspace/billing/complete', () => {
     }
   });
 
-  it('treats a backend-confirmed subscription object as success', async () => {
+  it('does not treat a subscription object without a successful payment as paid', async () => {
     vi.mocked(wsApi.verifySubscriptionPayment).mockResolvedValue({
+      payment: { ...payment, status: 'initialized' },
       subscription: { id: 'sub1', planKey: 'studio', planName: 'Studio' },
     });
     renderWithParams('SUB-1');
-    await screen.findByText(/Payment received/);
+    expect(screen.getByText(/Confirming your payment/)).toBeInTheDocument();
+    expect(screen.queryByText(/Payment received/)).not.toBeInTheDocument();
+  });
+
+  it('does not treat a failed payment with a subscription object as paid', async () => {
+    vi.mocked(wsApi.verifySubscriptionPayment).mockResolvedValue({
+      payment: { ...payment, status: 'failed' },
+      subscription: { id: 'sub1', planKey: 'studio', planName: 'Studio' },
+    });
+    renderWithParams('SUB-1');
+    await screen.findByText(/Payment did not go through/);
+    expect(screen.queryByText(/Payment received/)).not.toBeInTheDocument();
   });
 
   it('shows reference and amount details', async () => {

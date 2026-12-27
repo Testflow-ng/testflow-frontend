@@ -5,7 +5,7 @@ import { cn } from '../../utils/cn.js';
 /** A course tile: code, name, question count, optional progress and a pin toggle. Click `onSelect` to open. */
 function CourseCard({ code, name, questionCount, progress, pinned = false, onPin, onSelect, className }) {
   return (
-    <div className={cn('group relative rounded-[20px] border border-border bg-surface p-4 transition-colors hover:border-border-strong', className)}>
+    <div className={cn('group relative rounded-[14px] border border-border bg-surface p-4 transition-colors hover:border-border-strong', className)}>
       <button type="button" onClick={onSelect} className="block w-full rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
         <span className="inline-flex rounded-full bg-[var(--brand-lavender)] px-2.5 py-0.5 text-xs font-bold text-primary">{code}</span>
         <span className="mt-3 block font-heading text-[1.05rem] font-bold leading-snug text-foreground-strong">{name}</span>

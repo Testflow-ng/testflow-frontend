@@ -16,7 +16,7 @@ const tones = {
 export function FeatureCard({ icon: Icon, title, text, tone = 'lavender', to, linkLabel, className }) {
   const ink = tone === 'ink';
   return (
-    <article className={cn('flex flex-col gap-2.5 rounded-[20px] p-6', tones[tone], className)}>
+    <article className={cn('flex flex-col gap-2.5 rounded-[14px] p-6', tones[tone], className)}>
       {Icon && (
         <span className={cn('mb-2 flex size-11 items-center justify-center rounded-xl', ink ? 'bg-white/10 text-accent' : 'bg-surface text-primary')}>
           <Icon size={22} strokeWidth={1.6} aria-hidden="true" />

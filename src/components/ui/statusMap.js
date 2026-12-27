@@ -12,6 +12,7 @@ export const STATUS = {
   suspended: { label: 'Suspended', tone: 'danger', icon: PauseCircle },
   expired: { label: 'Expired', tone: 'neutral', icon: Clock },
   archived: { label: 'Archived', tone: 'neutral', icon: CircleDashed },
+  closed: { label: 'Closed', tone: 'neutral', icon: CircleDashed },
   // payments and subscriptions
   paid: { label: 'Paid', tone: 'success', icon: CheckCircle2 },
   failed: { label: 'Failed', tone: 'danger', icon: XCircle },

@@ -17,7 +17,7 @@ function SubscriptionSummary({ subscription: s, onChangePlan, onCancel, onRenew 
       {s.status === 'past_due' && <Banner variant="warning" title="Payment is overdue.">Renew by {s.graceEndsAt} to keep your workspace editable.</Banner>}
       {s.status === 'expired' && <Banner variant="danger" title="Your subscription has expired.">Your data is kept. Your workspace is read-only until you renew.</Banner>}
       {s.cancelAtPeriodEnd && !ended && <Banner variant="info">Your plan ends on {s.currentPeriodEnd}. You will not be charged again.</Banner>}
-      <div className="rounded-[24px] border border-border bg-surface p-6">
+      <div className="rounded-[16px] border border-border bg-surface p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.1em] text-primary">Current plan</p>

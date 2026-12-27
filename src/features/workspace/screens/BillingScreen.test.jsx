@@ -14,6 +14,7 @@ vi.mock('../api.js', () => ({
     subscriptionPaymentStatus: vi.fn(),
     verifySubscriptionPayment: vi.fn(),
     verifyPayment: vi.fn(),
+    cancelSubscriptionCheckout: vi.fn(),
   },
 }));
 vi.mock('../OrgContext.js', () => ({ useOrg: vi.fn(() => ({ orgId: 'o1' })) }));

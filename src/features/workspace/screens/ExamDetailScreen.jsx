@@ -83,7 +83,7 @@ function Detail({ exam }) {
           <p className="mb-3 text-sm font-semibold text-foreground-strong">Before students can take it</p>
           <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
             {checklist.map((c) => (
-              <li key={c.label} className="flex items-center gap-2.5 text-sm"><span className={`flex size-5 shrink-0 items-center justify-center rounded-full ${c.done ? 'bg-success text-white' : 'bg-warning/20 text-[#8a5a00]'}`}>{c.done ? <Check size={12} strokeWidth={3} aria-hidden="true" /> : <CircleAlert size={12} aria-hidden="true" />}</span><span className={c.done ? 'text-muted' : 'font-medium text-foreground-strong'}>{c.label}</span></li>
+              <li key={c.label} className="flex items-center gap-2.5 text-sm"><span className={`flex size-5 shrink-0 items-center justify-center rounded-full ${c.done ? 'bg-success text-white' : 'bg-warning/20 text-score-mid'}`}>{c.done ? <Check size={12} strokeWidth={3} aria-hidden="true" /> : <CircleAlert size={12} aria-hidden="true" />}</span><span className={c.done ? 'text-muted' : 'font-medium text-foreground-strong'}>{c.label}</span></li>
             ))}
           </ul>
         </Card>
@@ -120,7 +120,7 @@ function QuestionsTab({ exam, questions }) {
           { icon: FileUp, title: 'Import a file', text: 'Upload many at once from a CSV or JSON file.', onClick: () => setImporting(true) },
           { icon: ListPlus, title: 'From a question bank', text: 'Use a whole bank, or pick some of it.', onClick: () => setPicking(true) },
         ].map(({ icon: Icon, title, text, onClick }) => (
-          <button key={title} type="button" onClick={onClick} className="tf-pressable flex items-start gap-3 rounded-[20px] border border-border bg-surface p-4 text-left transition-colors hover:border-border-strong hover:bg-surface-strong/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <button key={title} type="button" onClick={onClick} className="tf-pressable flex items-start gap-3 rounded-[14px] border border-border bg-surface p-4 text-left transition-colors hover:border-border-strong hover:bg-surface-strong/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
             <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-lavender)] text-primary"><Icon {...ICON} size={18} /></span>
             <span><span className="block font-semibold text-foreground-strong">{title}</span><span className="block text-sm text-muted">{text}</span></span>
           </button>
@@ -132,7 +132,7 @@ function QuestionsTab({ exam, questions }) {
       ) : (
         <ol className="space-y-2">
           {questions.map((q, i) => (
-            <li key={q.id} className="flex items-start gap-3 rounded-2xl border border-border bg-surface p-4">
+            <li key={q.id} className="flex items-start gap-3 rounded-[12px] border border-border bg-surface p-4">
               <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-surface-strong text-xs font-bold tabular-nums text-muted">{i + 1}</span>
               <div className="min-w-0 flex-1 text-[15px] leading-relaxed text-foreground-strong"><MathText>{q.stem}</MathText></div>
               <DropdownMenu placement="bottom-end" trigger={(p) => <IconButton aria-label={`Actions for question ${i + 1}`} size="sm" variant="ghost" {...p}><MoreHorizontal size={16} /></IconButton>} items={[
@@ -174,7 +174,7 @@ function PickModal({ existing, onClose, onAdd }) {
       ) : <Button variant="ghost" onClick={onClose}>Cancel</Button>}>
       {!bank ? (
         !banks?.length ? <p className="py-10 text-center text-sm text-muted">You have no question banks yet. Create one in Question banks, then come back.</p> : (
-          <ul className="space-y-2 py-1">{banks.map((b) => <li key={b.id}><button type="button" onClick={() => setBankId(b.id)} className="tf-pressable flex w-full items-center justify-between gap-3 rounded-2xl border border-border p-4 text-left hover:bg-surface-strong/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span><span className="block font-semibold text-foreground-strong">{b.name}</span>{b.description && <span className="block text-xs text-muted">{b.description}</span>}</span><Badge variant="outline">{b.questionCount ?? 0} questions</Badge></button></li>)}</ul>
+          <ul className="space-y-2 py-1">{banks.map((b) => <li key={b.id}><button type="button" onClick={() => setBankId(b.id)} className="tf-pressable flex w-full items-center justify-between gap-3 rounded-[12px] border border-border p-4 text-left hover:bg-surface-strong/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span><span className="block font-semibold text-foreground-strong">{b.name}</span>{b.description && <span className="block text-xs text-muted">{b.description}</span>}</span><Badge variant="outline">{b.questionCount ?? 0} questions</Badge></button></li>)}</ul>
         )
       ) : list.length === 0 ? <p className="py-10 text-center text-sm text-muted">Everything in this bank is already in the exam, or the bank is empty.</p> : (
         <ul className="space-y-2 py-1">{list.map((q) => <li key={q.id} className="rounded-xl border border-border p-3"><Checkbox checked={chosen.includes(q.id)} onChange={() => toggle(q.id)} label={<span className="line-clamp-2 text-sm"><MathText>{q.stem}</MathText></span>} /></li>)}</ul>
@@ -192,7 +192,7 @@ function ChoiceCard({ selected, onClick, disabled, badge, title, description, ch
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        'group relative flex flex-col justify-between rounded-2xl border p-4 sm:p-5 text-left transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+        'group relative flex flex-col justify-between rounded-[12px] border p-4 sm:p-5 text-left transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
         selected
           ? 'border-primary bg-primary/[0.04] ring-1 ring-primary/25 shadow-sm'
           : 'border-border/80 bg-surface hover:border-border-strong hover:bg-surface-strong/30',
@@ -232,7 +232,7 @@ function ChoiceCard({ selected, onClick, disabled, badge, title, description, ch
 
 function SectionBlock({ icon: Icon, title, subtitle, children, className }) {
   return (
-    <Card padding="lg" className={cn('space-y-5 rounded-[28px] border-border/80 shadow-sm', className)}>
+    <Card padding="lg" className={cn('space-y-5 rounded-[18px] border-border/80 shadow-sm', className)}>
       <div className="flex items-start gap-3">
         {Icon && (
           <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-surface-strong text-muted">
@@ -330,7 +330,7 @@ function RulesTab({ exam, paidNeedsPayout, canLive, canCharge }) {
         )}
 
         {f.mode === 'live' && (
-          <div className="rounded-2xl border border-border/80 bg-surface-strong/30 p-4 space-y-3">
+          <div className="rounded-[12px] border border-border/80 bg-surface-strong/30 p-4 space-y-3">
             <p className="text-xs font-semibold uppercase tracking-wider text-muted">Set Live Schedule</p>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Date"><Input type="date" value={date} onChange={(e) => setStart(e.target.value, time)} /></Field>
@@ -367,7 +367,7 @@ function RulesTab({ exam, paidNeedsPayout, canLive, canCharge }) {
         )}
 
         {paid && (
-          <div className="space-y-5 rounded-2xl border border-border/80 bg-surface-strong/20 p-5">
+          <div className="space-y-5 rounded-[12px] border border-border/80 bg-surface-strong/20 p-5">
             <Field label="Fee per student (₦)" hint="On a ₦1,000 payment: You receive ₦950 (TestFlow keeps 5%).">
               <Input type="number" min="100" value={(f.priceMinor ?? 0) / 100} onChange={(e) => set({ priceMinor: Math.round(Number(e.target.value || 0) * 100) })} />
             </Field>
@@ -577,7 +577,7 @@ function RulesTab({ exam, paidNeedsPayout, canLive, canCharge }) {
       </SectionBlock>
 
       {/* Security Reassurance Banner */}
-      <div className="flex items-center gap-3 rounded-2xl border border-border/80 bg-surface-strong/30 p-4 text-xs text-muted leading-relaxed">
+      <div className="flex items-center gap-3 rounded-[12px] border border-border/80 bg-surface-strong/30 p-4 text-xs text-muted leading-relaxed">
         <ShieldCheck size={18} className="shrink-0 text-primary" aria-hidden="true" />
         <span>All exam papers, student submissions, and attempt timestamps are cryptographically sealed upon submit.</span>
       </div>

@@ -9,7 +9,7 @@ const bandCopy = { 'on track': 'On track', borderline: 'Borderline', 'needs work
 function ResultSummary({ score, correct, total, timeTaken, className }) {
   const label = scoreLabel(score);
   return (
-    <section aria-label="Result" className={cn('flex flex-col items-center gap-5 rounded-[24px] border border-border bg-surface p-6 text-center sm:flex-row sm:text-left', className)}>
+    <section aria-label="Result" className={cn('flex flex-col items-center gap-5 rounded-[16px] border border-border bg-surface p-6 text-center sm:flex-row sm:text-left', className)}>
       <ProgressRing value={score} size={132} stroke={12} tone={toneFor(score)} label={`Score ${score} percent`}>
         {score}%
       </ProgressRing>

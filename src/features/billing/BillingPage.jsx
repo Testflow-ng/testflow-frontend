@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
-import { Check, Clock, Layers, Lock, Radio, Receipt, ShieldCheck, Sparkles } from 'lucide-react';
+import { Check, CheckCircle2, Clock, Crown, Layers, Lock, Radio, Receipt, ShieldCheck, Sparkles } from 'lucide-react';
 import { Badge, Banner, Button, Card, ConfirmDialog, KeyValueList, Reveal, SkeletonCard, useToast } from '../../components/ui/index.js';
 import BankTransferInstructions from '../../components/billing/BankTransferInstructions.jsx';
-import Mascot from '../../components/brand/Mascot.jsx';
 import Confetti from '../../components/brand/Confetti.jsx';
 import Screen, { PageHeader } from '../../components/layout/Screen.jsx';
 import { ICON } from '../../components/ui/iconProps.js';
@@ -272,7 +271,7 @@ function BillingPage() {
                   <Confetti />
                   <div className="mx-auto flex flex-col items-center">
                     <div className="relative mb-3 flex items-center justify-center">
-                      <Mascot mood="excited" animation="celebrate" size={110} />
+                      <span className="flex size-14 shrink-0 items-center justify-center rounded-[14px] border border-success/30 bg-success/10 text-score-good"><CheckCircle2 size={26} aria-hidden="true" /></span>
                     </div>
                     <Badge variant="success" className="mb-2">
                       Payment confirmed
@@ -285,7 +284,7 @@ function BillingPage() {
                     </p>
                   </div>
 
-                  <div className="mx-auto mt-6 max-w-md rounded-2xl border border-border/80 bg-surface p-4 text-left shadow-sm">
+                  <div className="mx-auto mt-6 max-w-md rounded-[12px] border border-border/80 bg-surface p-4 text-left shadow-sm">
                     <KeyValueList items={[
                       ...(checkout?.reference ? [{ label: 'Reference', value: checkout.reference }] : []),
                       ...(checkout?.planName ? [{ label: 'Plan', value: checkout.planName }] : [{ label: 'Plan', value: 'Plus (30 days)' }]),
@@ -336,7 +335,7 @@ function BillingPage() {
           <>
             <Reveal>
               <Card padding="lg" className={cn('flex flex-col gap-5 sm:flex-row sm:items-center', active ? 'bg-[var(--brand-sage)]' : 'bg-[var(--brand-lavender)]')}>
-                <Mascot mood={active ? 'excited' : 'happy'} animation="float" size={88} className="mx-auto shrink-0" />
+                <span className="mx-auto flex size-14 shrink-0 items-center justify-center rounded-[14px] border border-primary/15 bg-surface text-primary"><Crown size={26} aria-hidden="true" /></span>
                 <div className="min-w-0 flex-1 text-center sm:text-left">
                   <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
                     <h2 className="font-heading text-xl font-extrabold tracking-tight text-foreground-strong">{active ? 'Your Plus plan is active' : 'You are on the free plan'}</h2>
@@ -459,7 +458,7 @@ function BillingPage() {
                   { label: 'Renewal', value: 'None. You choose when to pay again' },
                   { label: 'Refunds', value: 'Contact support with your payment reference' },
                 ]} />
-                <p className="flex items-start gap-2.5 rounded-[20px] border border-border bg-surface p-5 text-sm leading-relaxed text-muted">
+                <p className="flex items-start gap-2.5 rounded-[14px] border border-border bg-surface p-5 text-sm leading-relaxed text-muted">
                   <Lock {...ICON} size={16} className="mt-0.5 shrink-0" />
                   Payments are processed by Paystack. Testflow never sees or stores your card details, and your pass is only switched on after the payment is verified.
                 </p>

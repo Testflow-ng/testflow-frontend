@@ -55,7 +55,7 @@ function ReportsScreen() {
                           <span className="ml-auto text-xs text-muted">{timeAgo(f.createdAt)}</span>
                         </div>
                         {q ? (
-                          <div className="rounded-2xl bg-surface-strong/50 p-4">
+                          <div className="rounded-[12px] bg-surface-strong/50 p-4">
                             <div className="text-[15px] leading-relaxed text-foreground-strong"><MathText>{q.stem ?? ''}</MathText></div>
                             <ol className="mt-3 space-y-1.5 text-sm">
                               {(q.options ?? []).map((o, i) => (

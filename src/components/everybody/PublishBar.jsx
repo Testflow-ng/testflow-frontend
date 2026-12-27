@@ -11,11 +11,11 @@ import ConfirmDialog from '../ui/ConfirmDialog.jsx';
 function PublishBar({ hasUnpublished, publishedAt, version, canPublish = true, blockedReason, onPublish, onPreview }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-[20px] border border-border bg-surface px-4 py-3">
+    <div className="flex flex-wrap items-center gap-3 rounded-[14px] border border-border bg-surface px-4 py-3">
       <StatusBadge status={hasUnpublished ? 'draft' : 'published'} label={hasUnpublished ? 'Unpublished changes' : 'Live'} />
       <p className="min-w-0 flex-1 text-sm text-muted">
         {publishedAt ? `Last published ${publishedAt}${version ? ` (v${version})` : ''}` : 'Not published yet'}
-        {!canPublish && blockedReason ? <span className="block text-[#8a5a00]">{blockedReason}</span> : null}
+        {!canPublish && blockedReason ? <span className="block text-score-mid">{blockedReason}</span> : null}
       </p>
       <Button variant="outline" size="sm" onClick={onPreview}><Eye size={15} aria-hidden="true" /> Preview</Button>
       <Button size="sm" disabled={!hasUnpublished || !canPublish} onClick={() => setOpen(true)}>Publish</Button>

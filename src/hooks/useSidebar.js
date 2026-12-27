@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 
 const KEY = 'tf_sidebar_collapsed';
 // Card width plus a 6px gutter on each side; kept in sync with --sidebar-w in global.css.
-export const SIDEBAR_EXPANDED_PX = 276;
+export const SIDEBAR_EXPANDED_PX = 264;
 export const SIDEBAR_COLLAPSED_PX = 76;
 
 const listeners = new Set();

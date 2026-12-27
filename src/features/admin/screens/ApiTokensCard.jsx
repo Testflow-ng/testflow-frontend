@@ -142,7 +142,7 @@ function ApiTokensCard() {
       {header}
 
       {created && (
-        <div className="space-y-3 rounded-2xl border border-warning/40 bg-warning/10 p-4">
+        <div className="space-y-3 rounded-[12px] border border-warning/40 bg-warning/10 p-4">
           <Alert variant="warning">
             Copy this token now and store it somewhere safe. It is shown once only: the server keeps
             just a hash, so it cannot be shown again. If you lose it, revoke it and create a new one.
@@ -259,8 +259,8 @@ function ApiTokensCard() {
           <LoadError error={error} what="API tokens" />
         ) : isLoading ? (
           <div className="space-y-2" role="status" aria-label="Loading API tokens">
-            <Skeleton className="h-24 w-full rounded-2xl" />
-            <Skeleton className="h-24 w-full rounded-2xl" />
+            <Skeleton className="h-24 w-full rounded-[12px]" />
+            <Skeleton className="h-24 w-full rounded-[12px]" />
           </div>
         ) : !tokens?.length ? (
           <EmptyState
@@ -273,7 +273,7 @@ function ApiTokensCard() {
             {tokens.map((token) => {
               const status = tokenStatus(token);
               return (
-                <li key={token.id} className="space-y-3 rounded-2xl border border-border p-4">
+                <li key={token.id} className="space-y-3 rounded-[12px] border border-border p-4">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">

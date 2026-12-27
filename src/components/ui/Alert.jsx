@@ -27,7 +27,7 @@ function Alert({ variant = 'info', className, children }) {
   return (
     <div
       role={role}
-      className={cn('flex items-start gap-2 rounded-2xl border p-3.5 text-sm leading-6', variantClass, className)}
+      className={cn('flex items-start gap-2 rounded-[12px] border p-3.5 text-sm leading-6', variantClass, className)}
     >
       <Icon size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
       <span>{children}</span>

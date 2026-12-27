@@ -17,9 +17,9 @@ const Section = ({ icon: Icon, step, title, text, children }) => (
   <Card padding="lg" className="space-y-6">
     <header>
       <div className="flex items-center gap-3 sm:gap-4">
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--brand-lavender)] text-primary"><Icon {...ICON} size={20} /></span>
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-[var(--brand-lavender)] text-primary"><Icon {...ICON} size={20} /></span>
         <div className="min-w-0">
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">Step {step}</p>
+          <p className="tf-kicker text-muted">Step {step}</p>
           <h2 className="font-heading text-lg font-extrabold leading-snug tracking-tight text-foreground-strong">{title}</h2>
         </div>
       </div>
@@ -36,7 +36,7 @@ function DomainsScreen() {
   const domains = useDomains().data ?? [];
   const [draft, setDraft] = useState(null); // { name, logo } while editing
 
-  if (!site) return <Screen width="full"><Skeleton className="mt-8 h-96 w-full rounded-[24px]" /></Screen>;
+  if (!site) return <Screen width="full"><Skeleton className="mt-8 h-96 w-full rounded-[16px]" /></Screen>;
 
   const sub = domains.find((d) => d.type === 'subdomain');
   const custom = domains.find((d) => d.type === 'custom');
@@ -80,7 +80,7 @@ function NameAndLogo({ site, org, onDraft }) {
         <ColorPicker label="Main colour" value={v.primary} onChange={(c) => update({ primary: c })} />
         <ColorPicker label="Accent colour" checkContrast={false} value={v.accent} onChange={(c) => update({ accent: c })} />
       </div>
-      <OrgThemeProvider brand={{ primaryColor: v.primary, accentColor: v.accent }} className="rounded-2xl border border-border bg-background p-4">
+      <OrgThemeProvider brand={{ primaryColor: v.primary, accentColor: v.accent }} className="rounded-[12px] border border-border bg-background p-4">
         <p className="mb-3 text-xs font-semibold text-muted">Your colours on buttons and labels</p>
         <div className="flex flex-wrap items-center gap-3"><Button>Start exam</Button><Button variant="outline">Sign in</Button><Badge variant="primary">Live CBT</Badge><Badge variant="lime">New</Badge></div>
       </OrgThemeProvider>
@@ -112,7 +112,7 @@ function Address({ sub, orgSlug }) {
     <Section icon={Link2} step={2} title="Your Testflow address" text="Free and ready straight away. Students open your CBT here.">
       {sub && !changing ? (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-surface-strong/60 p-4">
+          <div className="flex flex-wrap items-center gap-3 rounded-[12px] bg-surface-strong/60 p-4">
             <Globe {...ICON} size={20} className="shrink-0 text-primary" />
             <span className="min-w-0 flex-1 truncate font-heading text-xl font-extrabold tracking-tight text-foreground-strong">{sub.hostname}</span>
             <Badge variant="success">Live</Badge>
@@ -171,7 +171,7 @@ function OwnDomain({ custom }) {
   return (
     <Section icon={Globe} step={3} title="Your own domain" text="Optional. Use an address you already own, like exams.mybrand.com.">
       {live && (
-        <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-success/10 p-4">
+        <div className="flex flex-wrap items-center gap-3 rounded-[12px] bg-success/10 p-4">
           <Check size={18} className="shrink-0 text-score-good" aria-hidden="true" />
           <p className="min-w-0 flex-1 text-sm font-semibold text-score-good">Connected. Your CBT opens at <span className="break-all">{custom.hostname}</span></p>
           <a href={`https://${custom.hostname}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Open <ExternalLink size={13} aria-hidden="true" /></a>
@@ -196,7 +196,7 @@ function OwnDomain({ custom }) {
               <p className="text-sm leading-relaxed text-muted">Sign in to {PROVIDERS}, open the DNS settings and add each record exactly as shown.</p>
               <ul className="space-y-3">
                 {records.map((r) => (
-                  <li key={`${r.type}-${r.host}`} className="rounded-2xl border border-border p-3.5">
+                  <li key={`${r.type}-${r.host}`} className="rounded-[12px] border border-border p-3.5">
                     <div className="mb-3"><Badge variant="lavender">{r.type}</Badge></div>
                     <div className="grid gap-3 lg:grid-cols-2"><CopyField label="Name / Host" value={r.host} /><CopyField label="Value" value={r.value} /></div>
                   </li>

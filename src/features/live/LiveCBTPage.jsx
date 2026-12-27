@@ -3,7 +3,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Clock, Plus, Trophy, Users } from 'lucide-react';
 import { Button, Card, Input, Reveal } from '../../components/ui/index.js';
 import { ICON_LG } from '../../components/ui/iconProps.js';
-import Mascot from '../../components/brand/Mascot.jsx';
 import Screen, { PageHeader } from '../../components/layout/Screen.jsx';
 import { FeatureCard, FeatureGrid } from '../../components/marketing/FeatureCard.jsx';
 import CreateSessionModal from './CreateSessionModal.jsx';
@@ -37,7 +36,7 @@ function LiveCBTPage() {
       <Reveal className="mt-6">
         <div className="grid gap-4 md:grid-cols-2">
           <Card padding="lg" className="flex flex-col gap-4 bg-[var(--brand-lavender)]">
-            <span className="flex size-12 items-center justify-center rounded-2xl bg-surface text-primary">
+            <span className="flex size-12 items-center justify-center rounded-[12px] bg-surface text-primary">
               <Plus {...ICON_LG} />
             </span>
             <div>
@@ -55,7 +54,7 @@ function LiveCBTPage() {
           </Card>
 
           <Card padding="lg" className="flex flex-col gap-4">
-            <span className="flex size-12 items-center justify-center rounded-2xl bg-[var(--brand-sage)] text-secondary">
+            <span className="flex size-12 items-center justify-center rounded-[12px] bg-[var(--brand-sage)] text-secondary">
               <Users {...ICON_LG} />
             </span>
             <div>
@@ -82,7 +81,7 @@ function LiveCBTPage() {
 
       <Reveal delay={0.1} className="mt-8">
         <div className="mb-3 flex items-center gap-3">
-          <Mascot mood="excited" size={44} />
+          <span className="flex size-9 items-center justify-center rounded-[9px] bg-[var(--brand-lime)] text-[var(--brand-ink)]"><Trophy size={17} aria-hidden="true" /></span>
           <h2 className="font-heading text-lg font-bold tracking-tight text-foreground-strong">How Live CBT works</h2>
         </div>
         <FeatureGrid cols={4}>

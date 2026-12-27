@@ -55,6 +55,19 @@ function AuthShell({ product = 'student', title, accent, subtitle, footer, child
                 </li>
               ))}
             </ul>
+            <div className="auth-aside-preview" aria-hidden="true">
+              <div className="auth-preview-top">
+                <span>{isAds ? 'Campaign pulse' : isEverybody ? 'Portal pulse' : 'Study pulse'}</span>
+                <span className="auth-preview-tag"><i /> Live</span>
+              </div>
+              <p className="auth-preview-figure">{isAds ? '12.4k' : isEverybody ? '82%' : '78%'}</p>
+              <p className="auth-preview-label">{isAds ? 'Impressions this week' : isEverybody ? 'Mock average' : 'Readiness this week'}</p>
+              <div className="auth-preview-bars">
+                {[42, 64, 52, 78, 68, 90, 74].map((h, i) => (
+                  <span key={i} style={{ height: `${h}%`, animationDelay: `${i * 55}ms` }} />
+                ))}
+              </div>
+            </div>
           </aside>
         </main>
       </div>

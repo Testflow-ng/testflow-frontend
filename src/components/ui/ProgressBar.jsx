@@ -30,10 +30,10 @@ function ProgressBar({ value = 0, max = 100, tone = 'primary', size = 'md', labe
         aria-valuemin={0}
         aria-valuemax={100}
         aria-label={label}
-        className={cn('w-full overflow-hidden rounded-full bg-surface-strong', heights[size])}
+        className={cn('w-full overflow-hidden rounded-[4px] bg-surface-strong', heights[size])}
       >
         <motion.div
-          className={cn('h-full rounded-full', tones[tone])}
+          className={cn('h-full rounded-[4px]', tones[tone])}
           initial={reduce ? false : { width: 0 }}
           animate={{ width: `${pct}%` }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}

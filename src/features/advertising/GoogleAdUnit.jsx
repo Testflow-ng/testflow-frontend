@@ -35,7 +35,7 @@ function GoogleAdUnit({ publisherId, slotId, minHeight = 100, className }) {
 
   if (demo) {
     return (
-      <div className={cn('flex items-center justify-center rounded-2xl border border-dashed border-border-strong bg-surface-strong/60 text-sm text-muted', className)} style={{ minHeight }}>
+      <div className={cn('flex items-center justify-center rounded-[12px] border border-dashed border-border-strong bg-surface-strong/60 text-sm text-muted', className)} style={{ minHeight }}>
         Ad space (placeholder). Slot {slotId}
       </div>
     );
@@ -43,7 +43,7 @@ function GoogleAdUnit({ publisherId, slotId, minHeight = 100, className }) {
 
   return (
     <ins
-      className={cn('adsbygoogle block overflow-hidden rounded-2xl', className)}
+      className={cn('adsbygoogle block overflow-hidden rounded-[12px]', className)}
       style={{ display: 'block', minHeight }}
       data-ad-client={publisherId}
       data-ad-slot={slotId}

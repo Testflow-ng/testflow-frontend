@@ -90,14 +90,14 @@ function PaymentsScreen() {
       >
         <div className="space-y-8">
           <Reveal>
-            {isLoading ? <Skeleton className="h-52 w-full rounded-[28px]" /> : (
-              <div className="rounded-[28px] bg-secondary p-6 text-secondary-foreground sm:p-8">
+            {isLoading ? <Skeleton className="h-52 w-full rounded-[18px]" /> : (
+              <div className="rounded-[18px] bg-secondary p-6 text-secondary-foreground sm:p-8">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/60">You received · {periodLabel}</p>
                     <p className="mt-2 font-heading text-5xl font-extrabold tracking-tight text-white sm:text-6xl">{formatMoney(t.net)}</p>
                   </div>
-                  <span className="flex size-14 items-center justify-center rounded-2xl bg-white/10 text-accent"><Wallet size={26} strokeWidth={1.5} aria-hidden="true" /></span>
+                  <span className="flex size-14 items-center justify-center rounded-[12px] bg-white/10 text-accent"><Wallet size={26} strokeWidth={1.5} aria-hidden="true" /></span>
                 </div>
                 <dl className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 sm:gap-6">
                   {[['Students paid', formatMoney(t.gross)], [`Testflow share (${org.payout?.platformPercent ?? 5}%)`, `-${formatMoney(t.fee)}`], ['Payments', t.count]].map(([k, v]) => <div key={k}><dt className="text-sm text-white/60">{k}</dt><dd className="mt-1 font-heading text-2xl font-extrabold text-white">{v}</dd></div>)}

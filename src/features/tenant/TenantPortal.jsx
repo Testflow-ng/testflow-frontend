@@ -20,18 +20,18 @@ function TenantPortal() {
 
   return (
     <TenantShell wide>
-      <section className="grid items-center gap-6 rounded-[28px] bg-primary p-8 text-primary-foreground sm:grid-cols-[minmax(0,1fr)_auto] sm:p-10">
+      <section className="grid items-center gap-6 rounded-[18px] bg-primary p-8 text-primary-foreground sm:grid-cols-[minmax(0,1fr)_auto] sm:p-10">
         <div>
           <h1 className="font-heading text-3xl font-extrabold leading-tight tracking-tight text-primary-foreground sm:text-4xl">{welcome.heading || `Welcome, ${user.fullName.split(' ')[0]}`}</h1>
           <p className="mt-3 max-w-[46ch] text-primary-foreground/85">{welcome.text || `Pick an exam below to get started with ${brand.name}.`}</p>
         </div>
-        {welcome.imageUrl && <img src={welcome.imageUrl} alt="" className="hidden max-h-44 rounded-2xl object-cover sm:block" />}
+        {welcome.imageUrl && <img src={welcome.imageUrl} alt="" className="hidden max-h-44 rounded-[12px] object-cover sm:block" />}
       </section>
 
       {notices?.length > 0 && (
         <section className="mt-8" aria-labelledby="notices">
           <h2 id="notices" className="mb-3 flex items-center gap-2 font-heading text-lg font-extrabold tracking-tight text-foreground-strong"><Megaphone size={18} aria-hidden="true" /> Announcements</h2>
-          <ul className="space-y-2">{notices.map((n) => <li key={n.id} className="rounded-2xl border border-border bg-surface p-4 text-sm leading-relaxed text-foreground-strong">{n.pinned && <Badge variant="lime" className="mb-2">Pinned</Badge>}<p>{n.text}</p><p className="mt-1.5 text-xs text-muted">{fmtDate(n.createdAt)}</p></li>)}</ul>
+          <ul className="space-y-2">{notices.map((n) => <li key={n.id} className="rounded-[12px] border border-border bg-surface p-4 text-sm leading-relaxed text-foreground-strong">{n.pinned && <Badge variant="lime" className="mb-2">Pinned</Badge>}<p>{n.text}</p><p className="mt-1.5 text-xs text-muted">{fmtDate(n.createdAt)}</p></li>)}</ul>
         </section>
       )}
 

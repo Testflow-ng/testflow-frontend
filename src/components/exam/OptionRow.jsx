@@ -47,7 +47,7 @@ function OptionRow({ label, children, image, state = 'idle', onSelect, disabled 
   return (
     <label
       className={cn(
-        'flex min-h-14 cursor-pointer items-center gap-3.5 rounded-2xl border px-3.5 py-3 text-left transition-colors motion-reduce:transition-none',
+        'flex min-h-14 cursor-pointer items-center gap-3.5 rounded-[12px] border px-3.5 py-3 text-left transition-colors motion-reduce:transition-none',
         'focus-within:ring-2 focus-within:ring-primary',
         states[state],
         (disabled || review) && 'cursor-default',

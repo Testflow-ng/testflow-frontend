@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import Mascot from '../../components/brand/Mascot.jsx';
+import { Timer } from 'lucide-react';
 
 /**
  * The beat between "start" and the first question.
@@ -61,12 +61,9 @@ function ExamCountdown({ subjectCode, questionCount, durationMinutes, onDone }) 
       onClick={onDone}
       className="fixed inset-0 z-[700] flex cursor-pointer flex-col items-center justify-center gap-6 bg-background"
     >
-      <Mascot
-        mood="confident"
-        animation={count > 0 ? 'bounce' : 'jump'}
-        size={128}
-        className="text-primary"
-      />
+      <span className="flex size-16 items-center justify-center rounded-[14px] border border-border bg-[var(--brand-lavender)] text-primary">
+        <Timer size={30} aria-hidden="true" />
+      </span>
 
       <div className="text-center">
         <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-muted">

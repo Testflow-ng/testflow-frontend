@@ -86,8 +86,8 @@ function DataTable({
   const colCount = columns.length + (selectable ? 1 : 0) + (rowActions ? 1 : 0);
 
   return (
-    <div className={cn('rounded-[20px] border border-border bg-surface', className)}>
-      {toolbar && <div className="flex flex-wrap items-center gap-3 border-b border-border p-3">{toolbar}</div>}
+    <div className={cn('rounded-[14px] border border-border bg-surface shadow-[var(--shadow-sm)]', className)}>
+      {toolbar && <div className="flex flex-wrap items-center gap-3 border-b border-border bg-surface-strong/40 p-3">{toolbar}</div>}
       {selectable && selected.size > 0 && (
         <div role="status" className="flex flex-wrap items-center gap-3 border-b border-border bg-[var(--brand-lavender)]/60 px-4 py-2.5 text-sm">
           <span className="font-semibold text-foreground-strong">{selected.size} selected</span>
@@ -152,7 +152,7 @@ function DataTable({
                 const active = sort?.key === c.key;
                 const Icon = !active ? ChevronsUpDown : sort.dir === 'asc' ? ArrowUp : ArrowDown;
                 return (
-                  <th key={c.key} scope="col" aria-sort={active ? (sort.dir === 'asc' ? 'ascending' : 'descending') : c.sortable ? 'none' : undefined} className={cn('px-4 py-3 text-xs font-bold uppercase tracking-wide text-muted', c.align === 'right' && 'text-right')}>
+                  <th key={c.key} scope="col" aria-sort={active ? (sort.dir === 'asc' ? 'ascending' : 'descending') : c.sortable ? 'none' : undefined} className={cn('bg-surface-strong/50 px-4 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-muted', c.align === 'right' && 'text-right')}>
                     {c.sortable ? (
                       <button type="button" onClick={() => toggleSort(c.key)} className="inline-flex items-center gap-1 rounded-md uppercase hover:text-foreground-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                         {c.header}
@@ -180,7 +180,7 @@ function DataTable({
               </tr>
             ) : (
               visible.map((row) => (
-                <tr key={row.id} aria-selected={selectable ? selected.has(row.id) : undefined} className={cn('border-b border-border/70 last:border-0 hover:bg-surface-strong/60', selected.has(row.id) && 'bg-[var(--brand-lavender)]/40')}>
+                <tr key={row.id} aria-selected={selectable ? selected.has(row.id) : undefined} className={cn('border-b border-border/70 last:border-0 transition-colors hover:bg-surface-strong/60', selected.has(row.id) && 'bg-[var(--brand-lavender)]/40')}>
                   {selectable && (
                     <td className="px-4 py-3">
                       <Checkbox aria-label={`Select row ${row.id}`} checked={selected.has(row.id)} onChange={() => toggleOne(row.id)} />

@@ -22,7 +22,7 @@ function ExamTimer({ secondsLeft, warnAt = 300, urgentAt = 60, className }) {
         urgent
           ? 'border-danger bg-danger/10 text-score-low'
           : warn
-            ? 'border-warning bg-warning/15 text-[#8a5a00]'
+            ? 'border-warning bg-warning/15 text-score-mid'
             : 'border-border bg-surface text-foreground-strong',
         className,
       )}

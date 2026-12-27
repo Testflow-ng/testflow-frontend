@@ -31,7 +31,9 @@ const logs = [
  */
 const stats = {
   users: {
+    total: 1288,
     students: 1284,
+    admins: 4,
     postUtmePaid: 312,
     growth: { today: 18, todayPercent: 12.5, week: 96, weekPercent: 8.1, month: 402, monthPercent: -3.4 },
     activity: { daily: 214, weekly: 806, monthly: 1284 },

@@ -180,7 +180,7 @@ import PaymentReturnStatus from '../components/everybody/PaymentReturnStatus.jsx
     description: 'Shows a feature the plan does not include: an upgrade card on top and the real screen dimmed underneath, so people can see what they would get.',
     Preview: () => (
       <PlanLock plan="Pro" title="Announcements are part of Pro" description="Upgrade to post notices on your students' home page.">
-        <div className="rounded-[24px] border border-border bg-surface p-5 text-sm text-muted">The locked screen shows here.</div>
+        <div className="rounded-[16px] border border-border bg-surface p-5 text-sm text-muted">The locked screen shows here.</div>
       </PlanLock>
     ),
     usage: `import PlanLock from '../components/everybody/PlanLock.jsx';

@@ -151,10 +151,10 @@ function Select({
         onClick={() => (open ? close() : openList())}
         onKeyDown={onKeyDown}
         className={cn(
-          'flex w-full items-center justify-between gap-3 rounded-full border border-border-strong bg-surface pl-5 pr-4 text-left text-base sm:text-sm',
+          'flex w-full items-center justify-between gap-3 rounded-[10px] border border-border-strong bg-surface pl-4 pr-3 text-left text-base sm:text-sm',
           'transition-[border-color,box-shadow] duration-[var(--duration-sm)] motion-reduce:transition-none',
-          'focus-visible:border-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/15',
-          open && 'border-primary ring-4 ring-primary/15',
+          'focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/15',
+          open && 'border-primary ring-2 ring-primary/15',
           'aria-invalid:border-danger aria-invalid:focus-visible:ring-danger/15',
           'disabled:cursor-not-allowed disabled:bg-surface-strong disabled:opacity-50',
           selected ? 'text-foreground-strong' : 'text-muted',
@@ -169,7 +169,7 @@ function Select({
       {open && (
         <div
           className={cn(
-            'absolute left-0 z-50 flex max-h-72 w-full min-w-56 flex-col overflow-hidden rounded-[20px] border border-border bg-surface p-1.5 shadow-[0_12px_40px_-12px_rgba(27,67,50,0.25)]',
+            'absolute left-0 z-50 flex max-h-72 w-full min-w-56 flex-col overflow-hidden rounded-[12px] border border-border-strong bg-surface p-1.5 shadow-[var(--shadow-md)]',
             flip ? 'bottom-full mb-2' : 'top-full mt-2',
           )}
         >
@@ -197,7 +197,7 @@ function Select({
                   }
                 }}
                 placeholder={searchPlaceholder}
-                className="w-full rounded-xl border border-border-strong/50 bg-surface-strong/30 py-1.5 pl-9 pr-3 text-sm text-foreground-strong placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
+                className="w-full rounded-[8px] border border-border-strong/50 bg-surface-strong/30 py-1.5 pl-9 pr-3 text-sm text-foreground-strong placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
               />
             </div>
           )}
@@ -227,7 +227,7 @@ function Select({
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => choose(i)}
                     className={cn(
-                      'flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2 text-[14px] text-foreground-strong',
+                      'flex cursor-pointer items-center justify-between gap-3 rounded-[8px] px-3 py-2 text-[14px] text-foreground-strong',
                       i === active && 'bg-surface-strong',
                       isSelected && 'font-semibold',
                       o.disabled && 'cursor-not-allowed opacity-45',

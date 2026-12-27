@@ -12,7 +12,7 @@ const variants = {
 function Banner({ variant = 'info', title, children, action, onDismiss, className }) {
   const { Icon, cls } = variants[variant] ?? variants.info;
   return (
-    <div role={variant === 'danger' ? 'alert' : 'status'} className={cn('flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl px-4 py-3 text-sm', cls, className)}>
+    <div role={variant === 'danger' ? 'alert' : 'status'} className={cn('flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[12px] border border-border px-4 py-3 text-sm', cls, className)}>
       <Icon size={18} aria-hidden="true" className="shrink-0" />
       <p className="min-w-0 flex-1 leading-snug">
         {title && <strong className="font-semibold">{title} </strong>}
@@ -20,7 +20,7 @@ function Banner({ variant = 'info', title, children, action, onDismiss, classNam
       </p>
       {action}
       {onDismiss && (
-        <button type="button" onClick={onDismiss} aria-label="Dismiss" className="flex size-8 items-center justify-center rounded-full hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <button type="button" onClick={onDismiss} aria-label="Dismiss" className="flex size-8 items-center justify-center rounded-[6px] hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           <X size={16} aria-hidden="true" />
         </button>
       )}

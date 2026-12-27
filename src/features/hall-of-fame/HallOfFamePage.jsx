@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { useQueries } from '@tanstack/react-query';
 import { Crown, Trophy } from 'lucide-react';
 import { Banner, Card, EmptyState, Reveal, Select, SkeletonCard } from '../../components/ui/index.js';
-import Mascot from '../../components/brand/Mascot.jsx';
 import LeaderboardRow from '../../components/data/LeaderboardRow.jsx';
 import Screen, { PageHeader } from '../../components/layout/Screen.jsx';
 import { cn } from '../../utils/cn.js';
@@ -64,9 +63,9 @@ function HallOfFamePage() {
       <div className="mt-6 grid gap-6">
         <Reveal>
           <Card padding="lg" className="grid items-center gap-5 bg-[var(--brand-lavender)] sm:grid-cols-[auto_1fr_16rem]">
-            <Mascot mood={mine === 0 ? 'excited' : mine > 0 ? 'happy' : 'encouraging'} animation="float" size={96} className="mx-auto" />
+            <span className="flex size-14 shrink-0 items-center justify-center rounded-[14px] border border-primary/15 bg-surface text-primary"><Trophy size={26} aria-hidden="true" /></span>
             <div className="text-center sm:text-left">
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">{choice === OVERALL ? 'All subjects' : 'Subject board'}</p>
+              <p className="tf-kicker text-primary">{choice === OVERALL ? 'All subjects' : 'Subject board'}</p>
               <h2 className="mt-1 font-heading text-2xl font-extrabold tracking-tight text-foreground-strong">
                 {mine >= 0 ? <>You are <em className="tf-accent font-normal">#{mine + 1}</em></> : <>Climb the <em className="tf-accent font-normal">board</em></>}
               </h2>

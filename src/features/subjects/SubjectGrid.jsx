@@ -30,12 +30,11 @@ function SubjectGrid({ filter = 'all', search = '', autoOpenSubject = '', onOpen
   };
 
   if (isLoading) {
-    // Skeletons match the real card's height so the layout doesn't jump when
-    // data lands.
+    // Skeletons match the real card's height so the layout doesn't jump when data lands.
     return (
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {Array.from({ length: 6 }, (_, i) => (
-          <SkeletonCard key={i} className="h-44" />
+          <SkeletonCard key={i} className="h-[13.5rem]" />
         ))}
       </div>
     );

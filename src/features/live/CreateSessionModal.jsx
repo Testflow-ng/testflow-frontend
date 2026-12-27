@@ -87,7 +87,7 @@ function CreateSessionModal({ open, onOpenChange }) {
         <Field label="Negative marking" hint="Marks taken off for each wrong answer.">
           <Select value={form.negativeMarking} onValueChange={set('negativeMarking')} options={['0', '0.25', '0.5', '1'].map((v) => ({ value: v, label: v === '0' ? 'None' : `-${v}` }))} />
         </Field>
-        <div className="divide-y divide-border rounded-2xl border border-border">
+        <div className="divide-y divide-border rounded-[12px] border border-border">
           {[
             ['shuffleQuestions', 'Shuffle questions', 'Everyone gets a different order.'],
             ['shuffleOptions', 'Shuffle answer options', 'Options appear in a different order.'],

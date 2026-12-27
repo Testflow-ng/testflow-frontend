@@ -39,7 +39,7 @@ function BankTransferInstructions({ transfer, className, title = 'Transfer instr
     <Card padding="lg" className={cn('space-y-6', className)}>
       {/* Header */}
       <div className="flex items-start gap-3.5">
-        <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+        <div className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-primary/10 text-primary">
           <ShieldCheck {...ICON} />
         </div>
         <div className="min-w-0">
@@ -51,7 +51,7 @@ function BankTransferInstructions({ transfer, className, title = 'Transfer instr
       </div>
 
       {/* Amount Box */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface-strong/40 p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-[12px] border border-border bg-surface-strong/40 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted">Exact amount to transfer</p>
           <p className="mt-1 font-heading text-3xl font-extrabold tracking-tight text-foreground-strong">
@@ -75,7 +75,7 @@ function BankTransferInstructions({ transfer, className, title = 'Transfer instr
 
       {/* Dedicated Bank Details Card */}
       {hasAccountDetails ? (
-        <div className="space-y-4 rounded-2xl border border-primary/20 bg-primary/[0.03] p-4.5 sm:p-5">
+        <div className="space-y-4 rounded-[12px] border border-primary/20 bg-primary/[0.03] p-4.5 sm:p-5">
           <div className="grid gap-3 sm:grid-cols-2">
             {t.bankName && (
               <div className="rounded-xl border border-border/80 bg-surface p-3.5 shadow-sm">
@@ -123,7 +123,7 @@ function BankTransferInstructions({ transfer, className, title = 'Transfer instr
           )}
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border py-8 text-center">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-[12px] border border-dashed border-border py-8 text-center">
           <span className="inline-block size-6 animate-spin rounded-full border-2 border-primary border-t-transparent" aria-hidden="true" />
           <p className="text-sm font-semibold text-foreground-strong">Generating dedicated bank transfer details…</p>
           <p className="text-xs text-muted">Contacting Paystack to create your temporary account. Please wait a moment.</p>
@@ -142,7 +142,7 @@ function BankTransferInstructions({ transfer, className, title = 'Transfer instr
       </div>
 
       {/* Helpful step-by-step guidance */}
-      <div className="rounded-2xl border border-border bg-surface-strong/30 p-4">
+      <div className="rounded-[12px] border border-border bg-surface-strong/30 p-4">
         <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted">How to complete your transfer</p>
         <ol className="mt-2.5 space-y-2 text-xs leading-relaxed text-muted">
           <li className="flex items-start gap-2">
@@ -165,7 +165,7 @@ function BankTransferInstructions({ transfer, className, title = 'Transfer instr
       </div>
 
       {t.displayText && !t.displayText.toLowerCase().includes('please make a transfer') && (
-        <div className="rounded-2xl border border-border bg-surface p-3.5 text-xs text-muted">
+        <div className="rounded-[12px] border border-border bg-surface p-3.5 text-xs text-muted">
           {t.displayText}
         </div>
       )}

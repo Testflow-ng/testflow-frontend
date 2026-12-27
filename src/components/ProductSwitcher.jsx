@@ -4,21 +4,14 @@ import { useDismiss } from './ui/useDismiss.js';
 import { cn } from '../utils/cn.js';
 
 /**
- * Premium product & workspace switcher for Testflow.
- * Allows instant, elegant switching between Testflow CBT (student practice)
- * and Testflow for Everyone (organization workspace).
+ * Workspace switcher for the ink sidebar: cream-on-ink trigger, paper menu.
  */
 function ProductSwitcher({ products = [], current = 'student', className }) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef(null);
   const triggerRef = useRef(null);
 
-  useDismiss({
-    open,
-    onClose: () => setOpen(false),
-    containerRef,
-    triggerRef,
-  });
+  useDismiss({ open, onClose: () => setOpen(false), containerRef, triggerRef });
 
   const active = products.find((p) => p.key === current) ?? products[0];
 
@@ -27,19 +20,8 @@ function ProductSwitcher({ products = [], current = 'student', className }) {
     item.onSelect?.();
   };
 
-  const getBadgeIcon = (key) => {
-    if (key === 'student') {
-      return <BookOpen size={14} strokeWidth={1.8} aria-hidden="true" />;
-    }
-    return <Building2 size={14} strokeWidth={1.8} aria-hidden="true" />;
-  };
-
-  const getBadgeStyle = (key) => {
-    if (key === 'student') {
-      return 'bg-[var(--brand-lavender)] text-primary';
-    }
-    return 'bg-primary/10 text-primary';
-  };
+  const getBadgeIcon = (key) => (key === 'student' ? <BookOpen size={13} aria-hidden="true" /> : <Building2 size={13} aria-hidden="true" />);
+  const getBadgeStyle = (key) => (key === 'student' ? 'bg-[var(--brand-lime)] text-[var(--brand-ink)]' : 'bg-[var(--brand-lavender)] text-primary');
 
   return (
     <div ref={containerRef} className={cn('relative w-full', className)}>
@@ -51,52 +33,31 @@ function ProductSwitcher({ products = [], current = 'student', className }) {
         aria-label={`Switch workspace. Current: ${active?.label}`}
         onClick={() => setOpen((prev) => !prev)}
         className={cn(
-          'group flex w-full items-center gap-2 rounded-[12px] border border-black/[0.08] bg-white/75 px-2.5 py-1.5 text-left shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-all',
-          'hover:border-black/[0.14] hover:bg-white hover:shadow-[0_2px_5px_rgba(0,0,0,0.04)]',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40',
-          open && 'border-primary/40 bg-white ring-2 ring-primary/20',
+          'group flex w-full items-center gap-2.5 rounded-[10px] border border-white/12 bg-white/[0.06] px-2.5 py-2 text-left transition-colors hover:bg-white/[0.1]',
+          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-lime)]',
+          open && 'bg-white/[0.12]',
         )}
       >
-        <span
-          className={cn(
-            'flex size-7 shrink-0 items-center justify-center rounded-[8px] transition-transform group-hover:scale-105',
-            getBadgeStyle(active?.key),
-          )}
-        >
+        <span className={cn('flex size-7 shrink-0 items-center justify-center rounded-[7px]', getBadgeStyle(active?.key))}>
           {getBadgeIcon(active?.key)}
         </span>
-
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[13px] font-semibold tracking-tight text-foreground-strong">
-            {active?.label}
-          </span>
-          <span className="block truncate text-[11px] font-medium text-[#7a867f]">
+          <span className="block truncate text-[12.5px] font-semibold tracking-tight text-[var(--brand-cream)]">{active?.label}</span>
+          <span className="block truncate text-[10.5px] text-[rgb(246_244_238/0.48)]">
             {active?.description || (active?.key === 'student' ? 'Student Practice' : 'Workspace')}
           </span>
         </span>
-
-        <ChevronsUpDown
-          size={14}
-          aria-hidden="true"
-          className="ml-1 shrink-0 text-[#8f9a93] transition-colors group-hover:text-foreground-strong"
-        />
+        <ChevronsUpDown size={13} aria-hidden="true" className="ml-1 shrink-0 text-[rgb(246_244_238/0.45)]" />
       </button>
 
       {open && (
         <div
           role="menu"
           aria-label="Workspaces"
-          className={cn(
-            'absolute left-0 top-full z-50 mt-1.5 w-60 rounded-[18px] border border-black/[0.08] bg-white p-1.5',
-            'shadow-[0_16px_40px_-10px_rgba(20,30,25,0.18)] backdrop-blur-md',
-            'animate-in fade-in-0 zoom-in-95 duration-100',
-          )}
+          className="absolute left-0 top-full z-50 mt-2 w-64 rounded-[12px] border border-border-strong bg-surface p-1.5 shadow-[var(--shadow-lg)]"
         >
-          <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
-            Workspaces
-          </div>
-
-          <div className="flex flex-col gap-0.5 pt-0.5">
+          <div className="px-2.5 py-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-muted">Workspaces</div>
+          <div className="flex flex-col gap-0.5">
             {products.map((item) => {
               const isSelected = item.key === current;
               return (
@@ -106,39 +67,18 @@ function ProductSwitcher({ products = [], current = 'student', className }) {
                   role="menuitem"
                   onClick={() => handleSelect(item)}
                   className={cn(
-                    'group/item flex w-full items-center gap-2.5 rounded-[12px] p-2 text-left transition-colors',
-                    isSelected
-                      ? 'bg-primary/5 text-foreground-strong'
-                      : 'text-[#3d4a43] hover:bg-black/[0.04]',
+                    'group/item flex w-full items-center gap-2.5 rounded-[8px] p-2 text-left transition-colors',
+                    isSelected ? 'bg-[var(--brand-lavender)]/70 text-foreground-strong' : 'text-foreground hover:bg-surface-strong',
                   )}
                 >
-                  <span
-                    className={cn(
-                      'flex size-7 shrink-0 items-center justify-center rounded-[8px]',
-                      getBadgeStyle(item.key),
-                    )}
-                  >
+                  <span className={cn('flex size-7 shrink-0 items-center justify-center rounded-[7px]', getBadgeStyle(item.key))}>
                     {getBadgeIcon(item.key)}
                   </span>
-
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[13px] font-semibold text-foreground-strong">
-                      {item.label}
-                    </span>
-                    <span className="block truncate text-[11px] text-muted">
-                      {item.description}
-                    </span>
+                    <span className="block truncate text-[13px] font-semibold text-foreground-strong">{item.label}</span>
+                    <span className="block truncate text-[11px] text-muted">{item.description}</span>
                   </span>
-
-                  {isSelected ? (
-                    <Check size={14} className="shrink-0 text-primary" aria-hidden="true" />
-                  ) : (
-                    <ArrowRight
-                      size={13}
-                      className="shrink-0 text-muted opacity-0 transition-opacity group-hover/item:opacity-100"
-                      aria-hidden="true"
-                    />
-                  )}
+                  {isSelected ? <Check size={14} className="shrink-0 text-primary" aria-hidden="true" /> : <ArrowRight size={13} className="shrink-0 text-muted opacity-0 transition-opacity group-hover/item:opacity-100" aria-hidden="true" />}
                 </button>
               );
             })}

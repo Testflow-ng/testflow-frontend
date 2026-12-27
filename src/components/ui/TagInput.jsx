@@ -27,7 +27,7 @@ function TagInput({ value = [], onChange, max = 10, placeholder = 'Add and press
   return (
     <div className={className}>
       {label && <label htmlFor={fieldId} className="mb-1.5 block text-sm font-medium text-foreground-strong">{label}</label>}
-      <div className="flex min-h-12 flex-wrap items-center gap-2 rounded-[22px] border border-border-strong bg-surface px-3 py-2 focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/15">
+      <div className="flex min-h-12 flex-wrap items-center gap-2 rounded-[14px] border border-border-strong bg-surface px-3 py-2 focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/15">
         {value.map((t) => (
           <span key={t} className="inline-flex items-center gap-1 rounded-full bg-[var(--brand-lavender)] py-1 pl-3 pr-1.5 text-sm font-medium text-primary">
             {t}
@@ -48,7 +48,7 @@ function TagInput({ value = [], onChange, max = 10, placeholder = 'Add and press
           style={{ border: 0, padding: '0 0.25rem', background: 'transparent', minHeight: 0 }}
         />
       </div>
-      <p className={cn('mt-1.5 text-xs', full ? 'text-[#8a5a00]' : 'text-muted')}>{value.length} / {max}</p>
+      <p className={cn('mt-1.5 text-xs', full ? 'text-score-mid' : 'text-muted')}>{value.length} / {max}</p>
     </div>
   );
 }

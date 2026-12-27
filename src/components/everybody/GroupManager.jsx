@@ -33,7 +33,7 @@ function GroupManager({ groups, people, onCreate, onRename, onDelete, onMembersC
       ) : (
         <ul className="space-y-3">
           {groups.map((g) => (
-            <li key={g.id} className="rounded-[20px] border border-border bg-surface p-4">
+            <li key={g.id} className="rounded-[14px] border border-border bg-surface p-4">
               <div className="mb-3 flex items-center gap-2">
                 {editing === g.id ? (
                   <form className="flex flex-1 gap-2" onSubmit={(e) => (e.preventDefault(), draft.trim() && (onRename?.(g.id, draft.trim()), setEditing(null)))}>

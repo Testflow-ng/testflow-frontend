@@ -17,7 +17,7 @@ function Logo({ size = 32, withWordmark = true, className }) {
         className="shrink-0"
       />
       {withWordmark ? (
-        <span className="font-heading text-lg font-semibold tracking-tight text-foreground-strong">
+        <span className="font-heading text-lg font-extrabold tracking-[-0.03em] text-foreground-strong">
           TestFlow
         </span>
       ) : null}

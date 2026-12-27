@@ -24,7 +24,7 @@ const SearchField = forwardRef(function SearchField(
             type="button"
             onClick={onClear}
             aria-label="Clear search"
-            className="flex size-7 items-center justify-center rounded-full text-muted hover:bg-surface-strong hover:text-foreground-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="flex size-7 items-center justify-center rounded-[7px] text-muted hover:bg-surface-strong hover:text-foreground-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <X size={15} aria-hidden="true" />
           </button>

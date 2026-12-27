@@ -46,7 +46,7 @@ function NoteDetailModal({ note, open, onOpenChange, onShare, sharing = false })
       {isLoading ? (
         <div className="space-y-3 pb-2" role="status" aria-label="Loading the note">
           {Array.from({ length: Math.max(1, Math.min(note.imageCount ?? 2, 3)) }, (_, i) => (
-            <Skeleton key={i} className="aspect-[4/3] w-full rounded-2xl" />
+            <Skeleton key={i} className="aspect-[4/3] w-full rounded-[12px]" />
           ))}
         </div>
       ) : isError ? (
@@ -62,7 +62,7 @@ function NoteDetailModal({ note, open, onOpenChange, onShare, sharing = false })
               key={url}
               src={url}
               alt={`Page ${i + 1} of ${note.title}`}
-              className="w-full rounded-2xl border border-border"
+              className="w-full rounded-[12px] border border-border"
               loading={i > 1 ? 'lazy' : undefined}
             />
           ))}

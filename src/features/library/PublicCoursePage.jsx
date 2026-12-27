@@ -316,7 +316,7 @@ function CourseShelf({ slug, refSource }) {
               <li key={related.slug}>
                 <Link
                   to={coursePath(related.slug)}
-                  className="group block h-full rounded-[20px] border border-border bg-surface p-4 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-5"
+                  className="group block h-full rounded-[14px] border border-border bg-surface p-4 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-5"
                 >
                   <span className="flex items-start justify-between gap-3">
                     <span className="inline-flex rounded-full bg-[var(--brand-lavender)] px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-primary">
@@ -345,7 +345,7 @@ function CourseHeader({ slug, course, counts }) {
   const meta = [course?.level ? `${course.level} level` : null, course?.semester, course?.department].filter(Boolean);
   return (
     <header
-      className="relative overflow-hidden rounded-[28px] border border-border px-5 py-7 sm:px-8 sm:py-10"
+      className="relative overflow-hidden rounded-[18px] border border-border px-5 py-7 sm:px-8 sm:py-10"
       style={{
         backgroundImage:
           'linear-gradient(135deg, var(--brand-lavender) 0%, var(--brand-cream) 52%, var(--brand-sage) 100%)',
@@ -456,7 +456,7 @@ function CountGrid({ counts }) {
       {stats.map(({ label, value, Icon, tint }, index) => (
         <div
           key={label}
-          className={`flex flex-col rounded-[20px] border border-border bg-surface p-4 transition-colors hover:border-border-strong sm:p-5 ${
+          className={`flex flex-col rounded-[14px] border border-border bg-surface p-4 transition-colors hover:border-border-strong sm:p-5 ${
             index === stats.length - 1 ? 'col-span-2 sm:col-span-1' : ''
           }`}
         >
@@ -586,18 +586,18 @@ function CourseSkeleton({ displayCode }) {
     <Screen width="full">
       <div role="status" aria-live="polite">
         <span className="sr-only">Loading the {displayCode} shelf</span>
-        <div className="rounded-[28px] border border-border px-5 py-7 sm:px-8 sm:py-10" aria-hidden="true">
+        <div className="rounded-[18px] border border-border px-5 py-7 sm:px-8 sm:py-10" aria-hidden="true">
           <Skeleton className="h-6 w-32 rounded-full" />
-          <Skeleton className="mt-5 h-14 w-56 max-w-full rounded-2xl" />
-          <Skeleton className="mt-3 h-8 w-80 max-w-full rounded-2xl" />
+          <Skeleton className="mt-5 h-14 w-56 max-w-full rounded-[12px]" />
+          <Skeleton className="mt-3 h-8 w-80 max-w-full rounded-[12px]" />
           <Skeleton className="mt-4 h-5 w-[28rem] max-w-full rounded-full" />
         </div>
         <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" aria-hidden="true">
           {Array.from({ length: 5 }, (_, i) => (
-            <Skeleton key={i} className="h-32 rounded-[20px]" />
+            <Skeleton key={i} className="h-32 rounded-[14px]" />
           ))}
         </div>
-        <Skeleton className="mt-8 h-44 rounded-[20px]" />
+        <Skeleton className="mt-8 h-44 rounded-[14px]" />
       </div>
     </Screen>
   );

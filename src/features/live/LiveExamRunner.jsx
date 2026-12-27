@@ -238,7 +238,7 @@ function LiveExamRunner({ code }) {
     <Screen width="full">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">Live exam</p>
+          <p className="tf-kicker text-primary">Live exam</p>
           <h1 className="font-heading text-xl font-extrabold tracking-tight text-foreground-strong">{exam.title}</h1>
         </div>
         {remaining != null && <ExamTimer secondsLeft={remaining} totalSeconds={exam.durationMinutes * 60} />}
@@ -271,7 +271,7 @@ function LiveExamRunner({ code }) {
           </div>
         </div>
 
-        <aside className="space-y-4 rounded-[20px] border border-border bg-surface p-4 lg:sticky lg:top-6 lg:self-start">
+        <aside className="space-y-4 rounded-[14px] border border-border bg-surface p-4 lg:sticky lg:top-6 lg:self-start">
           <p className="text-sm font-semibold text-foreground-strong">{answeredSet.size} of {total} answered</p>
           <QuestionNavigator total={total} current={index + 1} answered={answeredSet} flagged={flaggedSet} onJump={(n) => setIndex(n - 1)} />
           <Button className="w-full" onClick={() => setConfirmSubmit(true)} leadingIcon={<Send {...ICON} />}>Submit paper</Button>

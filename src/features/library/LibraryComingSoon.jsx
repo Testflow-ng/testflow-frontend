@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Sparkles, GraduationCap, Eye } from 'lucide-react';
 import { Badge, Button, Card, Reveal } from '../../components/ui/index.js';
-import Mascot from '../../components/brand/Mascot.jsx';
 import Screen, { PageHeader } from '../../components/layout/Screen.jsx';
 import { useAuth } from '../auth/useAuth.js';
 
@@ -28,9 +27,11 @@ function LibraryComingSoon() {
           padding="lg"
           className="flex flex-col items-center gap-6 bg-[var(--brand-lavender)] text-center sm:flex-row sm:text-left"
         >
-          <Mascot mood="thinking" animation="float" size={112} />
+          <span className="flex size-16 shrink-0 items-center justify-center rounded-[14px] border border-primary/15 bg-surface text-primary">
+            <Sparkles size={28} aria-hidden="true" />
+          </span>
           <div className="flex-1">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">In progress</p>
+            <p className="tf-kicker text-primary">In progress</p>
             <h2 className="mt-1 font-heading text-2xl font-extrabold tracking-tight text-foreground-strong">
               We’re stocking the <em className="tf-accent font-normal">library shelves</em>
             </h2>

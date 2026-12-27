@@ -24,7 +24,7 @@ const DEFAULT_ORG_PLANS = [
 function SettingsScreen() {
   const { data, isLoading, error } = useAdminSettings();
   if (error) return <Screen width="lg"><LoadError error={error} what="settings" /></Screen>;
-  if (isLoading || !data) return <Screen width="lg"><Skeleton className="mt-8 h-80 w-full rounded-[20px]" /></Screen>;
+  if (isLoading || !data) return <Screen width="lg"><Skeleton className="mt-8 h-80 w-full rounded-[14px]" /></Screen>;
   return <Form key={data.updatedAt ?? 'settings'} settings={data} />;
 }
 
@@ -138,7 +138,7 @@ function Form({ settings }) {
 
           <div className="space-y-4">
             {/* Free Tier */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-border/80 bg-surface-strong/20 p-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-[12px] border border-border/80 bg-surface-strong/20 p-4">
               <div>
                 <div className="flex items-center gap-2">
                   <span className="font-semibold text-foreground-strong">Free Plan</span>
@@ -152,7 +152,7 @@ function Form({ settings }) {
             </div>
 
             {/* Pro Tier */}
-            <div className="rounded-2xl border border-border p-4 space-y-3">
+            <div className="rounded-[12px] border border-border p-4 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
@@ -184,7 +184,7 @@ function Form({ settings }) {
             </div>
 
             {/* Studio Tier */}
-            <div className="rounded-2xl border border-border p-4 space-y-3">
+            <div className="rounded-[12px] border border-border p-4 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
@@ -216,7 +216,7 @@ function Form({ settings }) {
             </div>
 
             {/* Platform Revenue Share */}
-            <div className="rounded-2xl border border-border/80 bg-surface-strong/30 p-4">
+            <div className="rounded-[12px] border border-border/80 bg-surface-strong/30 p-4">
               <Field
                 label="TestFlow platform fee on student payments (%)"
                 hint="When an organizer charges for an exam, TestFlow retains this percentage and Paystack splits 95% straight to the organizer's bank."
@@ -266,7 +266,7 @@ function Form({ settings }) {
 
           <div className="space-y-4">
             {/* Plus Pass (30 Days) */}
-            <div className="rounded-2xl border border-border p-4 space-y-3">
+            <div className="rounded-[12px] border border-border p-4 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
@@ -298,7 +298,7 @@ function Form({ settings }) {
             </div>
 
             {/* Pro Pass (90 Days) */}
-            <div className="rounded-2xl border border-border p-4 space-y-3">
+            <div className="rounded-[12px] border border-border p-4 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
@@ -416,7 +416,7 @@ function DataRetentionCard() {
   });
 
   if (error) return <LoadError error={error} what="data retention" />;
-  if (isLoading || !data) return <Skeleton className="h-48 w-full rounded-[20px]" />;
+  if (isLoading || !data) return <Skeleton className="h-48 w-full rounded-[14px]" />;
 
   const m = data.metrics || {};
   const last = data.lastSweep;

@@ -131,7 +131,7 @@ function TenantExamPage() {
     return (
       <TenantShell back="/">
         <Card padding="lg" className="mx-auto max-w-[28rem] space-y-4 text-center">
-          <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-success/10 text-score-good">
+          <span className="mx-auto flex size-14 items-center justify-center rounded-[12px] bg-success/10 text-score-good">
             <CheckCircle2 size={28} strokeWidth={2.2} aria-hidden="true" />
           </span>
           <h1 className="font-heading text-2xl font-extrabold text-foreground-strong">Exam Completed</h1>
@@ -156,7 +156,7 @@ function TenantExamPage() {
     return (
       <TenantShell back="/">
         <Card padding="lg" className="mx-auto max-w-[28rem] space-y-4 text-center">
-          <span className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary"><CreditCard size={22} strokeWidth={1.5} aria-hidden="true" /></span>
+          <span className="mx-auto flex size-12 items-center justify-center rounded-[12px] bg-primary/10 text-primary"><CreditCard size={22} strokeWidth={1.5} aria-hidden="true" /></span>
           <h1 className="font-heading text-xl font-extrabold text-foreground-strong">Pay to start this exam</h1>
           <p className="text-sm text-muted">One payment gives you access. Your card details go to the payment provider, never to this site.</p>
           <p className="font-heading text-3xl font-extrabold text-foreground-strong">{formatMoney(info?.priceMinor ?? 0)}</p>
@@ -170,7 +170,7 @@ function TenantExamPage() {
     return (
       <TenantShell back="/">
         <Card padding="lg" className="mx-auto max-w-[28rem] space-y-4">
-          <span className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary"><Lock size={22} strokeWidth={1.5} aria-hidden="true" /></span>
+          <span className="flex size-12 items-center justify-center rounded-[12px] bg-primary/10 text-primary"><Lock size={22} strokeWidth={1.5} aria-hidden="true" /></span>
           <h1 className="font-heading text-xl font-extrabold text-foreground-strong">Enter the access code</h1>
           {info && <Banner variant="danger">{info}</Banner>}
           <Field label="Access code"><Input value={code} onChange={(e) => setCode(e.target.value)} autoComplete="off" /></Field>

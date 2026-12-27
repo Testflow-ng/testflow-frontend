@@ -14,7 +14,7 @@ function AccountMenu({ placement = 'bottom-end' }) {
         <button
           type="button"
           aria-label={`Account menu for ${user.fullName}`}
-          className="flex items-center gap-2 rounded-full border border-border bg-surface p-1 pr-3 transition-colors hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="flex items-center gap-2 rounded-[10px] border border-border-strong bg-surface p-1 pr-3 transition-colors hover:border-foreground-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           {...props}
         >
           <Avatar name={user.fullName} src={user.avatarUrl} size="sm" />

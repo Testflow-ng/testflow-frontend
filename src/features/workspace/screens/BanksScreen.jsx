@@ -31,8 +31,8 @@ function BanksScreen() {
             <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {data.map((b) => (
                 <li key={b.id} className="relative">
-                  <button type="button" onClick={() => navigate(`/workspace/banks/${b.id}`)} className="tf-pressable block h-full w-full rounded-[24px] border border-border bg-surface p-5 pr-14 text-left transition-colors hover:border-border-strong hover:bg-surface-strong/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                    <span className="flex size-11 items-center justify-center rounded-2xl bg-[var(--brand-lavender)] text-primary"><Layers {...ICON} size={20} /></span>
+                  <button type="button" onClick={() => navigate(`/workspace/banks/${b.id}`)} className="tf-pressable block h-full w-full rounded-[16px] border border-border bg-surface p-5 pr-14 text-left transition-colors hover:border-border-strong hover:bg-surface-strong/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span className="flex size-11 items-center justify-center rounded-[12px] bg-[var(--brand-lavender)] text-primary"><Layers {...ICON} size={20} /></span>
                     <h2 className="mt-4 font-heading text-lg font-bold leading-snug text-foreground-strong">{b.name}</h2>
                     {b.description && <p className="mt-1 line-clamp-2 text-sm text-muted">{b.description}</p>}
                     <p className="mt-4 flex items-center gap-1.5 text-sm text-muted"><FileQuestion {...ICON} size={15} />{b.questionCount ?? 0} {b.questionCount === 1 ? 'question' : 'questions'}</p>

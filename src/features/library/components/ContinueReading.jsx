@@ -26,10 +26,10 @@ function ContinueReading({ items, onResume }) {
         {items.map(({ book, page, percent }) => {
           const finished = percent >= 100;
           return (
-            <li key={book.id} className="flex items-center gap-3.5 rounded-[20px] border border-border bg-surface p-3.5">
+            <li key={book.id} className="flex items-center gap-3.5 rounded-[14px] border border-border bg-surface p-3.5">
               <Book code={book.code} title={book.title} color={book.color} size="sm" showTitle={false} className="w-[4.25rem] shrink-0" />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[11px] font-bold uppercase tracking-[0.14em] text-primary">{book.code}</p>
+                <p className="truncate tf-kicker text-primary">{book.code}</p>
                 <p className="truncate font-heading text-sm font-bold leading-snug text-foreground-strong">{book.title}</p>
                 <ProgressBar className="mt-2" size="sm" value={percent} label={`${book.code} progress`} labelHidden />
                 <p className="mt-1 text-xs text-muted">

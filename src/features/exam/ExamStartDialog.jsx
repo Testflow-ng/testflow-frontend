@@ -9,7 +9,7 @@ const DURATIONS = [5, 10, 15, 30, 45, 60, 90, 120];
 /** Quiet caps label above each group of controls. */
 function SectionLabel({ children }) {
   return (
-    <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-muted">
+    <p className="mb-2.5 tf-kicker text-muted">
       {children}
     </p>
   );
@@ -24,19 +24,15 @@ function Chip({ active, onClick, children }) {
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'tf-pressable relative inline-flex h-11 min-w-14 items-center justify-center rounded-full border-2 px-4 text-sm font-bold',
+        'tf-pressable relative inline-flex h-11 min-w-14 items-center justify-center rounded-[9px] border px-4 text-sm font-semibold transition-all',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
         active
-          ? 'border-primary bg-primary/5 text-primary'
-          : 'border-border text-muted active:bg-surface-strong',
+          ? 'border-primary bg-primary text-primary-foreground shadow-[2px_2px_0_var(--brand-ink)]'
+          : 'border-border-strong bg-surface text-foreground-strong hover:border-foreground-strong hover:bg-surface-strong',
       )}
     >
       {children}
-      {active && (
-        <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-primary text-white">
-          <Check size={10} aria-hidden="true" />
-        </span>
-      )}
+      {active && <Check size={12} aria-hidden="true" className="ml-0.5" />}
     </button>
   );
 }
@@ -194,12 +190,12 @@ function ExamStartDialog({ subject, onClose, onConfirm, isStarting }) {
         <div
           role="tablist"
           aria-label="Exam setup sections"
-          className="flex rounded-full border border-border bg-surface-strong p-1"
+          className="flex rounded-[10px] border border-border bg-surface-strong p-1"
         >
           {[
-            { id: 'setup', label: 'Setup', Icon: Settings2, tone: 'text-primary' },
-            { id: 'leaderboard', label: 'Hall of fame', Icon: Trophy, tone: 'text-amber-500' },
-          ].map(({ id, label, Icon, tone }) => (
+            { id: 'setup', label: 'Setup', Icon: Settings2 },
+            { id: 'leaderboard', label: 'Hall of fame', Icon: Trophy },
+          ].map(({ id, label, Icon }) => (
             <button
               key={id}
               type="button"
@@ -207,8 +203,8 @@ function ExamStartDialog({ subject, onClose, onConfirm, isStarting }) {
               aria-selected={activeTab === id}
               onClick={() => setActiveTab(id)}
               className={cn(
-                'flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full px-2 text-[13px] font-semibold transition-colors duration-[var(--duration-sm)]',
-                activeTab === id ? `border border-border bg-surface ${tone}` : 'text-muted',
+                'flex h-9 flex-1 items-center justify-center gap-1.5 rounded-[7px] px-2 text-[13px] font-semibold transition-all duration-150',
+                activeTab === id ? 'bg-surface text-primary shadow-xs ring-1 ring-border' : 'text-muted hover:text-foreground-strong',
               )}
             >
               <Icon size={14} aria-hidden="true" /> {label}
@@ -228,10 +224,10 @@ function ExamStartDialog({ subject, onClose, onConfirm, isStarting }) {
                   onClick={() => setSelectedTopicId('all')}
                   aria-pressed={selectedTopicId === 'all'}
                   className={cn(
-                    'tf-pressable flex min-h-12 items-center justify-between gap-3 rounded-xl border p-3 text-left',
+                    'tf-pressable flex min-h-12 items-center justify-between gap-3 rounded-[10px] border p-3 text-left transition-colors',
                     selectedTopicId === 'all'
-                      ? 'border-primary bg-primary/5'
-                      : 'border-border bg-surface',
+                      ? 'border-primary bg-primary/[0.06] ring-1 ring-primary/15'
+                      : 'border-border bg-surface hover:border-border-strong hover:bg-surface-strong/60',
                   )}
                 >
                   <span className="flex min-w-0 items-center gap-2.5">
@@ -261,10 +257,10 @@ function ExamStartDialog({ subject, onClose, onConfirm, isStarting }) {
                       onClick={() => setSelectedTopicId(topic.id)}
                       aria-pressed={selectedTopicId === topic.id}
                       className={cn(
-                        'tf-pressable flex min-h-12 items-center justify-between gap-3 rounded-xl border p-3 text-left',
+                        'tf-pressable flex min-h-12 items-center justify-between gap-3 rounded-[10px] border p-3 text-left transition-colors',
                         selectedTopicId === topic.id
-                          ? 'border-primary bg-primary/5'
-                          : 'border-border bg-surface',
+                          ? 'border-primary bg-primary/[0.06] ring-1 ring-primary/15'
+                          : 'border-border bg-surface hover:border-border-strong hover:bg-surface-strong/60',
                       )}
                     >
                       <span className="min-w-0">
@@ -312,7 +308,7 @@ function ExamStartDialog({ subject, onClose, onConfirm, isStarting }) {
               </section>
             </div>
 
-            <div className="flex items-start gap-3 rounded-xl border border-primary/10 bg-primary/5 p-3.5">
+            <div className="flex items-start gap-3 rounded-[10px] border border-primary/15 bg-[var(--brand-lavender)]/50 p-3.5">
               <Info size={16} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
               <p className="text-[13px] font-medium leading-relaxed text-foreground/80">
                 {selectedTopicId === 'all'

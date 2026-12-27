@@ -20,3 +20,15 @@ describe('library routes', () => {
     expect(leafPath('/library')).toBe('library');
   });
 });
+
+describe('admin operations routes', () => {
+  it('routes organization directory and profiles', () => {
+    expect(leafPath('/admin/organizations')).toBe('admin/organizations');
+    expect(leafPath('/admin/organizations/org-1')).toBe('admin/organizations/:organizationId');
+  });
+
+  it('routes examinations and billing oversight', () => {
+    expect(leafPath('/admin/examinations')).toBe('admin/examinations');
+    expect(leafPath('/admin/billing')).toBe('admin/billing');
+  });
+});

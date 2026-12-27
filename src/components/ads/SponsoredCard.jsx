@@ -20,7 +20,7 @@ function SponsoredCard({ ad, cta, onCta, onSkip, onContinue, className }) {
     </>
   );
   return (
-    <article aria-label={`${label}: ${ad.title}`} className={cn('w-full max-w-[24rem] overflow-hidden rounded-[24px] border border-border bg-surface shadow-[0_12px_40px_-16px_rgba(27,67,50,0.25)]', className)}>
+    <article aria-label={`${label}: ${ad.title}`} className={cn('w-full max-w-[24rem] overflow-hidden rounded-[16px] border border-border bg-surface shadow-[0_12px_40px_-16px_rgba(27,67,50,0.25)]', className)}>
       <div className="relative aspect-[3/2] bg-[var(--brand-sage)]">
         {ad.imageUrl && <img src={ad.imageUrl} alt="" className="size-full object-cover" />}
         <span className="absolute left-3 top-3 rounded-full bg-secondary/90 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-secondary-foreground">{label}</span>

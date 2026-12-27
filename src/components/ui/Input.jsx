@@ -20,9 +20,9 @@ const sizes = {
  */
 const variants = {
   outline:
-    'rounded-full border border-border-strong bg-surface px-5 ' +
-    '[@media(hover:hover)]:hover:border-border-strong ' +
-    'focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/15 ' +
+    'rounded-[10px] border border-border-strong bg-surface px-4 ' +
+    '[@media(hover:hover)]:hover:border-foreground-strong ' +
+    'focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/15 ' +
     'aria-invalid:border-danger aria-invalid:focus-visible:border-danger aria-invalid:focus-visible:ring-danger/15 ' +
     'disabled:bg-surface-strong',
   /*

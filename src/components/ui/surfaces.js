@@ -20,7 +20,7 @@ const paddings = {
   lg: 'p-5',
 };
 
-const surfaceBase = 'rounded-[20px] border border-border bg-surface';
+const surfaceBase = 'rounded-[14px] border border-border bg-surface';
 
 const interactiveClasses =
   'tf-pressable cursor-pointer active:bg-surface-strong ' +
@@ -76,7 +76,7 @@ export function groupListClasses({ className } = {}) {
  */
 export function sheetClasses({ className } = {}) {
   return cn(
-    'overflow-hidden rounded-[1.25rem] border border-border bg-surface divide-y divide-border',
+    'overflow-hidden rounded-[16px] border border-border bg-surface divide-y divide-border',
     className,
   );
 }

@@ -16,7 +16,7 @@ function Corrections({ corrections, className }) {
   }
   return (
     <section aria-labelledby="corrections" className={className}>
-      <h2 id="corrections" className="mb-4 text-[11px] font-bold uppercase tracking-[0.16em] text-muted">Corrections</h2>
+      <h2 id="corrections" className="mb-4 tf-kicker text-muted">Corrections</h2>
       <div className="space-y-4">
         {corrections.map((c) => (
           <QuestionCard key={c.index} number={c.index + 1} total={corrections.length} stem={c.stem}>

@@ -36,7 +36,7 @@ component with a live preview, a usage example, and the real source with a Copy 
 8. **Never use Tailwind's `max-w-sm`/`md`/`lg`/`xl`/`2xl` for widths.** `global.css` redefines `--container-sm` to `2xl`
    (44 to 108rem), so they are far wider than normal. Use explicit values such as `max-w-[28rem]`.
 9. **No new UI dependency without a reason written in the PR.** The system uses React, Tailwind 4,
-   Lucide icons, framer-motion, Recharts and KaTeX already.
+   Solar linear icons (via the Vite adapter in `src/components/icons/`), framer-motion, Recharts and KaTeX already.
 
 A pull request that adds raw colours, hand-rolled buttons/inputs/modals, native selects, or skips states
 (loading, empty, error) should be sent back.
@@ -63,7 +63,7 @@ Defined in `src/global.css`. Light theme values are the brand palette.
 | Radius | `rounded-full` (controls), `rounded-[20px]` (cards), `rounded-[24px]`+ (large panels) | |
 | Italic accent | `<em class="tf-accent">` or `SectionHeading` | Instrument Serif italic |
 
-Typography: Inter for the app UI today, Plus Jakarta Sans and Instrument Serif on landing/marketing pages.
+Typography: Bricolage Grotesque for display/headings, Inter for working UI, Instrument Serif italic for editorial accents, and IBM Plex Mono for kickers/data labels across app and marketing.
 Do not introduce another font. When the app font is moved to Plus Jakarta Sans it happens once, in
 `global.css`, not per screen.
 

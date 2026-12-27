@@ -4,6 +4,15 @@ const ago = (h) => new Date(Date.now() - h * 3600000).toISOString();
 const names = ['Amaka Obi', 'Tunde Bello', 'Chioma Eze', 'Kemi Adeyemi', 'Dayo Alli', 'Ngozi Nwosu', 'Segun Ade', 'Sade Ola', 'Ibrahim Musa', 'Zainab Bello', 'Femi Ojo', 'Ada Okoro'];
 const students = names.map((fullName, i) => ({ id: `u${i}`, fullName, email: `${fullName.split(' ')[0].toLowerCase()}${i}@oauife.edu.ng`, matricNumber: `CSC/2024/0${10 + i}`, isEmailVerified: i % 7 !== 6, createdAt: ago(i * 30 + 2), role: 'student' }));
 const admins = [{ id: 'a1', fullName: 'Feranmi Oresajo', email: 'ferouslos6@gmail.com', role: 'super_admin' }, { id: 'a2', fullName: 'Owa Edison', email: 'owa@eddyrus.com', role: 'admin' }];
+// DEV ONLY sample organisations for /admin/organizations. Flip mockUser.role to
+// 'super_admin' in src/dev/mockData.js to open the super-admin routes.
+let organizations = [
+  { id: 'org1', name: 'Grace CBT', slug: 'grace', status: 'active', contactEmail: 'hello@gracecbt.example', timezone: 'Africa/Lagos', createdAt: ago(24 * 40), updatedAt: ago(12) },
+  { id: 'org2', name: 'Grace CBT Annex', slug: 'grace-annex', status: 'active', contactEmail: 'hello@gracecbt.example', timezone: 'Africa/Lagos', createdAt: ago(24 * 18), updatedAt: ago(30) },
+  { id: 'org3', name: 'Bright Minds Academy', slug: 'bright-minds', status: 'suspended', contactEmail: 'admin@brightminds.example', timezone: 'Africa/Lagos', createdAt: ago(24 * 60), updatedAt: ago(4) },
+  { id: 'org4', name: 'OAU Physics Hub', slug: 'oau-physics', status: 'active', contactEmail: 'phub@oauife.edu.ng', timezone: 'Africa/Lagos', createdAt: ago(24 * 30), updatedAt: ago(20) },
+  { id: 'org5', name: 'OAU Physics Hub Annex', slug: 'oau-physics-annex', status: 'active', contactEmail: 'phub@oauife.edu.ng', timezone: 'Africa/Lagos', createdAt: ago(24 * 9), updatedAt: ago(2) },
+];
 
 const codes = ['MTH101', 'GST101', 'BIO101', 'CHM101', 'PHY101'];
 const questions = Array.from({ length: 40 }, (_, i) => ({
@@ -58,6 +67,24 @@ const page = (items, params, limitDefault = 15) => {
 
 export function adminConsoleRoute(method, path, body, config = {}) {
   const params = config.params ?? {};
+  if (path === '/api/v1/admin/everybody' && method === 'GET') {
+    const q = String(params.q ?? '').toLowerCase();
+    const status = String(params.status ?? '');
+    const rows = organizations.filter((org) => (!status || org.status === status) && (!q || `${org.name} ${org.slug} ${org.contactEmail} ${org.id}`.toLowerCase().includes(q)));
+    const limit = Number(params.limit ?? 20);
+    const pg = Number(params.page ?? 1);
+    return { orgs: rows.slice((pg - 1) * limit, pg * limit), page: pg, limit, total: rows.length };
+  }
+  const adminOrg = path.match(/^\/api\/v1\/admin\/everybody\/([^/]+)(?:\/(suspend|reinstate))?$/);
+  if (adminOrg) {
+    const org = organizations.find((item) => item.id === adminOrg[1]);
+    if (!org) throw Object.assign(new Error('Organization not found.'), { status: 404 });
+    if (adminOrg[2]) {
+      org.status = adminOrg[2] === 'suspend' ? 'suspended' : 'active';
+      org.updatedAt = new Date().toISOString();
+    }
+    return { org };
+  }
   if (path === '/api/admin/students' && method === 'GET') {
     const q = String(params.search ?? '').toLowerCase();
     return page(students.filter((s) => !q || `${s.fullName} ${s.email} ${s.matricNumber}`.toLowerCase().includes(q)), params);
@@ -171,6 +198,7 @@ export function adminConsoleRoute(method, path, body, config = {}) {
 }
 
 export const ADMIN_CONSOLE_PREFIXES = [
+  '/api/v1/admin/everybody',
   '/api/admin/students', '/api/admin/roster', '/api/admin/promote', '/api/admin/create', '/api/admin/demote', '/api/admin/users',
   '/api/admin/settings', '/api/admin/api-tokens', '/api/admin/question-flags', '/api/admin/feedback', '/api/admin/questions', '/api/admin/ads',
   '/api/questions', '/api/verifications/queue', '/api/verifications/', '/api/advertising/admin', '/api/billing/ad-free/entitlements',

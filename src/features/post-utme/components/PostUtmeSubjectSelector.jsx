@@ -67,7 +67,7 @@ function PostUtmeSubjectSelector({ open, onOpenChange, onStart }) {
           <>
             {/* Compulsory Subject Card */}
             {compulsory && (
-              <div className="relative overflow-hidden rounded-2xl border-2 border-primary bg-primary/5 p-4 shadow-sm">
+              <div className="relative overflow-hidden rounded-[12px] border-2 border-primary bg-primary/5 p-4 shadow-sm">
                 <div className="absolute -right-2 -top-2 rotate-12 text-primary/10">
                    <Zap size={64} className="fill-current" />
                 </div>
@@ -112,7 +112,7 @@ function PostUtmeSubjectSelector({ open, onOpenChange, onStart }) {
                       disabled={isDisabled}
                       onClick={() => toggleSubject(subject.id)}
                       className={cn(
-                        "flex items-center justify-between p-4 rounded-2xl border-2 transition-all text-left",
+                        "flex items-center justify-between p-4 rounded-[12px] border-2 transition-all text-left",
                         isSelected
                           ? "border-primary bg-primary/5 shadow-sm"
                           : "border-border bg-surface hover:border-border-strong",
@@ -146,7 +146,7 @@ function PostUtmeSubjectSelector({ open, onOpenChange, onStart }) {
                 fullWidth
                 disabled={selectedIds.length !== 3}
                 onClick={handleStart}
-                className="h-12 rounded-2xl shadow-xl shadow-primary/20"
+                className="h-12 rounded-[12px] shadow-xl shadow-primary/20"
                 leadingIcon={<Target size={20} />}
               >
                 Start Examination

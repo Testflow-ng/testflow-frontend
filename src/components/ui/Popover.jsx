@@ -35,7 +35,7 @@ function Popover({ trigger, children, placement = 'bottom-start', className, pan
           id={panelId}
           role="dialog"
           className={cn(
-            'absolute z-50 min-w-56 rounded-[20px] border border-border bg-surface p-4 shadow-[0_12px_40px_-12px_rgba(27,67,50,0.25)]',
+            'absolute z-50 min-w-56 rounded-[12px] border border-border-strong bg-surface p-4 shadow-[var(--shadow-md)]',
             placements[placement] ?? placements['bottom-start'],
             panelClassName,
           )}

@@ -9,7 +9,7 @@ function VersionHistory({ versions, currentVersion, onRollback }) {
   const [target, setTarget] = useState(null);
   return (
     <>
-      <ul className="divide-y divide-border rounded-[20px] border border-border bg-surface">
+      <ul className="divide-y divide-border rounded-[14px] border border-border bg-surface">
         {versions.map((v) => (
           <li key={v.version} className="flex flex-wrap items-center gap-3 px-4 py-3">
             <span className="font-heading text-base font-bold text-foreground-strong">Version {v.version}</span>

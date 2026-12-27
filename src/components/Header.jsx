@@ -82,10 +82,10 @@ function Header() {
             to="/billing"
             aria-label={isSubscribed ? 'Student Pass' : 'Subscribe to Student Pass'}
             className={cn(
-              'inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-bold transition-all active:scale-95 shadow-sm',
+              'inline-flex h-8 items-center gap-1.5 rounded-[8px] px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] transition-all active:scale-95',
               isSubscribed
-                ? 'border border-primary/20 bg-surface text-primary'
-                : 'bg-primary text-white hover:bg-primary-hover',
+                ? 'border border-border-strong bg-surface text-primary'
+                : 'border border-primary bg-primary text-white hover:bg-primary-hover',
             )}
           >
             <Sparkles size={13} className={isSubscribed ? 'text-primary' : 'text-lime-300 fill-current'} aria-hidden="true" />
@@ -93,43 +93,36 @@ function Header() {
           </Link>
         </header>
 
-        {/* Desktop Header for signed-in views without sidebar */}
-        <header className="sticky top-0 z-50 hidden w-full px-4 pt-[calc(0.5rem+var(--safe-top))] sm:px-5 lg:block">
-          <div className="relative z-50 mx-auto max-w-6xl overflow-hidden rounded-[1.75rem] border border-border/70 bg-background/80 shadow-sm backdrop-blur-xl">
-            <div className="flex h-12 items-center justify-between gap-3 pl-4 pr-2.5 sm:h-14 sm:pl-5">
-              <Link
-                to="/dashboard"
-                className="flex items-center gap-2 transition-transform active:scale-95"
-              >
-                <Logo size={28} withWordmark={false} />
-                <span className="font-heading text-lg font-semibold tracking-tight text-foreground-strong">
-                  TestFlow
-                </span>
-              </Link>
+        {/* Desktop Header for views without sidebar: flat editorial bar */}
+        <header className="sticky top-0 z-50 hidden w-full border-b border-border-strong bg-background/95 backdrop-blur lg:block">
+          <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5">
+            <Link to="/dashboard" className="flex items-center gap-2.5">
+              <span className="flex size-8 items-center justify-center rounded-[8px] bg-[var(--brand-ink)]">
+                <Logo size={20} withWordmark={false} />
+              </span>
+              <span className="font-heading text-lg font-extrabold tracking-tight text-foreground-strong">TestFlow</span>
+            </Link>
 
-              <nav className="flex items-center gap-1 rounded-full bg-surface-strong/60 p-1">
-                {links.map(({ to, label }) => {
-                  const isActive = location.pathname === to;
-                  return (
-                    <Link
-                      key={label}
-                      to={to}
-                      className={cn(
-                        'rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors',
-                        isActive
-                          ? 'bg-surface text-foreground-strong shadow-sm'
-                          : 'text-muted hover:text-foreground-strong',
-                      )}
-                    >
-                      {label}
-                    </Link>
-                  );
-                })}
-              </nav>
+            <nav className="flex items-center gap-1 rounded-[10px] border border-border bg-surface p-1">
+              {links.map(({ to, label }) => {
+                const isActive = location.pathname === to;
+                return (
+                  <Link
+                    key={label}
+                    to={to}
+                    className={cn(
+                      'rounded-[7px] px-3 py-1.5 text-[13px] font-medium transition-colors',
+                      isActive ? 'bg-[var(--brand-ink)] text-[var(--brand-cream)]' : 'text-muted hover:text-foreground-strong',
+                    )}
+                  >
+                    {label}
+                  </Link>
+                );
+              })}
+            </nav>
 
-              <div className="flex items-center gap-2">
-                <AccountMenu />
-              </div>
+            <div className="flex items-center gap-2">
+              <AccountMenu />
             </div>
           </div>
         </header>
@@ -157,20 +150,17 @@ function Header() {
         )}
       </AnimatePresence>
 
-      <div className="relative z-50 mx-auto max-w-6xl overflow-hidden rounded-[1.75rem] border border-border/70 bg-background/80 shadow-sm backdrop-blur-xl">
-        <div className="flex h-12 items-center justify-between gap-3 pl-4 pr-2.5 sm:h-14 sm:pl-5">
-          <Link
-            to="/"
-            className="flex items-center gap-2 transition-transform active:scale-95"
-          >
-            <Logo size={28} withWordmark={false} />
-            <span className="font-heading text-lg font-semibold tracking-tight text-foreground-strong">
-              TestFlow
+      <div className="relative z-50 mx-auto max-w-6xl overflow-hidden rounded-[14px] border border-border-strong bg-surface shadow-[var(--shadow-sm)]">
+        <div className="flex h-14 items-center justify-between gap-3 pl-4 pr-3">
+          <Link to="/" className="flex items-center gap-2.5">
+            <span className="flex size-8 items-center justify-center rounded-[8px] bg-[var(--brand-ink)]">
+              <Logo size={20} withWordmark={false} />
             </span>
+            <span className="font-heading text-lg font-extrabold tracking-tight text-foreground-strong">TestFlow</span>
           </Link>
 
           {!isLoading && (
-            <nav className="hidden items-center gap-1 rounded-full bg-surface-strong/60 p-1 lg:flex">
+            <nav className="hidden items-center gap-1 rounded-[10px] border border-border bg-surface-strong/60 p-1 lg:flex">
               {links.map(({ to, label }) => {
                 const isActive = location.pathname === to;
                 return (
@@ -178,10 +168,8 @@ function Header() {
                     key={label}
                     to={to}
                     className={cn(
-                      'rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors',
-                      isActive
-                        ? 'bg-surface text-foreground-strong shadow-sm'
-                        : 'text-muted hover:text-foreground-strong',
+                      'rounded-[7px] px-3 py-1.5 text-[13px] font-medium transition-colors',
+                      isActive ? 'bg-surface text-foreground-strong shadow-xs' : 'text-muted hover:text-foreground-strong',
                     )}
                   >
                     {label}
@@ -198,7 +186,7 @@ function Header() {
               rel="noreferrer"
               aria-label="Follow EDDYRUS MEDIA on WhatsApp"
               title="Follow EDDYRUS MEDIA on WhatsApp"
-              className="tf-pressable relative flex size-9 items-center justify-center rounded-full text-white after:absolute after:inset-[-3px] after:content-['']"
+              className="tf-pressable relative flex size-9 items-center justify-center rounded-[9px] text-white after:absolute after:inset-[-3px] after:content-['']"
               style={{ backgroundColor: WHATSAPP_GREEN }}
             >
               <WhatsAppIcon size={20} />
@@ -231,7 +219,7 @@ function Header() {
                 data-tour="menu"
                 aria-label={menuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={menuOpen}
-                className="tf-pressable relative flex size-9 items-center justify-center rounded-full border border-border/70 bg-surface text-foreground-strong after:absolute after:inset-[-3px] after:content-[''] active:bg-surface-strong lg:hidden"
+                className="tf-pressable relative flex size-9 items-center justify-center rounded-[9px] border border-border-strong bg-surface text-foreground-strong after:absolute after:inset-[-3px] after:content-[''] active:bg-surface-strong lg:hidden"
               >
                 <EqualsMenuIcon size={22} open={menuOpen} />
               </button>
@@ -262,7 +250,7 @@ function Header() {
                         to={to}
                         onClick={() => setMenuOpen(false)}
                         className={cn(
-                          'tf-pressable flex min-h-12 items-center rounded-2xl px-3 text-lg font-semibold tracking-tight active:bg-surface-strong',
+                          'tf-pressable flex min-h-12 items-center rounded-[12px] px-3 text-lg font-semibold tracking-tight active:bg-surface-strong',
                           location.pathname === to
                             ? 'text-foreground-strong'
                             : 'text-muted',
@@ -275,7 +263,7 @@ function Header() {
                 </nav>
 
                 {THEME_SWITCHING_ENABLED && (
-                  <div className="mt-2 flex items-center justify-between rounded-2xl bg-surface-strong px-4 py-3">
+                  <div className="mt-2 flex items-center justify-between rounded-[12px] bg-surface-strong px-4 py-3">
                     <span className="flex items-center gap-3 text-sm font-semibold text-foreground-strong">
                       <Sun size={18} className="text-muted" />
                       Theme
@@ -289,7 +277,7 @@ function Header() {
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => setMenuOpen(false)}
-                  className="mt-2 flex items-center gap-3 rounded-2xl bg-surface-strong px-4 py-3"
+                  className="mt-2 flex items-center gap-3 rounded-[12px] bg-surface-strong px-4 py-3"
                 >
                   <span
                     className="flex h-8 w-8 items-center justify-center rounded-full text-white"

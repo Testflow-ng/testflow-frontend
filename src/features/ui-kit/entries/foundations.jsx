@@ -3,9 +3,6 @@ import { Bell, Settings } from 'lucide-react';
 import {
   Avatar, AvatarGroup, Badge, Button, Card, IconButton, Popover, ProgressBar, ProgressRing, Skeleton, SkeletonCard, SkeletonText, Spinner, Tooltip, Checkbox,
 } from '../../../components/ui/index.js';
-import Mascot from '../../../components/brand/Mascot.jsx';
-
-
 import { Row } from './helpers.jsx';
 
 export default [
@@ -179,20 +176,5 @@ export default [
 <Popover trigger={(props) => <Button variant="outline" {...props}>Filters</Button>}>
   <p>Anything here</p>
 </Popover>`,
-  },
-  {
-    id: 'mascot', name: 'Mascot (Flo)', category: 'Foundations', source: 'brand/Mascot.jsx',
-    description: 'Flo, the brand mascot. His mood should always reflect something true about the user.',
-    keywords: ['flo', 'character', 'brand', 'mood', 'animation', 'illustration'],
-    Preview: () => (
-      <Row>{['happy', 'encouraging', 'thinking', 'excited', 'confident', 'applauding', 'sad', 'sleeping'].map((m) => (
-        <div key={m} className="flex flex-col items-center gap-1"><Mascot mood={m} size={64} /><span className="text-xs text-muted">{m}</span></div>
-      ))}</Row>
-    ),
-    usage: `import Mascot from '../components/brand/Mascot.jsx';
-
-// Pick a mood from something true (a score, a streak, an empty list). animation is optional:
-// float | bounce | wave | celebrate | breathe | lookAround
-<Mascot mood="encouraging" animation="wave" size={96} />`,
   },
 ];

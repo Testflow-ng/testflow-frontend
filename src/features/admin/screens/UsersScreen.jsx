@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Gift, KeyRound, MoreHorizontal, Plus, ShieldAlert, ShieldCheck, Trash2, UserMinus, UserPlus } from 'lucide-react';
+import { Eye, Gift, KeyRound, MoreHorizontal, Plus, ShieldAlert, ShieldCheck, Trash2, UserMinus, UserPlus } from 'lucide-react';
 import {
-  Badge, Banner, Button, ConfirmDialog, DropdownMenu, Field, IconButton, Input, Modal, PasswordInput, SearchField, SegmentedControl, Select, StatusBadge, useToast,
+  Badge, Banner, Button, ConfirmDialog, DropdownMenu, Field, IconButton, Input, KeyValueList, Modal, PasswordInput, SearchField, SegmentedControl, Select, StatusBadge, useToast,
 } from '../../../components/ui/index.js';
 import DataTable from '../../../components/data/DataTable.jsx';
 import Screen, { PageHeader } from '../../../components/layout/Screen.jsx';
@@ -9,7 +9,7 @@ import { useAuth } from '../../auth/useAuth.js';
 import { adminApi } from '../api.js';
 import { useAdminMutation, useAdmins, useStudents } from '../useAdmin.js';
 import { LoadError, TableSkeleton } from './shared.jsx';
-import { fmtDate } from './format.js';
+import { fmtDate, timeAgo } from './format.js';
 
 const PAGE = 15;
 
@@ -38,6 +38,7 @@ function Students({ isSuper }) {
   const [reset, setReset] = useState(null);
   const [grant, setGrant] = useState(null);
   const [remove, setRemove] = useState(null);
+  const [detail, setDetail] = useState(null);
   const { data, isLoading, error } = useStudents({ page, search, limit: PAGE });
 
   const toggle = useAdminMutation(adminApi.toggleStudentStatus, { onSuccess: (u) => toast.success(u.isEmailVerified ? 'Student activated' : 'Student suspended') });
@@ -52,7 +53,8 @@ function Students({ isSuper }) {
   const columns = [
     { key: 'fullName', header: 'Student', render: (r) => <span><span className="font-semibold text-foreground-strong">{r.fullName}</span><span className="block text-xs text-muted">{mask(r.email)}</span></span> },
     { key: 'matricNumber', header: 'Matric', render: (r) => r.matricNumber ? (reveal ? r.matricNumber : `${r.matricNumber.slice(0, 3)}***`) : <span className="text-muted">-</span> },
-    { key: 'isEmailVerified', header: 'Status', render: (r) => <StatusBadge status={r.isEmailVerified ? 'active' : 'suspended'} label={r.isEmailVerified ? 'Active' : 'Suspended'} /> },
+    { key: 'isEmailVerified', header: 'Account status', render: (r) => <StatusBadge status={r.isEmailVerified ? 'active' : 'suspended'} label={r.isEmailVerified ? 'Active' : 'Suspended'} /> },
+    { key: 'lastActiveAt', header: 'Last active', render: (r) => (r.lastActiveAt ? timeAgo(r.lastActiveAt) : <span className="text-muted">Not recorded</span>) },
     { key: 'createdAt', header: 'Joined', render: (r) => fmtDate(r.createdAt) },
   ];
 
@@ -78,6 +80,8 @@ function Students({ isSuper }) {
               placement="bottom-end"
               trigger={(p) => <IconButton aria-label={`Actions for ${r.fullName}`} size="sm" variant="ghost" {...p}><MoreHorizontal size={16} /></IconButton>}
               items={[
+                { label: 'View account', icon: Eye, onSelect: () => setDetail(r) },
+                { separator: true },
                 { label: 'Reset password', icon: KeyRound, onSelect: () => setReset(r) },
                 { label: 'Give a Student Pass', icon: Gift, onSelect: () => setGrant(r) },
                 { label: r.isEmailVerified ? 'Suspend' : 'Activate', icon: r.isEmailVerified ? ShieldAlert : ShieldCheck, onSelect: () => toggle.mutate(r.id) },
@@ -91,8 +95,62 @@ function Students({ isSuper }) {
       <AddStudent open={adding} onOpenChange={setAdding} />
       <ResetPassword student={reset} onClose={() => setReset(null)} />
       <GrantPass student={grant} onClose={() => setGrant(null)} />
+      <StudentDetails student={detail} reveal={reveal} maskEmail={mask} onClose={() => setDetail(null)} />
       <ConfirmDialog open={Boolean(remove)} onOpenChange={(o) => !o && setRemove(null)} tone="danger" title={`Delete ${remove?.fullName}?`} description="This permanently deletes the account and their exam history. It cannot be undone." confirmLabel="Delete account" onConfirm={() => del.mutateAsync(remove.id)} />
     </div>
+  );
+}
+
+/** Supported account overview. Never displays password hashes or auth tokens. */
+function StudentDetails({ student, reveal, maskEmail, onClose }) {
+  if (!student) return null;
+  const memberships = Array.isArray(student.memberships) ? student.memberships : [];
+  const matric = student.matricNumber ? (reveal ? student.matricNumber : `${student.matricNumber.slice(0, 3)}***`) : 'Not set';
+  const items = [
+    { label: 'Email', value: reveal ? student.email : maskEmail(student.email) },
+    { label: 'Username', value: student.username ? `@${student.username}` : 'Not set' },
+    { label: 'Matric number', value: matric },
+    { label: 'Account ID', value: <span className="font-mono text-xs">{student.id ?? student._id}</span> },
+    { label: 'Role', value: (student.role ?? 'student').replaceAll('_', ' ') },
+    { label: 'Account status', value: <StatusBadge status={student.isEmailVerified ? 'active' : 'suspended'} label={student.isEmailVerified ? 'Active' : 'Suspended'} /> },
+    { label: 'Joined', value: fmtDate(student.createdAt) },
+    { label: 'Last active', value: student.lastActiveAt ? timeAgo(student.lastActiveAt) : 'No activity recorded' },
+    { label: 'Last login', value: student.lastLoginAt ? timeAgo(student.lastLoginAt) : 'Not recorded' },
+    { label: 'Level', value: student.level ? `${student.level} level` : 'Not set' },
+    { label: 'Department', value: student.department || 'Not set' },
+    { label: 'Post-UTME', value: `${student.isPostUtmePaid ? 'Paid' : 'Not paid'} · ${student.postUtmeStatus ?? 'unpaid'}` },
+  ];
+
+  return (
+    <Modal
+      open={Boolean(student)}
+      onOpenChange={(open) => !open && onClose()}
+      title={student.fullName}
+      description="Account overview from the admin user record."
+      footer={<Button variant="outline" onClick={onClose}>Close</Button>}
+    >
+      <div className="space-y-4 py-1">
+        <KeyValueList items={items} />
+        <div>
+          <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">Product memberships</h3>
+          {memberships.length ? (
+            <ul className="flex flex-wrap gap-2">
+              {memberships.map((membership, index) => (
+                <li key={`${membership.product}-${membership.role}-${index}`}>
+                  <Badge variant="lavender">{membership.product} · {membership.role}</Badge>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-muted">No product memberships are recorded on this account.</p>
+          )}
+        </div>
+        <p className="text-xs leading-relaxed text-muted">
+          Passwords and authentication tokens are never shown here. The backend currently stores the active/suspended toggle in
+          the email-verification field, so this screen labels it as account status.
+        </p>
+      </div>
+    </Modal>
   );
 }
 

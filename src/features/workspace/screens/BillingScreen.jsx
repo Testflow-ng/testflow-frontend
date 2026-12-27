@@ -294,6 +294,26 @@ function BillingScreen() {
     clearStoredIdemKey(checkout?.operation);
   };
 
+  const cancelPendingCheckout = async () => {
+    if (!checkout?.reference || !orgId || !checkout.subId || busy) return;
+    setBusy('cancel');
+    try {
+      const res = await wsApi.cancelSubscriptionCheckout(orgId, checkout.subId, checkout.reference);
+      // The backend keeps money that already arrived; only an unpaid checkout is cancelled.
+      if (res?.status === 'paid') {
+        applyOrgStatus({ status: 'paid' }, checkout.operation);
+        toast.success('Payment already confirmed', 'Your plan has been activated.');
+        return;
+      }
+      resetOrgCheckout();
+      toast.success('Checkout cancelled', 'You can start a new plan change when ready.');
+    } catch (e) {
+      toast.error('Could not cancel checkout', e?.message ?? 'Try again.');
+    } finally {
+      setBusy(null);
+    }
+  };
+
   const ordered = [...(plans ?? []).filter((p) => p.key !== 'free'), FREE_PLAN].sort((a, b) => (RANK[a.key] ?? 9) - (RANK[b.key] ?? 9));
   const isFree = !sub || sub.planKey === 'free';
   const currentKey = sub?.planKey ?? 'free';
@@ -305,12 +325,12 @@ function BillingScreen() {
     <Screen width="full">
       <PageHeader title="Plan" subtitle="What you pay Testflow, and what each plan includes." />
       <div className="mt-8 space-y-10">
-        {error || isFree && !isLoading ? <Banner variant="info">You are on the Free plan: up to 3 exams. Upgrade below to unlock more.</Banner> : isLoading || !sub ? <Skeleton className="h-52 w-full rounded-[28px]" /> : (
+        {error || isFree && !isLoading ? <Banner variant="info">You are on the Free plan: up to 3 exams. Upgrade below to unlock more.</Banner> : isLoading || !sub ? <Skeleton className="h-52 w-full rounded-[18px]" /> : (
           <Reveal>
-            <div className="overflow-hidden rounded-[28px] bg-secondary p-6 text-secondary-foreground shadow-[0_1px_2px_rgba(27,67,50,0.04),0_8px_24px_-12px_rgba(27,67,50,0.12)] sm:p-8">
+            <div className="overflow-hidden rounded-[18px] bg-secondary p-6 text-secondary-foreground shadow-[var(--shadow-sm)] sm:p-8">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="flex items-center gap-4">
-                  <span className="flex size-14 items-center justify-center rounded-2xl bg-white/10 text-accent"><Crown size={26} strokeWidth={1.5} aria-hidden="true" /></span>
+                  <span className="flex size-14 items-center justify-center rounded-[12px] bg-white/10 text-accent"><Crown size={26} strokeWidth={1.5} aria-hidden="true" /></span>
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/60">Your plan</p>
                     <h2 className="font-heading text-3xl font-extrabold tracking-tight text-white">{sub.planName}</h2>
@@ -384,7 +404,8 @@ function BillingScreen() {
                 <>
                   <BankTransferInstructions transfer={checkout} title="Transfer instructions" />
                   <div className="flex flex-wrap items-center gap-2">
-                    <Button variant="outline" onClick={manualRefreshOrg} loading={refreshing}>Check payment status</Button>
+                    <Button variant="outline" onClick={manualRefreshOrg} loading={refreshing} disabled={busy === 'cancel'}>Check payment status</Button>
+                    <Button variant="ghost" onClick={cancelPendingCheckout} loading={busy === 'cancel'} disabled={refreshing || (busy !== null && busy !== 'cancel')}>Cancel payment</Button>
                   </div>
                 </>
               )}

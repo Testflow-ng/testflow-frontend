@@ -174,7 +174,7 @@ function InvoicesPage() {
         >
           <div className="space-y-6 print:p-0">
             {/* Printable Receipt Container */}
-            <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm print:border-none print:shadow-none print:p-0">
+            <div className="rounded-[12px] border border-border bg-surface p-6 shadow-sm print:border-none print:shadow-none print:p-0">
               {/* Header */}
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-5">
                 <div>

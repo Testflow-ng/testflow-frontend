@@ -4,7 +4,7 @@ import { useOrg } from './OrgContext.js';
 
 const k = (...p) => ['ws', ...p];
 
-export const useOrganizations = () => useQuery({ queryKey: k('orgs'), queryFn: wsApi.organizations, retry: false });
+export const useOrganizations = ({ enabled = true } = {}) => useQuery({ queryKey: k('orgs'), queryFn: wsApi.organizations, retry: false, enabled });
 
 function scoped(name, fn, extra = {}) {
   return (params) => {

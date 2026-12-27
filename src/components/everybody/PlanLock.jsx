@@ -12,7 +12,7 @@ function PlanLock({ locked = true, plan = 'Pro', title, description, to = '/work
   if (!locked) return children;
   return (
     <div className={className}>
-      <div className="flex flex-col gap-4 rounded-[24px] border border-border bg-surface-strong/60 p-4 sm:flex-row sm:items-center sm:p-5">
+      <div className="flex flex-col gap-4 rounded-[16px] border border-border bg-surface-strong/60 p-4 sm:flex-row sm:items-center sm:p-5">
         <div className="flex min-w-0 flex-1 items-start gap-3">
           <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface text-muted"><Lock {...ICON} aria-hidden="true" /></span>
           <div className="min-w-0 flex-1">

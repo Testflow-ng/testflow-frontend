@@ -6,7 +6,7 @@ import OrgThemeProvider from './OrgThemeProvider.jsx';
 import { cn } from '../../utils/cn.js';
 
 const wrap = 'mx-auto w-full max-w-[64rem] px-5 sm:px-8';
-const btn = 'inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-base font-semibold text-primary-foreground hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2';
+const btn = 'inline-flex h-12 items-center justify-center gap-2 rounded-[10px] border border-primary bg-primary px-6 text-base font-semibold text-primary-foreground hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2';
 
 /** Public-site blocks. Content is plain text from the SiteConfig; nothing here renders HTML. */
 export function HeroBlock({ heading, subheading, imageUrl, cta }) {
@@ -21,7 +21,7 @@ export function HeroBlock({ heading, subheading, imageUrl, cta }) {
           </a>
         )}
       </div>
-      {imageUrl && <img src={imageUrl} alt="" width="640" height="440" className="aspect-[16/11] w-full rounded-[28px] object-cover" />}
+      {imageUrl && <img src={imageUrl} alt="" width="640" height="440" className="aspect-[16/11] w-full rounded-[18px] object-cover" />}
     </section>
   );
 }
@@ -54,7 +54,7 @@ export function CoursesBlock({ title = 'Available exams', exams = [] }) {
       <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {exams.map((e) => (
           <li key={e.id}>
-            <a href={e.href ?? '#'} className="flex h-full flex-col gap-1 rounded-[20px] border border-border bg-surface p-5 transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <a href={e.href ?? '#'} className="flex h-full flex-col gap-1 rounded-[14px] border border-border bg-surface p-5 transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
               <span className="font-heading text-base font-bold text-foreground-strong">{e.title}</span>
               <span className="text-sm text-muted">{e.meta}</span>
               <span className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-primary">Start <ArrowUpRight size={14} aria-hidden="true" /></span>
@@ -74,7 +74,7 @@ export function AnnouncementsBlock({ title = 'Announcements', items = [] }) {
       <SectionHeading title={title} />
       <ul className="mt-8 space-y-3">
         {items.map((a) => (
-          <li key={a.id} className="rounded-[20px] border border-border bg-surface p-5">
+          <li key={a.id} className="rounded-[14px] border border-border bg-surface p-5">
             <p className="flex items-center gap-1.5 text-xs font-semibold text-muted"><CalendarClock size={14} aria-hidden="true" /> {a.date}</p>
             <h3 className="mt-1 font-heading text-lg font-bold text-foreground-strong">{a.title}</h3>
             <p className="mt-1 text-[15px] leading-relaxed text-muted">{a.text}</p>
@@ -106,7 +106,7 @@ export function ContactBlock({ title = 'Contact', email, phone, address, whatsap
       <SectionHeading title={title} />
       <ul className="mt-8 grid gap-3 sm:grid-cols-2">
         {rows.map(({ Icon, label, href }) => (
-          <li key={label} className="flex items-center gap-3 rounded-[20px] border border-border bg-surface p-4">
+          <li key={label} className="flex items-center gap-3 rounded-[14px] border border-border bg-surface p-4">
             <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-lavender)] text-primary"><Icon size={18} aria-hidden="true" /></span>
             {href ? <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="min-w-0 break-words font-medium text-foreground-strong hover:text-primary hover:underline">{label}</a> : <span className="font-medium text-foreground-strong">{label}</span>}
           </li>
@@ -119,7 +119,7 @@ export function ContactBlock({ title = 'Contact', email, phone, address, whatsap
 export function CtaBlock({ heading, text, cta }) {
   return (
     <section className={cn(wrap, 'py-12')}>
-      <div className="rounded-[28px] bg-primary px-7 py-10 text-primary-foreground sm:px-12">
+      <div className="rounded-[18px] bg-primary px-7 py-10 text-primary-foreground sm:px-12">
         <h2 className="font-heading text-[clamp(1.6rem,3.5vw,2.4rem)] font-extrabold leading-tight">{heading}</h2>
         {text && <p className="mt-2 max-w-[48ch] opacity-85">{text}</p>}
         {cta?.label && <a href={cta.url} className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-semibold text-accent-foreground hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">{cta.label} <ArrowUpRight size={16} aria-hidden="true" /></a>}

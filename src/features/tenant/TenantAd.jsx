@@ -8,7 +8,7 @@ function TenantAd({ slot, className, minHeight = 100 }) {
   const ad = useTenantAds(slot);
   if (!ad.show) return null;
   return (
-    <aside aria-label="Advertisement" className={cn('rounded-[20px] border border-border bg-surface p-3', className)}>
+    <aside aria-label="Advertisement" className={cn('rounded-[14px] border border-border bg-surface p-3', className)}>
       <p className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
         {ad.isHouseAd ? 'Sponsored' : 'Advertisement'}
       </p>

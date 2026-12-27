@@ -183,8 +183,8 @@ function Modal({
             className={cn(
               'relative z-10 flex w-full flex-col border border-border bg-surface focus:outline-none',
               // Never taller than the viewport; the body scrolls inside.
-              'max-h-[88svh] rounded-t-[1.75rem]',
-              'sm:max-h-[85svh] sm:rounded-[28px] sm:shadow-xl',
+              'max-h-[88svh] rounded-t-[18px] border-border-strong',
+              'sm:max-h-[85svh] sm:rounded-[18px] sm:shadow-[var(--shadow-lg)]',
               sizes[size],
             )}
           >

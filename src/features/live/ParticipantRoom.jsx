@@ -1,17 +1,16 @@
 import { Ban, Hourglass, Users } from 'lucide-react';
 import { Button, Card, EmptyState, KeyValueList, StatusBadge, useToast } from '../../components/ui/index.js';
-import Mascot from '../../components/brand/Mascot.jsx';
 import Screen, { PageHeader } from '../../components/layout/Screen.jsx';
 import { liveApi } from './api.js';
 import { useLiveAction } from './useLive.js';
 import LiveExamRunner from './LiveExamRunner.jsx';
 import LiveResult from './LiveResult.jsx';
 
-/** One calm card for every "nothing to do yet" state, with Flo reacting to what is true. */
-function Waiting({ mood, title, text, children }) {
+/** One calm card for every "nothing to do yet" state. */
+function Waiting({ title, text, children }) {
   return (
     <Card padding="lg" className="flex flex-col items-center gap-4 bg-[var(--brand-lavender)] text-center">
-      <Mascot mood={mood} animation="float" size={112} />
+      <span className="flex size-14 shrink-0 items-center justify-center rounded-[14px] border border-primary/15 bg-surface text-primary"><Hourglass size={26} aria-hidden="true" /></span>
       <div>
         <h2 className="font-heading text-xl font-extrabold tracking-tight text-foreground-strong">{title}</h2>
         <p className="mx-auto mt-1.5 max-w-[46ch] text-sm leading-relaxed text-foreground">{text}</p>
@@ -70,7 +69,7 @@ function ParticipantRoom({ room, code }) {
       <div className="mt-6 space-y-6">
         {body}
         <section aria-labelledby="rules">
-          <h2 id="rules" className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-muted"><Hourglass size={13} aria-hidden="true" /> The rules</h2>
+          <h2 id="rules" className="mb-3 flex items-center gap-2 tf-kicker text-muted"><Hourglass size={13} aria-hidden="true" /> The rules</h2>
           <KeyValueList items={details} />
         </section>
       </div>

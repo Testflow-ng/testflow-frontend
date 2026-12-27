@@ -26,7 +26,7 @@ function LiveResult({ code, title }) {
 
         <section aria-labelledby="standings" className="space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-            <h2 id="standings" className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">Standings</h2>
+            <h2 id="standings" className="tf-kicker text-muted">Standings</h2>
             {r.rank != null && (
               <p className="text-sm font-semibold text-foreground-strong">
                 You placed <em className="tf-accent font-normal">#{r.rank}</em> of {board.length}

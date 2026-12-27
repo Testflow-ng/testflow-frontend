@@ -170,7 +170,7 @@ function BroadcastScreen() {
         <div className="lg:col-span-2 space-y-4">
           <Card padding="md" className="border-dashed bg-muted/20">
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted">Push Notification Preview</h3>
-            <div className="mt-3 rounded-2xl border border-border bg-card p-3 shadow-sm">
+            <div className="mt-3 rounded-[12px] border border-border bg-card p-3 shadow-sm">
               <div className="flex items-start gap-2.5">
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground font-black text-sm">
                   TF

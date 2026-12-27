@@ -14,7 +14,7 @@ function Repeater({ label, items, onChange, make, render, addLabel, max = 8 }) {
     <fieldset className="space-y-3">
       <legend className="mb-1 text-sm font-medium text-foreground-strong">{label}</legend>
       {items.map((it, i) => (
-        <div key={i} className="space-y-3 rounded-2xl border border-border bg-surface-strong/40 p-3.5">
+        <div key={i} className="space-y-3 rounded-[12px] border border-border bg-surface-strong/40 p-3.5">
           {render(it, (patch) => onChange(items.map((x, j) => (j === i ? { ...x, ...patch } : x))))}
           <button type="button" onClick={() => onChange(items.filter((_, j) => j !== i))} className="inline-flex items-center gap-1 text-sm font-semibold text-danger hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
             <Trash2 size={14} aria-hidden="true" /> Remove

@@ -28,7 +28,7 @@ function SegmentedControl({ options, value, onValueChange, label, size = 'md', f
       aria-label={label}
       onKeyDown={onKeyDown}
       className={cn(
-        'inline-flex shrink-0 min-w-max rounded-full border border-border bg-surface p-1',
+        'inline-flex shrink-0 min-w-max rounded-[10px] border border-border bg-surface-strong p-1',
         fullWidth && 'flex w-full min-w-0',
         className,
       )}
@@ -47,11 +47,11 @@ function SegmentedControl({ options, value, onValueChange, label, size = 'md', f
             tabIndex={selected ? 0 : -1}
             onClick={() => onValueChange(o.value)}
             className={cn(
-              'inline-flex items-center justify-center rounded-full font-medium transition-colors motion-reduce:transition-none whitespace-nowrap shrink-0',
+              'inline-flex items-center justify-center rounded-[7px] font-medium transition-colors motion-reduce:transition-none whitespace-nowrap shrink-0',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
-              size === 'sm' ? 'h-8 px-3.5 text-sm' : 'h-10 px-4 text-[15px]',
+              size === 'sm' ? 'h-8 px-3 text-sm' : 'h-9 px-4 text-sm',
               fullWidth && 'flex-1 min-w-0',
-              selected ? 'bg-primary text-primary-foreground' : 'text-muted hover:text-foreground-strong',
+              selected ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted hover:text-foreground-strong',
               o.disabled && 'cursor-not-allowed opacity-50 hover:text-muted',
             )}
           >

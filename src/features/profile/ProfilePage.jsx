@@ -246,7 +246,7 @@ function ProfilePage() {
           {/* My Subjects */}
           <section aria-labelledby="my-subjects" className="w-full min-w-0">
             <div className="mb-2.5 flex items-center justify-between gap-3">
-              <h2 id="my-subjects" className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">My subjects</h2>
+              <h2 id="my-subjects" className="tf-kicker text-muted">My subjects</h2>
               <Button size="sm" variant="ghost" onClick={() => setShowSubjectPicker(true)} leadingIcon={<Plus size={14} />}>
                 Add
               </Button>
@@ -275,7 +275,7 @@ function ProfilePage() {
 
           {/* Study & Practice (2-column mobile grid, Live CBT removed per user request) */}
           <section aria-labelledby="study-practice" className="w-full min-w-0">
-            <h2 id="study-practice" className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-muted">
+            <h2 id="study-practice" className="mb-2.5 tf-kicker text-muted">
               Study &amp; Practice
             </h2>
             <div className="grid w-full min-w-0 grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3">
@@ -330,7 +330,7 @@ function ProfilePage() {
           {/* Testflow for Everyone / Workspace */}
           <section aria-labelledby="everybody-workspace" className="w-full min-w-0">
             <div className="mb-2.5 flex items-center justify-between">
-              <h2 id="everybody-workspace" className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">
+              <h2 id="everybody-workspace" className="tf-kicker text-muted">
                 {org ? 'Workspace' : 'Testflow for Everyone'}
               </h2>
               <Link to={org ? '/workspace' : '/everybody'} className="text-xs font-semibold text-primary hover:underline">
@@ -361,7 +361,7 @@ function ProfilePage() {
 
           {/* Account Details */}
           <section aria-labelledby="account-details" className="w-full min-w-0">
-            <h2 id="account-details" className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-muted">
+            <h2 id="account-details" className="mb-2.5 tf-kicker text-muted">
               Account Details
             </h2>
             <KeyValueList items={accountItems} />
@@ -369,7 +369,7 @@ function ProfilePage() {
 
           {/* Security & Preferences (Settings removed per user request since it is in bottom nav) */}
           <section aria-labelledby="account-security" className="w-full min-w-0">
-            <h2 id="account-security" className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-muted">
+            <h2 id="account-security" className="mb-2.5 tf-kicker text-muted">
               Account &amp; Security
             </h2>
             <div className={groupListClasses()}>
@@ -447,7 +447,7 @@ function ProfilePage() {
           {editError && <Alert variant="danger">{editError}</Alert>}
 
           {/* Avatar Manager */}
-          <div className="flex items-center gap-4 rounded-2xl border border-border bg-surface-subtle/50 p-4">
+          <div className="flex items-center gap-4 rounded-[12px] border border-border bg-surface-subtle/50 p-4">
             <Avatar name={user.fullName} src={user.avatarUrl} className="size-16 text-xl shadow-xs shrink-0" />
             <div className="min-w-0 flex-1 space-y-1">
               <p className="text-sm font-semibold text-foreground-strong">Profile Picture</p>
@@ -527,7 +527,7 @@ function StudyTile({ to, icon: Icon, title, hint, tag, className }) {
     <Link
       to={to}
       className={cn(
-        'tf-pressable group flex flex-col justify-between rounded-2xl border border-border bg-surface p-3 sm:p-3.5 transition-all hover:border-border-strong hover:bg-surface-strong/70 hover:shadow-xs active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+        'tf-pressable group flex flex-col justify-between rounded-[12px] border border-border bg-surface p-3 sm:p-3.5 transition-all hover:border-border-strong hover:bg-surface-strong/70 hover:shadow-xs active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
         className,
       )}
     >

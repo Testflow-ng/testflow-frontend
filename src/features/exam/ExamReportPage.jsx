@@ -1,10 +1,9 @@
 import { useMemo } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, MinusCircle, Printer, Sparkles, XCircle } from 'lucide-react';
+import { ArrowLeft, Award, CheckCircle2, MinusCircle, Printer, Sparkles, XCircle } from 'lucide-react';
 import { Alert, Button, KeyValueList, ProgressBar } from '../../components/ui/index.js';
 import StatCard from '../../components/data/StatCard.jsx';
 import Logo from '../../components/Logo.jsx';
-import Mascot from '../../components/brand/Mascot.jsx';
 import { moodForScore } from '../../components/brand/mascotMood.js';
 import PageLoader from '../../components/PageLoader.jsx';
 import MathText from '../../components/MathText.jsx';
@@ -121,11 +120,11 @@ function ExamReportPage() {
         </div>
       </div>
 
-      <div className="tf-print-sheet mx-auto w-full max-w-3xl px-5 py-8 sm:rounded-[24px] sm:border sm:border-border sm:bg-surface sm:px-10 sm:py-10 sm:shadow-[0_1px_2px_rgba(27,67,50,0.04),0_8px_24px_-12px_rgba(27,67,50,0.12)]">
+      <div className="tf-print-sheet mx-auto w-full max-w-3xl px-5 py-8 sm:rounded-[16px] sm:border sm:border-border sm:bg-surface sm:px-10 sm:py-10 sm:shadow-[var(--shadow-sm)]">
         <header className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-5">
           <Logo size={34} />
           <div className="text-right">
-            <p className="text-[10px] font-black uppercase tracking-[0.18em] text-muted">
+            <p className="tf-kicker text-muted">
               Performance report
             </p>
             <p className="mt-0.5 text-sm font-semibold text-foreground-strong">
@@ -136,9 +135,9 @@ function ExamReportPage() {
 
         {/* Score and Flo. He reads the number before the student finishes scrolling to it. */}
         <section
-          className={`tf-print-flat mt-6 flex flex-col items-center gap-5 rounded-[20px] p-6 sm:flex-row sm:items-center sm:gap-8 ${scorePill(result.score)}`}
+          className={`tf-print-flat mt-6 flex flex-col items-center gap-5 rounded-[14px] p-6 sm:flex-row sm:items-center sm:gap-8 ${scorePill(result.score)}`}
         >
-          <Mascot mood={reaction.mood} size={112} className="shrink-0" />
+          <span className="flex size-14 shrink-0 items-center justify-center rounded-[14px] border border-border bg-surface"><Award size={28} aria-hidden="true" /></span>
           <div className="text-center sm:text-left">
             <p className="font-mono text-xs font-bold uppercase tracking-widest text-muted">
               {result.subjectCode}
@@ -220,7 +219,7 @@ function ExamReportPage() {
             What to revise
           </h2>
           {missed.length === 0 ? (
-            <p className="rounded-[20px] border border-success/30 bg-success/5 p-4 text-sm font-semibold text-score-good">
+            <p className="rounded-[14px] border border-success/30 bg-success/5 p-4 text-sm font-semibold text-score-good">
               Nothing missed. There is nothing on this paper to revise.
             </p>
           ) : (

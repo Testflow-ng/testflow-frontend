@@ -6,7 +6,6 @@ import { Avatar, Badge, Button, ConfirmDialog } from '../../components/ui/index.
 import ThemeToggle from '../../components/ThemeToggle.jsx';
 import { THEME_SWITCHING_ENABLED } from '../../theme.js';
 import Screen, { PageHeader } from '../../components/layout/Screen.jsx';
-import { groupListClasses, groupRowClasses, listRowClasses } from '../../components/ui/surfaces.js';
 import { cn } from '../../utils/cn.js';
 import { useTour } from '../tour/TourContext.js';
 
@@ -16,65 +15,75 @@ function SettingsPage() {
   const { start: startTour } = useTour();
 
   return (
-    <Screen width="lg">
-      <PageHeader back="/profile" title="Settings" subtitle="Your account and preferences." />
+    <Screen width="xl">
+      <PageHeader back="/profile" title="Settings" subtitle="Your account, plan and preferences." />
 
-      <Link to="/profile" className={listRowClasses({ className: 'mt-6 gap-3.5 p-4 w-full min-w-0' })}>
-        <Avatar name={user.fullName} src={user.avatarUrl} size="md" />
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-[15px] font-semibold leading-snug text-foreground-strong">{user.fullName}</p>
-          <p className="mt-0.5 truncate text-[13px] leading-snug text-muted">{user.email}</p>
-        </div>
-        <ChevronRight size={18} className="shrink-0 text-muted" aria-hidden="true" />
-      </Link>
-
-      <SettingsGroup title="Plan">
-        <SettingsRow icon={<CreditCard size={18} aria-hidden="true" />} label="Plans: Plus & Pro" to="/billing" />
-        <SettingsRow icon={<Receipt size={18} aria-hidden="true" />} label="Invoices &amp; receipts" to="/billing/invoices" />
-      </SettingsGroup>
-
-      <SettingsGroup title="Preferences">
-        {THEME_SWITCHING_ENABLED && (
-          <div className={groupRowClasses({ interactive: false })}>
+      <div className="mt-7 grid gap-6 lg:grid-cols-[19rem_minmax(0,1fr)] lg:items-start">
+        <aside className="space-y-4 lg:sticky lg:top-6">
+          <div className="overflow-hidden rounded-[16px] border border-[var(--brand-ink)] bg-[var(--brand-ink)] p-5 text-[var(--brand-cream)]">
             <div className="flex items-center gap-3">
-              <Moon size={18} className="shrink-0 text-muted" aria-hidden="true" />
-              <span className="text-[15px] font-medium text-foreground-strong">Dark mode</span>
+              <Avatar name={user.fullName} src={user.avatarUrl} size="md" />
+              <div className="min-w-0">
+                <p className="truncate font-heading text-[17px] font-bold tracking-tight text-white">{user.fullName}</p>
+                <p className="truncate text-xs text-[rgba(246,244,238,0.6)]">{user.email}</p>
+              </div>
             </div>
-            <ThemeToggle />
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Badge variant="lime">{user.role?.replace('_', ' ') || 'student'}</Badge>
+              {user.username && <Badge variant="outline" className="border-white/20 text-[rgba(246,244,238,0.7)]">@{user.username}</Badge>}
+            </div>
+            <Link to="/profile" className="mt-5 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--brand-lime)] hover:underline">
+              View and edit profile <ChevronRight size={14} aria-hidden="true" />
+            </Link>
           </div>
-        )}
-        <SettingsRow icon={<Bell size={18} aria-hidden="true" />} label="Notifications" to="/settings/notifications" />
-      </SettingsGroup>
 
-      <SettingsGroup title="Account">
-        <SettingsRow icon={<User size={18} aria-hidden="true" />} label="Edit profile" to="/profile" />
-        <SettingsRow icon={<Lock size={18} aria-hidden="true" />} label="Change password" to="/profile#security" />
-        <SettingsRow icon={<Shield size={18} aria-hidden="true" />} label="Privacy" to="/privacy" />
-      </SettingsGroup>
+          <Button
+            variant="outline"
+            size="lg"
+            className="w-full border-danger/30 text-danger hover:bg-danger/5"
+            onClick={() => setConfirmOut(true)}
+          >
+            <LogOut size={16} aria-hidden="true" />
+            Sign out
+          </Button>
+          <p className="px-1 text-center font-mono text-[10px] uppercase tracking-[0.08em] text-muted">TestFlow v1.0 · Eddyrus Media</p>
+        </aside>
 
-      <SettingsGroup title="Support">
-        <button type="button" onClick={startTour} className={groupRowClasses()}>
-          <div className="flex min-w-0 flex-1 items-center gap-3">
-            <span className="shrink-0 text-muted"><Compass size={18} aria-hidden="true" /></span>
-            <span className="truncate text-[15px] font-medium text-foreground-strong">Take the tour again</span>
-          </div>
-          <ChevronRight size={16} className="text-muted shrink-0" aria-hidden="true" />
-        </button>
-        <SettingsRow icon={<HelpCircle size={18} aria-hidden="true" />} label="Help center" to="/help" />
-        <SettingsRow icon={<MessageSquare size={18} aria-hidden="true" />} label="Send feedback" to="/settings/feedback" />
-      </SettingsGroup>
+        <div className="min-w-0 space-y-6">
+          <SettingsGroup title="Plan">
+            <SettingsRow icon={CreditCard} label="Plans: Plus & Pro" note="Your pass and what it includes" to="/billing" />
+            <SettingsRow icon={Receipt} label="Invoices & receipts" note="Payment history" to="/billing/invoices" />
+          </SettingsGroup>
 
-      <Button
-        variant="outline"
-        size="lg"
-        className="mt-8 w-full border-danger/30 text-danger hover:bg-danger/5"
-        onClick={() => setConfirmOut(true)}
-      >
-        <LogOut size={16} aria-hidden="true" />
-        Sign out
-      </Button>
+          <SettingsGroup title="Preferences">
+            {THEME_SWITCHING_ENABLED && (
+              <div className="flex min-h-[3.75rem] items-center justify-between gap-3 px-4 py-3">
+                <div className="flex items-center gap-3">
+                  <IconChip Icon={Moon} />
+                  <div>
+                    <p className="text-[14px] font-medium text-foreground-strong">Dark mode</p>
+                    <p className="text-xs text-muted">Appearance</p>
+                  </div>
+                </div>
+                <ThemeToggle />
+              </div>
+            )}
+            <SettingsRow icon={Bell} label="Notifications" note="Choose what reaches you" to="/settings/notifications" />
+          </SettingsGroup>
 
-      <p className="mt-6 text-center text-[11px] text-muted">TestFlow v1.0 by Eddyrus Media</p>
+          <SettingsGroup title="Account">
+            <SettingsRow icon={User} label="Edit profile" note="Name, username, photo" to="/profile" />
+            <SettingsRow icon={Lock} label="Change password" note="Security" to="/profile#security" />
+            <SettingsRow icon={Shield} label="Privacy" note="How your data is handled" to="/privacy" />
+          </SettingsGroup>
+
+          <SettingsGroup title="Support">
+            <SettingsRow icon={Compass} label="Take the tour again" note="A 30-second orientation" onClick={startTour} />
+            <SettingsRow icon={HelpCircle} label="Help center" note="Answers and guides" to="/help" />
+            <SettingsRow icon={MessageSquare} label="Send feedback" note="Tell the team what to improve" to="/settings/feedback" />
+          </SettingsGroup>
+        </div>
+      </div>
 
       <ConfirmDialog
         open={confirmOut}
@@ -89,38 +98,41 @@ function SettingsPage() {
   );
 }
 
+function IconChip({ Icon }) {
+  return (
+    <span className="flex size-9 shrink-0 items-center justify-center rounded-[9px] bg-surface-strong text-muted">
+      <Icon size={17} aria-hidden="true" />
+    </span>
+  );
+}
+
 function SettingsGroup({ title, children }) {
   return (
-    <section className="mt-7 w-full min-w-0">
-      <h2 className="mb-2 px-1 text-[11px] font-bold uppercase tracking-[0.16em] text-muted">{title}</h2>
-      <div className={groupListClasses()}>{children}</div>
+    <section className="w-full min-w-0">
+      <h2 className="mb-2 px-1 tf-kicker text-muted">{title}</h2>
+      <div className="w-full min-w-0 divide-y divide-border overflow-hidden rounded-[14px] border border-border bg-surface">
+        {children}
+      </div>
     </section>
   );
 }
 
-function SettingsRow({ icon, label, to, soon }) {
+function SettingsRow({ icon: Icon, label, note, to, onClick }) {
   const content = (
     <>
       <div className="flex min-w-0 flex-1 items-center gap-3">
-        <span className="shrink-0 text-muted">{icon}</span>
-        <span className={cn('truncate text-[15px] font-medium', soon ? 'text-muted' : 'text-foreground-strong')}>
-          {label}
+        <IconChip Icon={Icon} />
+        <span className="min-w-0">
+          <span className="block truncate text-[14px] font-medium text-foreground-strong">{label}</span>
+          {note && <span className="mt-0.5 block truncate text-xs text-muted">{note}</span>}
         </span>
       </div>
-      <div className="flex shrink-0 items-center gap-2">
-        {soon ? <Badge variant="lavender">Soon</Badge> : <ChevronRight size={16} className="text-muted" aria-hidden="true" />}
-      </div>
+      <ChevronRight size={16} className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
     </>
   );
-
-  if (to && !soon) {
-    return (
-      <Link to={to} className={groupRowClasses()}>
-        {content}
-      </Link>
-    );
-  }
-  return <div className={groupRowClasses({ interactive: false })}>{content}</div>;
+  const cls = 'group flex min-h-[3.75rem] w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-surface-strong/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary';
+  if (to) return <Link to={to} className={cn(cls)}>{content}</Link>;
+  return <button type="button" onClick={onClick} className={cls}>{content}</button>;
 }
 
 export default SettingsPage;

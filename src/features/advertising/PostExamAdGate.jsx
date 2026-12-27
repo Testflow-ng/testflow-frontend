@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button, Card, ProgressBar, Spinner } from '../../components/ui/index.js';
-import Mascot from '../../components/brand/Mascot.jsx';
+import { Award } from 'lucide-react';
 import GoogleAdUnit from './GoogleAdUnit.jsx';
 import SponsoredCard from '../../components/ads/SponsoredCard.jsx';
 import { useAdPlacement } from './useAdPlacement.js';
@@ -49,7 +49,7 @@ function PostExamAdGate({ onDone }) {
   return (
     <div className="mx-auto flex min-h-[70svh] w-full max-w-[34rem] flex-col justify-center gap-5 px-5 py-8">
       <div className="flex flex-col items-center gap-2 text-center">
-        <Mascot mood="excited" animation="bounce" size={84} />
+        <span className="flex size-14 items-center justify-center rounded-[14px] border border-border bg-[var(--brand-lavender)] text-primary"><Award size={26} aria-hidden="true" /></span>
         <h1 className="font-heading text-2xl font-extrabold tracking-tight text-foreground-strong">Your result is ready</h1>
         <p className="text-sm text-muted">Reviewing your performance & loading corrections...</p>
       </div>

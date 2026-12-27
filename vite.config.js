@@ -99,7 +99,7 @@ export default defineConfig({
         scope: '/',
         display: 'standalone',
         orientation: 'portrait',
-        theme_color: '#2563eb',
+        theme_color: '#1b4332',
         background_color: '#ffffff',
         categories: ['education'],
         icons: [
@@ -125,6 +125,13 @@ export default defineConfig({
       devOptions: { enabled: false },
     }),
   ],
+  resolve: {
+    alias: {
+      // All existing screens import named icons from lucide-react; this adapter maps
+      // them to the bundled Solar linear icon set so the whole app shares one icon language.
+      'lucide-react': path.resolve('src/components/icons/solarAdapter.jsx'),
+    },
+  },
   build: {
     target: 'es2020',
     reportCompressedSize: true,

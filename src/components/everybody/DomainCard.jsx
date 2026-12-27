@@ -16,7 +16,7 @@ function DomainCard({ domain, onVerify, onRemove, verifying = false }) {
   const custom = domain.type === 'custom';
   const step = STEP_OF[domain.status] ?? 0;
   return (
-    <article className="space-y-5 rounded-[24px] border border-border bg-surface p-5 sm:p-6">
+    <article className="space-y-5 rounded-[16px] border border-border bg-surface p-5 sm:p-6">
       <header className="flex flex-wrap items-center gap-3">
         <span className="flex size-10 items-center justify-center rounded-xl bg-[var(--brand-lavender)] text-primary"><Globe size={20} aria-hidden="true" /></span>
         <div className="min-w-0 flex-1">
@@ -35,7 +35,7 @@ function DomainCard({ domain, onVerify, onRemove, verifying = false }) {
             <div className="space-y-3">
               <p className="text-sm text-muted">Add these records where you manage your domain. {domain.expiresAt ? `The token expires ${domain.expiresAt}.` : ''}</p>
               {domain.records.map((r) => (
-                <div key={`${r.type}-${r.host}`} className="rounded-2xl border border-border bg-surface-strong/40 p-3">
+                <div key={`${r.type}-${r.host}`} className="rounded-[12px] border border-border bg-surface-strong/40 p-3">
                   <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">{r.type} record · <span className="font-mono normal-case">{r.host}</span></p>
                   <CopyField value={r.value} />
                 </div>

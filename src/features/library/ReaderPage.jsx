@@ -196,15 +196,15 @@ function ReaderPage() {
         />
       ) : hasFile ? (
         <>
-          <div className="mt-6 rounded-[24px] border border-border bg-surface p-3 shadow-[0_1px_2px_rgba(27,67,50,0.04),0_8px_24px_-12px_rgba(27,67,50,0.12)] sm:p-5">
-            <Suspense fallback={<Skeleton className="aspect-[3/4] w-full rounded-2xl" />}>
+          <div className="mt-6 rounded-[16px] border border-border bg-surface p-3 shadow-[var(--shadow-sm)] sm:p-5">
+            <Suspense fallback={<Skeleton className="aspect-[3/4] w-full rounded-[12px]" />}>
               <PdfReader key={readerKey} url={fileUrl} page={page} onPages={setPdfPages} onError={setPdfError} />
             </Suspense>
           </div>
           {footer}
         </>
       ) : isPending || !content ? (
-        <div className="mt-6 rounded-[24px] border border-border bg-surface p-6 sm:p-10" role="status" aria-live="polite">
+        <div className="mt-6 rounded-[16px] border border-border bg-surface p-6 sm:p-10" role="status" aria-live="polite">
           <span className="sr-only">Loading page {page}</span>
           <div className="mx-auto max-w-[62ch]">
             <SkeletonText lines={7} />
@@ -212,7 +212,7 @@ function ReaderPage() {
         </div>
       ) : (
         <>
-          <article className="mt-6 rounded-[24px] border border-border bg-surface p-6 shadow-[0_1px_2px_rgba(27,67,50,0.04),0_8px_24px_-12px_rgba(27,67,50,0.12)] sm:p-10">
+          <article className="mt-6 rounded-[16px] border border-border bg-surface p-6 shadow-[var(--shadow-sm)] sm:p-10">
             <div className="mx-auto max-w-[62ch] space-y-5">
               {content.blocks.map((block, index) =>
                 block.type === 'heading' ? (

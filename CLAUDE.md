@@ -21,4 +21,5 @@
 - Dev sample data: `src/dev/mockData.js` + `src/dev/mockApi.js` answer API calls while the bypass is on. When a screen needs an endpoint, add it there.
 
 ## Icons
-- Use the sidebar's icon style everywhere: Lucide at a hairline 1.5 stroke. Spread `ICON` / `ICON_LG` from `src/components/ui/iconProps.js` (`<Search {...ICON} />`). No other icon library, no filled or thick-stroke icons.
+- Icons are Solar linear icons, wired through `src/components/icons/solarAdapter.jsx` (Vite alias for `lucide-react` names). Spread `ICON` / `ICON_LG` from `src/components/ui/iconProps.js`; do not add another icon library.
+- The Flo mascot has been retired. Use Solar icons, typography and clear states instead.

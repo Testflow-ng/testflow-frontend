@@ -34,7 +34,7 @@ function TemplatePicker({ templates, value, onValueChange, className }) {
       {templates.map((t) => {
         const selected = t.key === value;
         return (
-          <button key={t.key} type="button" role="radio" aria-checked={selected} onClick={() => onValueChange(t.key)} className={cn('relative flex flex-col items-stretch gap-3 rounded-[20px] border-2 p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20 motion-reduce:transition-none', selected ? 'border-primary bg-[var(--brand-lavender)]/50' : 'border-border bg-surface hover:border-border-strong')}>
+          <button key={t.key} type="button" role="radio" aria-checked={selected} onClick={() => onValueChange(t.key)} className={cn('relative flex flex-col items-stretch gap-3 rounded-[14px] border-2 p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20 motion-reduce:transition-none', selected ? 'border-primary bg-[var(--brand-lavender)]/50' : 'border-border bg-surface hover:border-border-strong')}>
             <div className="rounded-xl border border-border bg-background p-2.5">{WIRES[t.key] ?? WIRES.classic}</div>
             <div>
               <p className="font-heading text-base font-bold text-foreground-strong">{t.name}</p>

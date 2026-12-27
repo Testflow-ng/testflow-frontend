@@ -17,7 +17,7 @@ function PostCard({ post, moderation, onOpen, className }) {
     { label: 'Delete', icon: Trash2, danger: true, onSelect: () => moderation.onDelete?.(post) },
   ];
   return (
-    <article className={cn('rounded-[20px] border bg-surface p-5', post.pinned ? 'border-primary/40 bg-[var(--brand-lavender)]/30' : 'border-border', post.hidden && 'opacity-60', className)}>
+    <article className={cn('rounded-[14px] border bg-surface p-5', post.pinned ? 'border-primary/40 bg-[var(--brand-lavender)]/30' : 'border-border', post.hidden && 'opacity-60', className)}>
       <header className="flex items-start gap-3">
         <Avatar name={post.author} size="sm" />
         <div className="min-w-0 flex-1">

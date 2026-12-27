@@ -12,7 +12,7 @@ export const EDDYRUS_TEAM = [
     handle: 'Ferousco-dev',
     role: 'Core lead',
     summary:
-      'Leads Testflow. Built the CBT exam runtime, the Flo mascot and the redesigned landing and sign-in experience, and works across backend auth and the Ads Manager.',
+      'Leads Testflow. Built the CBT exam runtime, the editorial interface system and the landing and sign-in experience, and works across backend auth and the Ads Manager.',
     avatar: '/team/feranmi-oresajo.webp',
     github: 'https://github.com/Ferousco-dev',
     links: [{ label: 'Portfolio', href: 'https://feranmi.appmd.dev' }],

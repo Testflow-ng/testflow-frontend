@@ -92,7 +92,7 @@ function PdfReader({ url, page, onPages, onError }) {
 
   return (
     <div ref={wrapperRef} className="w-full" aria-label="Book page">
-      {!doc ? <Skeleton className="aspect-[3/4] w-full rounded-2xl" /> : null}
+      {!doc ? <Skeleton className="aspect-[3/4] w-full rounded-[12px]" /> : null}
       <canvas
         ref={canvasRef}
         className={doc ? 'mx-auto block h-auto w-full max-w-full rounded-lg shadow-[0_1px_2px_rgba(27,67,50,0.08)]' : 'hidden'}

@@ -19,7 +19,7 @@ function Shell({ id, label, display, placeholder, error, children, onClose, open
         <CalendarDays size={18} strokeWidth={1.6} aria-hidden="true" className="shrink-0 text-muted" />
       </button>
       {open && (
-        <div id={panel} role="dialog" aria-label={label ?? 'Choose date'} className="absolute left-0 top-full z-50 mt-2 rounded-[20px] border border-border bg-surface p-3 shadow-[0_12px_40px_-12px_rgba(27,67,50,0.25)]">
+        <div id={panel} role="dialog" aria-label={label ?? 'Choose date'} className="absolute left-0 top-full z-50 mt-2 rounded-[14px] border border-border bg-surface p-3 shadow-[0_12px_40px_-12px_rgba(27,67,50,0.25)]">
           {children}
         </div>
       )}

@@ -7,7 +7,7 @@ import { cn } from '../../utils/cn.js';
  */
 function TeamCard({ name, role, summary, avatar, links = [], className }) {
   return (
-    <article className={cn('flex flex-col gap-2 rounded-[20px] border border-border bg-surface p-7', className)}>
+    <article className={cn('flex flex-col gap-2 rounded-[14px] border border-border bg-surface p-7', className)}>
       <img src={avatar || '/team/default-avatar.svg'} alt={`${name}, ${role}`} width="84" height="84" loading="lazy" decoding="async" className="mb-1.5 size-[84px] rounded-full bg-[var(--brand-sage)] object-cover shadow-[0_0_0_3px_var(--background),0_0_0_4px_var(--color-border)]" />
       <h3 className="font-heading text-lg font-bold text-foreground-strong">{name}</h3>
       <p className="text-xs font-bold uppercase tracking-wide text-primary">{role}</p>

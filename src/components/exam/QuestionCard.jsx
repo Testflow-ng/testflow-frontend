@@ -33,7 +33,7 @@ function QuestionCard({
   return (
     <section
       aria-label={`Question ${number}${total ? ` of ${total}` : ''}`}
-      className={cn('rounded-[24px] border border-border bg-surface p-5 sm:p-7', className)}
+      className={cn('rounded-[16px] border border-border bg-surface p-5 sm:p-7', className)}
     >
       {/* `flex-wrap` so three actions never squeeze "Question 12 of 40" off a phone screen. */}
       <header className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
@@ -79,7 +79,7 @@ function QuestionCard({
                 className={cn(
                   'inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                   flagged
-                    ? 'border-warning bg-warning/15 text-[#8a5a00]'
+                    ? 'border-warning bg-warning/15 text-score-mid'
                     : 'border-border text-muted hover:text-foreground-strong',
                 )}
               >

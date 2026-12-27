@@ -104,7 +104,7 @@ function FeedbackPage() {
                       type="button"
                       onClick={() => setKind(item.id)}
                       className={cn(
-                        'tf-pressable flex flex-col items-center justify-center gap-1.5 rounded-2xl border p-3 text-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                        'tf-pressable flex flex-col items-center justify-center gap-1.5 rounded-[12px] border p-3 text-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                         isSelected
                           ? item.id === 'problem'
                             ? 'border-danger/40 bg-danger/[0.08] text-danger font-bold ring-1 ring-danger/30'
@@ -124,7 +124,7 @@ function FeedbackPage() {
             </div>
 
             {/* Experience Rating */}
-            <div className="rounded-2xl border border-border bg-surface-strong/30 p-3.5 sm:p-4">
+            <div className="rounded-[12px] border border-border bg-surface-strong/30 p-3.5 sm:p-4">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="text-sm font-semibold text-foreground-strong">Overall rating</p>
@@ -198,7 +198,7 @@ function FeedbackPage() {
         <section className={cn('space-y-4', !hasHistory ? 'mt-8' : 'mt-6')}>
           {!hasHistory && (
             <div className="mb-2 px-1">
-              <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">Your feedback history</h2>
+              <h2 className="tf-kicker text-muted">Your feedback history</h2>
             </div>
           )}
 
@@ -261,7 +261,7 @@ function FeedbackPage() {
 
                       {/* Team reply */}
                       {entry.reply && (
-                        <div className="rounded-2xl border border-primary/20 bg-primary/[0.04] p-3.5 sm:p-4">
+                        <div className="rounded-[12px] border border-primary/20 bg-primary/[0.04] p-3.5 sm:p-4">
                           <div className="flex items-center gap-1.5 text-xs font-bold text-primary">
                             <Sparkles size={13} aria-hidden="true" />
                             <span>TestFlow Team replied</span>

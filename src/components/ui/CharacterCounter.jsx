@@ -5,7 +5,7 @@ function CharacterCounter({ value = '', max, unit = 'characters', className }) {
   const count = unit === 'words' ? (value.trim() ? value.trim().split(/\s+/).length : 0) : value.length;
   const over = count > max;
   return (
-    <p className={cn('text-xs tabular-nums', over ? 'font-semibold text-danger' : count > max * 0.9 ? 'text-[#8a5a00]' : 'text-muted', className)} aria-live="polite">
+    <p className={cn('text-xs tabular-nums', over ? 'font-semibold text-danger' : count > max * 0.9 ? 'text-score-mid' : 'text-muted', className)} aria-live="polite">
       {count} / {max} {unit}
       {over && <span className="sr-only"> (over the limit)</span>}
     </p>

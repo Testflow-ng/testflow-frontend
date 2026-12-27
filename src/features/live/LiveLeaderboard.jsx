@@ -74,7 +74,7 @@ function LiveLeaderboard({ rows = [], meId = null, onSelect, empty = 'No papers 
                   type="button"
                   onClick={() => onSelect(r)}
                   aria-label={`View ${r.displayName}'s paper`}
-                  className="block w-full rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  className="block w-full rounded-[12px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   <LeaderboardRow rank={r.rank ?? i + 4} name={r.displayName} score={scoreOf(r)} detail={detailOf(r)} isYou={isYou(r)} />
                 </button>

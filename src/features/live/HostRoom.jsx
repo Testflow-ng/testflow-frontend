@@ -58,7 +58,7 @@ function HostRoom({ room, code }) {
       ) : (
         <div className="mt-6 space-y-6">
           <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-            <div className="space-y-3 rounded-[20px] border border-border bg-surface p-5">
+            <div className="space-y-3 rounded-[14px] border border-border bg-surface p-5">
               <CopyField label="Join code" value={room.shareCode} />
               <CopyField label="Invite link" value={room.shareUrl} />
             </div>
@@ -70,7 +70,7 @@ function HostRoom({ room, code }) {
           </div>
 
           {room.status === 'in_progress' && remaining != null && (
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] bg-[var(--brand-lavender)] p-5">
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-[14px] bg-[var(--brand-lavender)] p-5">
               <div>
                 <p className="font-heading text-lg font-bold text-foreground-strong">Exam in progress</p>
                 <p className="text-sm text-foreground">Everyone is on the same server clock.</p>
@@ -94,7 +94,7 @@ function HostRoom({ room, code }) {
 
           {!afterExam && (
             <section aria-labelledby="people">
-              <h2 id="people" className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-muted">
+              <h2 id="people" className="mb-3 flex items-center gap-2 tf-kicker text-muted">
                 People <Badge variant="outline">{room.participants.length}</Badge>
               </h2>
               <DataTable

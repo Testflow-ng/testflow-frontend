@@ -199,7 +199,7 @@ function PostUtmeDashboard({ stats = [], isLoading = false }) {
                    </div>
                 </div>
 
-                <div className="mt-8 flex items-start gap-3 rounded-2xl bg-primary/5 p-4 border border-primary/10">
+                <div className="mt-8 flex items-start gap-3 rounded-[12px] bg-primary/5 p-4 border border-primary/10">
                    <AlertCircle size={18} className="text-primary shrink-0 mt-0.5" />
                    <p className="text-[11px] leading-relaxed text-foreground-strong">
                      Calculated using your highest JAMB score and best mock test performance.
@@ -212,7 +212,7 @@ function PostUtmeDashboard({ stats = [], isLoading = false }) {
         <aside className="space-y-6">
           <div className="space-y-3">
              <h4 className="text-[10px] font-black uppercase tracking-widest text-muted px-1">Resources</h4>
-             <Link to="/history" className="flex items-center justify-between p-4 rounded-2xl bg-surface border border-border hover:border-primary/30 transition-all group">
+             <Link to="/history" className="flex items-center justify-between p-4 rounded-[12px] bg-surface border border-border hover:border-primary/30 transition-all group">
                 <div className="flex items-center gap-3">
                    <div className="size-8 rounded-lg bg-surface-strong flex items-center justify-center text-muted group-hover:text-primary transition-colors">
                       <History size={16} />

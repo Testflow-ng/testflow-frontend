@@ -75,7 +75,7 @@ function NightOwlPopup() {
           type="button"
           onClick={() => setVisible(false)}
           style={{ pointerEvents: 'auto' }}
-          className="flex flex-col items-center gap-4 rounded-3xl border border-border bg-surface px-10 py-8 shadow-2xl"
+          className="flex flex-col items-center gap-4 rounded-[16px] border border-border bg-surface px-10 py-8 shadow-2xl"
         >
           <span className="text-6xl">😂</span>
           <p className="max-w-[260px] text-center text-lg font-bold leading-snug text-foreground-strong">

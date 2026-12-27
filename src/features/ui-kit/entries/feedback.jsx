@@ -167,7 +167,7 @@ toast.toast({ title: 'Plain message', duration: 3000 });
   },
   {
     id: 'empty-state', name: 'Empty state', category: 'Feedback', source: 'ui/EmptyState.jsx',
-    description: 'What to show when there is nothing yet. Use Flo or an icon.',
+    description: 'What to show when there is nothing yet. Use a clear icon and next action.',
     keywords: ['empty', 'no results', 'nothing', 'blank', 'zero state'],
     Preview: () => (
       <div className="grid gap-4 md:grid-cols-2">

@@ -15,7 +15,7 @@ function CountdownBadge({ until, label = 'to republish', expiredLabel = 'Expired
   const days = Math.floor(ms / 86400000);
   const hours = Math.floor((ms % 86400000) / 3600000);
   const text = ms <= 0 ? expiredLabel : days >= 1 ? `${days} ${days === 1 ? 'day' : 'days'} ${label}` : `${Math.max(1, hours)} ${hours === 1 ? 'hour' : 'hours'} ${label}`;
-  const tone = ms <= 0 ? 'bg-surface-strong text-muted' : days < 1 ? 'bg-danger/10 text-score-low' : days < 3 ? 'bg-warning/15 text-[#8a5a00]' : 'bg-[var(--brand-lavender)] text-primary';
+  const tone = ms <= 0 ? 'bg-surface-strong text-muted' : days < 1 ? 'bg-danger/10 text-score-low' : days < 3 ? 'bg-warning/15 text-score-mid' : 'bg-[var(--brand-lavender)] text-primary';
   return (
     <span className={cn('inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold', tone, className)}>
       <Hourglass size={13} aria-hidden="true" />

@@ -79,9 +79,9 @@ function AcceptInvitePage() {
   const heading = (
     <>
       <div className="mb-6 flex items-center justify-center gap-4" aria-hidden="true">
-        <span className="flex size-16 items-center justify-center rounded-2xl border border-border bg-surface shadow-sm"><Logo size={36} withWordmark={false} /></span>
+        <span className="flex size-16 items-center justify-center rounded-[12px] border border-border bg-surface shadow-sm"><Logo size={36} withWordmark={false} /></span>
         <ArrowRight size={22} className="text-muted" />
-        <span className="flex size-16 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-sm"><Users size={30} strokeWidth={1.5} /></span>
+        <span className="flex size-16 items-center justify-center rounded-[12px] bg-primary text-primary-foreground shadow-sm"><Users size={30} strokeWidth={1.5} /></span>
       </div>
       <h1 style={{ fontSize: '1.65rem', lineHeight: 1.2 }} className="text-center font-heading font-extrabold tracking-tight text-foreground-strong">You have been <span className="tf-accent font-normal">invited</span></h1>
     </>
@@ -108,7 +108,7 @@ function AcceptInvitePage() {
       {heading}
       <p style={{ marginTop: '0.6rem' }} className="text-center text-sm text-muted">Accept to join the organisation as the account below.</p>
       <Card padding="lg" raised={false} style={{ marginTop: '1.75rem', boxShadow: 'none' }} className="flex flex-col gap-5">
-        <div className="flex items-center gap-3 rounded-2xl bg-surface-strong/60 p-3">
+        <div className="flex items-center gap-3 rounded-[12px] bg-surface-strong/60 p-3">
           <Avatar name={user.fullName} src={user.avatarUrl} size="md" />
           <div className="min-w-0"><p className="truncate font-semibold text-foreground-strong">{user.fullName}</p><p className="truncate text-sm text-muted">{user.email}</p></div>
         </div>

@@ -12,7 +12,7 @@ const placements = {
 
 const itemClass = (danger, disabled) =>
   cn(
-    'flex w-full items-center justify-start gap-2.5 rounded-xl px-3 py-2.5 text-left text-[15px] outline-none transition-colors',
+    'flex w-full items-center justify-start gap-2.5 rounded-[8px] px-3 py-2.5 text-left text-[14px] outline-none transition-colors',
     'focus-visible:bg-surface-strong hover:bg-surface-strong',
     danger ? 'text-danger hover:bg-danger/10 focus-visible:bg-danger/10' : 'text-foreground-strong',
     disabled && 'pointer-events-none opacity-50',
@@ -85,7 +85,7 @@ function DropdownMenu({ trigger, items = [], placement = 'bottom-end', className
           role="menu"
           onKeyDown={onMenuKey}
           className={cn(
-            'absolute z-50 min-w-52 rounded-[20px] border border-border bg-surface p-1.5 shadow-[0_12px_40px_-12px_rgba(27,67,50,0.25)]',
+            'absolute z-50 min-w-52 rounded-[12px] border border-border-strong bg-surface p-1.5 shadow-[var(--shadow-md)]',
             placements[placement] ?? placements['bottom-end'],
           )}
         >

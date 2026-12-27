@@ -1,6 +1,6 @@
 import { useRouteError, useNavigate, isRouteErrorResponse } from 'react-router-dom';
+import { AlertTriangle, WifiOff, Compass } from 'lucide-react';
 import { useOnlineStatus } from '../hooks/useOnlineStatus.js';
-import Mascot from './brand/Mascot.jsx';
 import { buttonClasses } from './ui/buttonClasses.js';
 
 /**
@@ -28,23 +28,20 @@ function ErrorState() {
 
   const copy = !online
     ? {
-        mood: 'thinking',
-        animation: 'lookAround',
+        Icon: WifiOff,
         title: 'No connection',
         body: 'Your device is offline. This page needs the network. Anything you already answered is saved.',
         action: 'Try again',
       }
     : notFound
       ? {
-          mood: 'surprised',
-          animation: 'slideIn',
+          Icon: Compass,
           title: 'That page is gone',
           body: 'The link may be old, or the paper may have been removed.',
           action: 'Back to dashboard',
         }
       : {
-          mood: 'sad',
-          animation: 'slump',
+          Icon: AlertTriangle,
           title: 'This screen failed to load',
           body: 'Not your fault. Reloading usually clears it. If it keeps happening, tell us what you were doing.',
           action: 'Reload',
@@ -54,9 +51,11 @@ function ErrorState() {
 
   return (
     <section className="flex min-h-svh flex-col items-center justify-center gap-3 pb-16 pt-12 text-center tf-gutter">
-      <Mascot mood={copy.mood} animation={copy.animation} size={112} className="text-primary" />
+      <span className="flex size-14 items-center justify-center rounded-[14px] border border-border bg-[var(--brand-lavender)] text-primary">
+        <copy.Icon size={26} aria-hidden="true" />
+      </span>
 
-      <h1 className="mt-2 font-heading text-[1.5rem] font-extrabold tracking-tight text-foreground-strong">
+      <h1 className="mt-2 font-heading text-[1.75rem] font-extrabold tracking-tight text-foreground-strong">
         {copy.title}
       </h1>
       <p className="max-w-[36ch] text-[15px] leading-relaxed text-muted">{copy.body}</p>

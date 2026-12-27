@@ -7,7 +7,7 @@ const medal = ['bg-accent text-accent-foreground', 'bg-[var(--brand-lavender)] t
 /** One line of a leaderboard. `isYou` highlights the signed-in student. */
 function LeaderboardRow({ rank, name, score, detail, src, isYou = false, className }) {
   return (
-    <div className={cn('flex items-center gap-3 rounded-2xl border px-3.5 py-2.5', isYou ? 'border-primary/30 bg-[var(--brand-lavender)]/60' : 'border-border bg-surface', className)}>
+    <div className={cn('flex items-center gap-3 rounded-[12px] border px-3.5 py-2.5', isYou ? 'border-primary/30 bg-[var(--brand-lavender)]/60' : 'border-border bg-surface', className)}>
       <span className={cn('flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-bold tabular-nums', rank <= 3 ? medal[rank - 1] : 'bg-surface-strong text-muted')}>
         {rank === 1 ? <Crown size={15} aria-label="First place" /> : rank}
       </span>

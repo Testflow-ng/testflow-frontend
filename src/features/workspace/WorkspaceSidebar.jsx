@@ -4,7 +4,6 @@ import { ArrowLeft, BookOpen, Building2, LogOut } from 'lucide-react';
 import SidebarShell from '../../components/SidebarShell.jsx';
 import ProductSwitcher from '../../components/ProductSwitcher.jsx';
 import { Button, Modal } from '../../components/ui/index.js';
-import { ICON } from '../../components/ui/iconProps.js';
 import { authApi } from '../auth/api.js';
 import { useAuth } from '../auth/useAuth.js';
 import { WORKSPACE_NAV } from './workspaceNav.js';
@@ -23,7 +22,7 @@ function WorkspaceSidebar() {
     {
       key: 'everybody',
       label: org ? org.name : 'Everyone Workspace',
-      description: roleLabel(org) ? `Organization Workspace · ${roleLabel(org)}` : 'Organization Workspace',
+      description: roleLabel(org) ? `${roleLabel(org)} · Workspace` : 'Organization workspace',
       icon: Building2,
       onSelect: () => navigate('/workspace'),
     },
@@ -58,22 +57,22 @@ function WorkspaceSidebar() {
         items={WORKSPACE_NAV}
         topSlot={<ProductSwitcher current="everybody" products={productSwitcherItems} />}
         footer={
-          <div className="flex h-11 shrink-0 items-center justify-between px-2.5">
+          <div className="flex h-11 shrink-0 items-center justify-between px-2">
             <Link
               to="/dashboard"
               onClick={() => authApi.switchProduct('student').catch(() => {})}
-              className="flex h-9 items-center gap-2 rounded-[10px] px-2 text-sm font-medium text-[#3d4a43] hover:bg-black/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="flex h-9 items-center gap-2 rounded-[8px] px-2.5 text-[13px] font-medium text-[rgb(246_244_238/0.66)] hover:bg-white/10 hover:text-[var(--brand-cream)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-lime)]"
             >
-              <ArrowLeft {...ICON} size={15} /> Student CBT
+              <ArrowLeft size={15} aria-hidden="true" /> Student CBT
             </Link>
             <button
               type="button"
               onClick={() => setLeaveModalOpen(true)}
               aria-label="Leave or sign out"
               title="Leave or sign out"
-              className="flex size-8 items-center justify-center rounded-lg text-[#6f7a73] hover:bg-danger/10 hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="flex size-8 items-center justify-center rounded-[8px] text-[rgb(246_244_238/0.55)] hover:bg-danger/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-lime)]"
             >
-              <LogOut {...ICON} size={15} />
+              <LogOut size={15} aria-hidden="true" />
             </button>
           </div>
         }

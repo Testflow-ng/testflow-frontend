@@ -36,7 +36,11 @@ function BillingCompleteScreen() {
           const n = normalizePaymentStatus(res);
           const payment = res?.payment ?? res;
           setPayment(payment);
-          if (n.isSuccess || res?.subscription) {
+          // The backend includes the subscription object on pending and failed
+          // verifications too, so only the normalized payment status can prove
+          // success. Never show "Payment received" from the callback URL or the
+          // presence of a subscription record alone.
+          if (n.isSuccess) {
             qc.invalidateQueries({ queryKey: ['ws'] });
             setState('paid');
             return;

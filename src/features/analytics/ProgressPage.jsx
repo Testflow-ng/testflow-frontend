@@ -6,7 +6,6 @@ import StatCard from '../../components/data/StatCard.jsx';
 import FilterableList from '../../components/data/FilterableList.jsx';
 import { StreakBadge } from '../../components/data/Badges.jsx';
 import { BrandBarChart, BrandDonutChart, BrandLineChart } from '../../components/data/charts.jsx';
-import Mascot from '../../components/brand/Mascot.jsx';
 import Screen, { PageHeader } from '../../components/layout/Screen.jsx';
 import { scorePill } from '../../utils/score.js';
 import { cn } from '../../utils/cn.js';
@@ -154,7 +153,7 @@ function Overview({ stats, sessions }) {
 
       <Reveal delay={0.08}>
 <Card padding="lg" className="flex flex-col items-center gap-5 bg-[var(--brand-lavender)] sm:flex-row">
-        <Mascot mood={stats.averageScore >= 70 ? 'confident' : 'encouraging'} animation="float" size={96} />
+        <span className="mx-auto flex size-14 shrink-0 items-center justify-center rounded-[14px] border border-primary/15 bg-surface text-primary sm:mx-0"><TrendingUp size={26} aria-hidden="true" /></span>
         <div className="text-center sm:text-left">
           {streak > 0 && <StreakBadge days={streak} className="mb-2" />}
           <p className="font-heading text-lg font-bold text-foreground-strong">
@@ -276,7 +275,7 @@ function HistoryRow({ item }) {
   return (
     <Link
       to={submitted ? `/exam/${item.id}/result` : `/exam/${item.id}`}
-      className="tf-pressable flex min-h-16 items-center gap-3 rounded-[20px] border border-border bg-surface p-3.5 hover:border-border-strong hover:bg-surface-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      className="tf-pressable flex min-h-16 items-center gap-3 rounded-[14px] border border-border bg-surface p-3.5 hover:border-border-strong hover:bg-surface-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
       <span className={cn('flex size-10 shrink-0 items-center justify-center rounded-xl', accent)}>
         <Icon size={18} aria-hidden="true" />

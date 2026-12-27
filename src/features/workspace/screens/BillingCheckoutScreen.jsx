@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
-import { Clock, RefreshCw, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, Clock, RefreshCw, ShieldCheck, XCircle } from 'lucide-react';
 import { Badge, Banner, Button, Card, KeyValueList } from '../../../components/ui/index.js';
 import Confetti from '../../../components/brand/Confetti.jsx';
 import CopyField from '../../../components/ui/CopyField.jsx';
-import Mascot from '../../../components/brand/Mascot.jsx';
 import Screen, { PageHeader } from '../../../components/layout/Screen.jsx';
 import { formatMoney } from '../../../utils/money.js';
 import { wsApi } from '../api.js';
@@ -98,7 +97,7 @@ function WorkspaceBillingCheckout() {
     return (
       <Screen width="sm">
         <div className="flex flex-col items-center gap-3 py-16">
-          <Mascot mood="thinking" animation="float" size={88} />
+          <span className="flex size-14 shrink-0 items-center justify-center rounded-[14px] border border-border bg-surface-strong text-muted"><Clock size={26} className="text-primary" aria-hidden="true" /></span>
           <p className="text-sm text-muted">Preparing your payment…</p>
         </div>
       </Screen>
@@ -111,7 +110,7 @@ function WorkspaceBillingCheckout() {
         <div className="relative overflow-hidden">
           <Confetti active />
           <div className="flex flex-col items-center gap-4 py-12 text-center">
-            <Mascot mood="excited" animation="bounce" size={112} />
+            <span className="flex size-14 shrink-0 items-center justify-center rounded-[14px] border border-success/30 bg-success/10 text-score-good"><CheckCircle2 size={28} className="text-score-good" aria-hidden="true" /></span>
             <h1 className="font-heading text-2xl font-extrabold tracking-tight text-foreground-strong">Payment received</h1>
             <p className="text-[15px] leading-relaxed text-muted">Your plan is active.</p>
             <KeyValueList className="mt-2 w-full text-left" items={[
@@ -131,7 +130,7 @@ function WorkspaceBillingCheckout() {
     return (
       <Screen width="sm">
         <div className="flex flex-col items-center gap-4 py-12 text-center">
-          <Mascot mood="sad" size={96} />
+          <span className="flex size-14 shrink-0 items-center justify-center rounded-[14px] border border-danger/30 bg-danger/10 text-score-low"><XCircle size={28} className="text-score-low" aria-hidden="true" /></span>
           <h1 className="font-heading text-2xl font-extrabold tracking-tight text-foreground-strong">Payment session expired</h1>
           <p className="text-[15px] leading-relaxed text-muted">This temporary account is no longer valid. Start a new payment to continue.</p>
           <Button size="lg" className="mt-4 w-full" onClick={() => navigate('/workspace/billing')}>
@@ -146,7 +145,7 @@ function WorkspaceBillingCheckout() {
     return (
       <Screen width="sm">
         <div className="flex flex-col items-center gap-4 py-12 text-center">
-          <Mascot mood="sad" size={96} />
+          <span className="flex size-14 items-center justify-center rounded-[14px] border border-danger/30 bg-danger/10 text-score-low"><XCircle size={28} aria-hidden="true" /></span>
           <h1 className="font-heading text-2xl font-extrabold tracking-tight text-foreground-strong">Payment did not go through</h1>
           <p className="text-[15px] leading-relaxed text-muted">You were not charged. You can try again.</p>
           <Button size="lg" className="mt-4 w-full" onClick={() => navigate('/workspace/billing')}>

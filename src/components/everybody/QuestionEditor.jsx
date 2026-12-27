@@ -32,7 +32,7 @@ function QuestionEditor({ value, onChange, upload, className }) {
         <Field label="Question" hint="Use $...$ for maths, e.g. $x^2 - 5x + 6 = 0$"><Textarea rows={5} value={value.stem} onChange={(e) => set({ stem: e.target.value })} /></Field>
         <div>
           <p className="mb-1.5 text-sm font-medium text-foreground-strong">Preview</p>
-          <div className="min-h-[7.5rem] rounded-[20px] border border-border bg-surface-strong/40 p-4 text-[1.05rem] leading-relaxed text-foreground-strong" aria-live="polite">
+          <div className="min-h-[7.5rem] rounded-[14px] border border-border bg-surface-strong/40 p-4 text-[1.05rem] leading-relaxed text-foreground-strong" aria-live="polite">
             {value.stem.trim() ? <MathText>{value.stem}</MathText> : <span className="text-muted">Your question appears here as students will see it.</span>}
           </div>
         </div>
@@ -67,7 +67,7 @@ function QuestionEditor({ value, onChange, upload, className }) {
       <Field label="Explanation (shown in review)"><Textarea rows={3} value={value.explanation ?? ''} onChange={(e) => set({ explanation: e.target.value })} /></Field>
 
       {problems.length > 0 && (
-        <ul role="status" className="space-y-1 rounded-2xl bg-warning/15 px-4 py-3 text-sm text-[#8a5a00]">{problems.map((p) => <li key={p}>{p}</li>)}</ul>
+        <ul role="status" className="space-y-1 rounded-[12px] bg-warning/15 px-4 py-3 text-sm text-score-mid">{problems.map((p) => <li key={p}>{p}</li>)}</ul>
       )}
     </div>
   );

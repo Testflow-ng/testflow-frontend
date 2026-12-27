@@ -16,7 +16,7 @@ function Achievements({ stats }) {
         return (
           <section key={group.key} aria-labelledby={`ach-${group.key}`}>
             <div className="mb-3 flex items-baseline justify-between gap-3">
-              <h2 id={`ach-${group.key}`} className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">
+              <h2 id={`ach-${group.key}`} className="tf-kicker text-muted">
                 {group.label}
               </h2>
               <span className="text-xs font-semibold tabular-nums text-muted">

@@ -33,7 +33,7 @@ function KitEntry({ entry }) {
       <div className="space-y-8">
         <section aria-label="Live preview" className="min-w-0 w-full">
           <div className="mb-3 flex items-center justify-between gap-3">
-            <h3 className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">Preview</h3>
+            <h3 className="tf-kicker text-muted">Preview</h3>
             <div className="flex items-center gap-2">
               <Button size="sm" variant="outline" loading={zipping} onClick={zip} leadingIcon={<Download {...ICON} />}>Download zip</Button>
               <Button size="sm" variant="ghost" onClick={() => setShowCode((v) => !v)} aria-pressed={showCode} leadingIcon={showCode ? <PanelRightClose {...ICON} /> : <PanelRightOpen {...ICON} />}>{showCode ? 'Hide code' : 'Show code'}</Button>
@@ -48,7 +48,7 @@ function KitEntry({ entry }) {
 
         {showCode && (
           <section aria-label="Code" className="min-w-0 w-full">
-            <h3 className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-muted">Code</h3>
+            <h3 className="mb-3 tf-kicker text-muted">Code</h3>
             <CodePanel entry={entry} values={values} />
           </section>
         )}

@@ -28,7 +28,7 @@ export function TenantResultsList() {
         <ul className="space-y-3">
           {data.map((r) => (
             <li key={r.id}>
-              <button type="button" onClick={() => navigate(`/results/${r.id}`)} className="tf-pressable flex w-full items-center gap-4 rounded-[20px] border border-border bg-surface p-4 text-left hover:bg-surface-strong/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <button type="button" onClick={() => navigate(`/results/${r.id}`)} className="tf-pressable flex w-full items-center gap-4 rounded-[14px] border border-border bg-surface p-4 text-left hover:bg-surface-strong/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                 <div className="min-w-0 flex-1"><p className="truncate font-semibold text-foreground-strong">{r.examTitle}</p><p className="text-xs text-muted">{fmtDate(r.submittedAt)}</p></div>
                 {r.hidden || r.scorePercent == null ? <Badge variant="outline">Recorded</Badge> : <Badge variant={r.scorePercent >= 70 ? 'success' : r.scorePercent >= 50 ? 'warning' : 'danger'}>{r.scorePercent}%</Badge>}
               </button>
@@ -76,7 +76,7 @@ export function TenantResultDetail() {
           <ResultSummary score={data.scorePercent} correct={data.correct} total={data.total} timeTaken={data.timeMinutes ? `${data.timeMinutes} min` : undefined} />
           {data.corrections ? (
             <section aria-labelledby="corr" className="space-y-4">
-              <h2 id="corr" className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">Corrections</h2>
+              <h2 id="corr" className="tf-kicker text-muted">Corrections</h2>
               {data.corrections.map((c, i) => (
                 <QuestionCard key={i} number={i + 1} total={data.corrections.length} stem={c.stem}>
                   {c.stemImageUrl && <img src={c.stemImageUrl} alt="Picture for this question" className="h-auto max-h-72 w-auto max-w-full rounded-xl object-contain" />}

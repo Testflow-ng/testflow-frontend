@@ -41,7 +41,7 @@ function Tooltip({ label, side = 'top', delay = 250, children, className }) {
           id={id}
           role="tooltip"
           className={cn(
-            'pointer-events-none absolute z-50 w-max max-w-60 rounded-lg bg-secondary px-2.5 py-1.5 text-xs font-medium leading-4 text-secondary-foreground shadow-lg',
+            'pointer-events-none absolute z-50 w-max max-w-60 rounded-[6px] bg-[var(--brand-ink)] px-2.5 py-1.5 text-xs font-medium leading-4 text-[var(--brand-cream)] shadow-[var(--shadow-md)]',
             positions[side] ?? positions.top,
           )}
         >

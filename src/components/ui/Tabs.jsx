@@ -22,7 +22,7 @@ function Tabs({ items, value, onValueChange, idPrefix = 'tabs', label, className
   };
 
   return (
-    <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className={cn('inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-surface-strong p-1', className)}>
+    <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className={cn('inline-flex max-w-full gap-1 overflow-x-auto rounded-[10px] border border-border bg-surface-strong p-1', className)}>
       {items.map((t) => {
         const selected = t.value === value;
         return (
@@ -37,13 +37,13 @@ function Tabs({ items, value, onValueChange, idPrefix = 'tabs', label, className
             tabIndex={selected ? 0 : -1}
             onClick={() => onValueChange(t.value)}
             className={cn(
-              'inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors motion-reduce:transition-none',
+              'inline-flex h-8 shrink-0 items-center gap-2 rounded-[7px] px-3.5 text-sm font-medium transition-colors motion-reduce:transition-none',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
-              selected ? 'bg-surface text-foreground-strong shadow-sm' : 'text-muted hover:text-foreground-strong',
+              selected ? 'bg-surface text-foreground-strong shadow-xs ring-1 ring-border' : 'text-muted hover:text-foreground-strong',
             )}
           >
             {t.label}
-            {t.count != null && <span className={cn('rounded-full px-1.5 text-xs', selected ? 'bg-primary/10 text-primary' : 'bg-border text-muted')}>{t.count}</span>}
+            {t.count != null && <span className={cn('rounded-[5px] px-1.5 font-mono text-[11px]', selected ? 'bg-primary/10 text-primary' : 'bg-border text-muted')}>{t.count}</span>}
           </button>
         );
       })}

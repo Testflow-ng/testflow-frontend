@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { CheckCircle2, Clock, Trophy, Users } from 'lucide-react';
 import { Banner, Card, Modal, ProgressBar, SkeletonCard } from '../../components/ui/index.js';
-import Mascot from '../../components/brand/Mascot.jsx';
 import StatCard from '../../components/data/StatCard.jsx';
 import Corrections from './Corrections.jsx';
 import LiveLeaderboard from './LiveLeaderboard.jsx';
@@ -34,10 +33,10 @@ function ParticipantPaper({ code, participant, onClose }) {
           <Banner variant="danger">{error.message ?? 'Could not load this paper.'}</Banner>
         ) : (
           <div className="pb-2">
-            <div className="mb-5 grid grid-cols-2 gap-3 rounded-2xl bg-surface-strong p-4 sm:grid-cols-4">
+            <div className="mb-5 grid grid-cols-2 gap-3 rounded-[12px] bg-surface-strong p-4 sm:grid-cols-4">
               {stats.map((s) => (
                 <div key={s.label}>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">{s.label}</p>
+                  <p className="tf-kicker text-muted">{s.label}</p>
                   <p className="font-heading text-xl font-extrabold tabular-nums text-foreground-strong">{s.value}</p>
                 </div>
               ))}
@@ -65,9 +64,9 @@ function HostResults({ code }) {
   return (
     <div className="space-y-6">
       <Card padding="lg" className="grid items-center gap-5 bg-[var(--brand-lavender)] sm:grid-cols-[auto_1fr]">
-        <Mascot mood={leader ? 'excited' : 'thinking'} animation="float" size={96} className="mx-auto" />
+        <span className="flex size-14 shrink-0 items-center justify-center rounded-[14px] border border-primary/15 bg-surface text-primary"><Trophy size={26} aria-hidden="true" /></span>
         <div className="text-center sm:text-left">
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">Live CBT results</p>
+          <p className="tf-kicker text-primary">Live CBT results</p>
           <h2 className="mt-1 font-heading text-2xl font-extrabold tracking-tight text-foreground-strong">
             {leader ? <>Top of the <em className="tf-accent font-normal">board</em></> : <>No papers <em className="tf-accent font-normal">yet</em></>}
           </h2>
@@ -87,12 +86,12 @@ function HostResults({ code }) {
       </div>
 
       <section aria-labelledby="ranking" className="space-y-4">
-        <h2 id="ranking" className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">Ranking</h2>
+        <h2 id="ranking" className="tf-kicker text-muted">Ranking</h2>
         <LiveLeaderboard rows={ranked} onSelect={setPaper} empty="No attempts yet." />
       </section>
 
       <section aria-labelledby="hard" className="space-y-3">
-        <h2 id="hard" className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">Hardest questions</h2>
+        <h2 id="hard" className="tf-kicker text-muted">Hardest questions</h2>
         <Card className="space-y-4">
           {hardest.length === 0 && <p className="text-sm text-muted">Question stats show up once people submit.</p>}
           {hardest.map((q) => (

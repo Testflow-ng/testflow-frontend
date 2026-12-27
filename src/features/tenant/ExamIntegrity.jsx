@@ -30,7 +30,7 @@ export function ExamWatermark({ name, email, attemptId }) {
 export function StrictExamRules({ integrity, examTitle, children }) {
   return (
     <Card padding="lg" className="mx-auto max-w-[28rem] space-y-4">
-      <span className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+      <span className="flex size-12 items-center justify-center rounded-[12px] bg-primary/10 text-primary">
         <ShieldCheck size={22} strokeWidth={1.5} aria-hidden="true" />
       </span>
       <div>

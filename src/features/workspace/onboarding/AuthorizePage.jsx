@@ -43,25 +43,25 @@ function AuthorizePage() {
     <main className="flex min-h-svh items-center justify-center bg-background px-4 py-10">
       <div className="w-full max-w-[28rem]">
         <div className="mb-6 flex items-center justify-center gap-4" aria-hidden="true">
-          <span className="flex size-16 items-center justify-center rounded-2xl border border-border bg-surface shadow-sm"><Logo size={36} withWordmark={false} /></span>
+          <span className="flex size-16 items-center justify-center rounded-[12px] border border-border bg-surface shadow-sm"><Logo size={36} withWordmark={false} /></span>
           <ArrowRight size={22} className="text-muted" />
-          <span className="flex size-16 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-sm"><Users size={30} strokeWidth={1.5} /></span>
+          <span className="flex size-16 items-center justify-center rounded-[12px] bg-primary text-primary-foreground shadow-sm"><Users size={30} strokeWidth={1.5} /></span>
         </div>
         <h1 className="text-center font-heading text-[1.65rem] font-extrabold leading-tight tracking-tight text-foreground-strong">Authorize <span className="tf-accent font-normal">Testflow for Everyone</span></h1>
         <p className="mt-2 text-center text-sm text-muted">to use your Testflow account</p>
 
         <Card padding="lg" className="mt-6 space-y-5">
-          <div className="flex items-center gap-3 rounded-2xl bg-surface-strong/60 p-3">
+          <div className="flex items-center gap-3 rounded-[12px] bg-surface-strong/60 p-3">
             <Avatar name={user.fullName} src={user.avatarUrl} size="md" />
             <div className="min-w-0"><p className="truncate font-semibold text-foreground-strong">{user.fullName}</p><p className="truncate text-sm text-muted">{user.email}</p></div>
           </div>
           {error && <Banner variant="danger">{error}</Banner>}
           <div>
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-muted">This will let it</p>
+            <p className="mb-2 tf-kicker text-muted">This will let it</p>
             <ul className="space-y-2.5">{WILL.map((t) => <li key={t} className="flex items-start gap-2.5 text-sm text-foreground-strong"><span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-success/15 text-score-good"><Check size={12} strokeWidth={2.5} aria-hidden="true" /></span>{t}</li>)}</ul>
           </div>
           <div>
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-muted">It will not</p>
+            <p className="mb-2 tf-kicker text-muted">It will not</p>
             <ul className="space-y-2.5">{WONT.map((t) => <li key={t} className="flex items-start gap-2.5 text-sm text-muted"><span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-danger/10 text-score-low"><X size={12} strokeWidth={2.5} aria-hidden="true" /></span>{t}</li>)}</ul>
           </div>
           <div className="flex flex-col-reverse gap-2 sm:flex-row">

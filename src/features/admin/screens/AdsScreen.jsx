@@ -111,7 +111,7 @@ function AdsSettings() {
   const [draft, setDraft] = useState(null);
 
   if (error) return <LoadError error={error} what="ad settings" />;
-  if (isLoading || !data) return <Skeleton className="h-72 w-full rounded-[20px]" />;
+  if (isLoading || !data) return <Skeleton className="h-72 w-full rounded-[14px]" />;
 
   const f = draft ?? { adsEnabled: data.adsEnabled, daily: data.dailyFeeKobo / 100, minDurationDays: data.minDurationDays, maxDurationDays: data.maxDurationDays, maxAdsPerStudentPerDay: data.maxAdsPerStudentPerDay };
   const set = (k) => (v) => setDraft({ ...f, [k]: v });
@@ -302,12 +302,12 @@ function HouseAds() {
       {isLoading ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((i) => (
-            <Skeleton key={i} className="h-64 rounded-2xl" />
+            <Skeleton key={i} className="h-64 rounded-[12px]" />
           ))}
         </div>
       ) : houseAds.length === 0 ? (
         <Card padding="lg" className="flex flex-col items-center justify-center py-12 text-center">
-          <div className="flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+          <div className="flex size-14 items-center justify-center rounded-[12px] bg-primary/10 text-primary">
             <Sparkles size={28} />
           </div>
           <h3 className="mt-4 font-heading text-base font-bold text-foreground-strong">No house ads created yet</h3>
@@ -460,7 +460,7 @@ function HouseAds() {
               />
             </Field>
 
-            <div className="space-y-3 rounded-2xl border border-border bg-surface-subtle/40 p-4">
+            <div className="space-y-3 rounded-[12px] border border-border bg-surface-subtle/40 p-4">
               <FileUpload
                 label="Ad Image / Banner"
                 accept="image/png,image/jpeg,image/webp"
@@ -539,7 +539,7 @@ function HouseAds() {
               />
             </Field>
 
-            <div className="space-y-2.5 rounded-2xl border border-border bg-surface-subtle/40 p-4">
+            <div className="space-y-2.5 rounded-[12px] border border-border bg-surface-subtle/40 p-4">
               <div className="flex items-center justify-between">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-foreground-strong">
@@ -609,7 +609,7 @@ function HouseAds() {
           </form>
 
           {/* Live Preview */}
-          <div className="flex flex-col items-center justify-start rounded-2xl border border-dashed border-border bg-surface-subtle p-6">
+          <div className="flex flex-col items-center justify-start rounded-[12px] border border-dashed border-border bg-surface-subtle p-6">
             <span className="mb-4 text-xs font-bold uppercase tracking-wider text-muted">
               Live Student Preview
             </span>

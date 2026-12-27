@@ -1,6 +1,5 @@
 import { BookOpen, Brain, LineChart, Sparkles, Target, TrendingUp, Zap } from 'lucide-react';
 import { Badge, Card, Reveal } from '../../components/ui/index.js';
-import Mascot from '../../components/brand/Mascot.jsx';
 import Screen, { PageHeader } from '../../components/layout/Screen.jsx';
 import { FeatureCard, FeatureGrid } from '../../components/marketing/FeatureCard.jsx';
 
@@ -25,9 +24,11 @@ function AIStudyPage() {
 
       <Reveal className="mt-6">
         <Card padding="lg" className="flex flex-col items-center gap-5 bg-[var(--brand-lavender)] text-center sm:flex-row sm:text-left">
-          <Mascot mood="thinking" animation="float" size={112} />
+          <span className="flex size-16 shrink-0 items-center justify-center rounded-[14px] border border-primary/15 bg-surface text-primary">
+            <Sparkles size={28} aria-hidden="true" />
+          </span>
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">Coming soon</p>
+            <p className="tf-kicker text-primary">Coming soon</p>
             <h2 className="mt-1 font-heading text-2xl font-extrabold tracking-tight text-foreground-strong">
               Your study companion is <em className="tf-accent font-normal">on the way</em>
             </h2>
@@ -39,7 +40,7 @@ function AIStudyPage() {
       </Reveal>
 
       <Reveal delay={0.1} className="mt-8">
-        <h2 className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-muted">What is planned</h2>
+        <h2 className="mb-3 tf-kicker text-muted">What is planned</h2>
         <FeatureGrid>
           {PLANNED.map((f) => (
             <FeatureCard key={f.title} icon={f.icon} title={f.title} text={f.text} tone="surface" />

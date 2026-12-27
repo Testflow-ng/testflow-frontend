@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Settings2 } from 'lucide-react';
+import { BookOpen, Settings2, Sparkles, Star } from 'lucide-react';
 import { Button, SearchField, SegmentedControl } from '../../components/ui/index.js';
 import Screen, { PageHeader } from '../../components/layout/Screen.jsx';
-import { ICON } from '../../components/ui/iconProps.js';
+import { useAuth } from '../auth/useAuth.js';
+import { useSubjects } from './useSubjects.js';
 import SubjectGrid from './SubjectGrid.jsx';
 import CourseSelectionModal from './components/CourseSelectionModal.jsx';
 
@@ -25,18 +26,44 @@ function CoursesPage() {
   const [filter, setFilter] = useState('all');
   const [search, setSearch] = useState(subjectParam);
   const [isSelectionModalOpen, setIsSelectionModalOpen] = useState(false);
+  const { user } = useAuth();
+  const { data: subjects } = useSubjects();
+
+  const total = subjects?.length ?? 0;
+  const pinned = user?.pinnedSubjects?.length ?? 0;
 
   return (
     <Screen width="full" className="pb-28 sm:pb-24">
       <PageHeader
         title="Courses"
-        subtitle="Browse and practise your subjects."
+        subtitle="Choose a course and sit a timed paper. Every attempt adds to your readiness record."
         action={
-          <Button data-tour="manage-courses" variant="outline" size="sm" onClick={() => setIsSelectionModalOpen(true)} leadingIcon={<Settings2 {...ICON} />}>
+          <Button data-tour="manage-courses" variant="outline" size="sm" onClick={() => setIsSelectionModalOpen(true)} leadingIcon={<Settings2 size={15} aria-hidden="true" />}>
             Manage courses
           </Button>
         }
       />
+
+      <div className="mt-6 grid gap-3 sm:grid-cols-3">
+        <div className="flex items-center gap-3 rounded-[14px] border border-border bg-surface p-4">
+          <span className="flex size-9 items-center justify-center rounded-[9px] bg-[var(--brand-lavender)] text-primary"><BookOpen size={17} aria-hidden="true" /></span>
+          <div>
+            <p className="font-heading text-xl font-extrabold leading-none tabular-nums text-foreground-strong">{total || '—'}</p>
+            <p className="mt-1 text-xs text-muted">Courses in the bank</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-3 rounded-[14px] border border-border bg-surface p-4">
+          <span className="flex size-9 items-center justify-center rounded-[9px] bg-[var(--brand-sage)] text-secondary"><Star size={17} aria-hidden="true" /></span>
+          <div>
+            <p className="font-heading text-xl font-extrabold leading-none tabular-nums text-foreground-strong">{pinned}</p>
+            <p className="mt-1 text-xs text-muted">Pinned to your sidebar</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-3 rounded-[14px] border border-[var(--brand-ink)] bg-[var(--brand-ink)] p-4 text-[var(--brand-cream)]">
+          <span className="flex size-9 items-center justify-center rounded-[9px] bg-[var(--brand-lime)] text-[var(--brand-ink)]"><Sparkles size={17} aria-hidden="true" /></span>
+          <p className="text-xs leading-relaxed text-[rgba(246,244,238,0.78)]">Pick a paper, answer at your pace and review every correction after you submit.</p>
+        </div>
+      </div>
 
       <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center">
         <SearchField
@@ -44,10 +71,10 @@ function CoursesPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           onClear={() => setSearch('')}
-          placeholder="Search courses"
+          placeholder="Search course code or title"
           aria-label="Search subjects"
         />
-        <div className="-mx-1 overflow-x-auto px-1 pb-1 touch-pan-x flex scrollbar-none">
+        <div className="-mx-1 flex touch-pan-x overflow-x-auto px-1 pb-1">
           <SegmentedControl
             label="Filter courses"
             size="sm"

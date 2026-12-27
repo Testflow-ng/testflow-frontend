@@ -88,7 +88,7 @@ function AnalyticsPanel({ totals, daily = [], range, onRangeChange, className })
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
-        <div className="rounded-[20px] border border-border bg-surface p-5">
+        <div className="rounded-[14px] border border-border bg-surface p-5">
           <h3 className="mb-4 font-heading text-base font-bold text-foreground-strong">Funnel</h3>
           <Funnel steps={[{ label: 'Impressions', value: totals.impressions }, { label: 'Clicks', value: totals.clicks, color: c.lime }, { label: 'WhatsApp clicks', value: totals.whatsappClicks, color: '#25d366' }]} />
           <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-border pt-4 text-sm">
@@ -96,7 +96,7 @@ function AnalyticsPanel({ totals, daily = [], range, onRangeChange, className })
             <div><dt className="text-muted">WhatsApp CTR</dt><dd className="font-heading text-xl font-extrabold text-foreground-strong">{totals.whatsappCtr}%</dd></div>
           </dl>
         </div>
-        <div className="rounded-[20px] border border-border bg-surface p-5">
+        <div className="rounded-[14px] border border-border bg-surface p-5">
           <h3 className="mb-4 font-heading text-base font-bold text-foreground-strong">Daily trend</h3>
           <div role="img" aria-label="Daily impressions, clicks and WhatsApp clicks" style={{ height: 240 }}>
             <ResponsiveContainer width="100%" height="100%">

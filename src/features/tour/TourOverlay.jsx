@@ -141,9 +141,9 @@ function TourOverlay({ steps, onEnd }) {
         aria-label={step.title}
         aria-live="polite"
         style={{ position: 'fixed', zIndex: 91, top: pos?.top ?? -9999, left: pos?.left ?? -9999, width: pos?.width ?? WIDTH, transition: reduce ? 'none' : 'top 200ms ease, left 200ms ease' }}
-        className="rounded-[20px] border border-border bg-surface p-4 shadow-[0_18px_40px_-12px_rgba(27,67,50,0.35)]"
+        className="rounded-[14px] border border-border bg-surface p-4 shadow-[0_18px_40px_-12px_rgba(27,67,50,0.35)]"
       >
-        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">{progress}</p>
+        <p className="tf-kicker text-primary">{progress}</p>
         <h2 className="mt-1 font-heading text-base font-bold text-foreground-strong">{step.title}</h2>
         <p className="mt-1 text-sm leading-relaxed text-muted">{step.text}</p>
         <div className="mt-4 flex items-center justify-between gap-2">

@@ -62,13 +62,13 @@ function WalletCard() {
   const [open, setOpen] = useState(false);
   const items = list?.items ?? [];
 
-  if (isLoading || !wallet) return <Skeleton className="h-44 w-full rounded-[28px]" />;
+  if (isLoading || !wallet) return <Skeleton className="h-44 w-full rounded-[18px]" />;
   const canWithdraw = wallet.payoutReady && wallet.availableKobo >= wallet.minimumKobo;
   return (
     <Card padding="lg" className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">Available to withdraw</p>
+          <p className="tf-kicker text-muted">Available to withdraw</p>
           <p className="mt-1.5 font-heading text-4xl font-extrabold tracking-tight text-foreground-strong">{formatMoney(wallet.availableKobo)}</p>
           {wallet.pendingKobo > 0 && <p className="mt-1 text-sm text-muted">{formatMoney(wallet.pendingKobo)} on its way to your bank</p>}
         </div>

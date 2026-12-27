@@ -41,7 +41,7 @@ function ExamsScreen() {
             <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {data.map((e) => (
                 <li key={e.id}>
-                  <button type="button" onClick={() => navigate(`/workspace/exams/${e.id}`)} className="tf-pressable block h-full w-full rounded-[24px] border border-border bg-surface p-5 text-left transition-colors hover:border-border-strong hover:bg-surface-strong/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <button type="button" onClick={() => navigate(`/workspace/exams/${e.id}`)} className="tf-pressable block h-full w-full rounded-[16px] border border-border bg-surface p-5 text-left transition-colors hover:border-border-strong hover:bg-surface-strong/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                     <div className="flex items-start justify-between gap-3">
                       <h2 className="font-heading text-lg font-bold leading-snug text-foreground-strong">{e.title}</h2>
                       <StatusBadge status={e.status === 'published' ? 'published' : 'draft'} />
@@ -86,7 +86,7 @@ function NewExam({ open, onOpenChange, onCreated }) {
             {MODES.map(({ value, icon: Icon, title: t, text }) => {
               const locked = value === 'live' && !canLive;
               return (
-                <label key={value} className={cn('flex flex-col gap-1.5 rounded-2xl border p-4 transition-colors focus-within:ring-2 focus-within:ring-primary', locked ? 'cursor-not-allowed border-border bg-surface-strong/40 opacity-80' : 'cursor-pointer', !locked && (mode === value ? 'border-primary bg-[var(--brand-lavender)]/60' : 'border-border hover:bg-surface-strong/50'))}>
+                <label key={value} className={cn('flex flex-col gap-1.5 rounded-[12px] border p-4 transition-colors focus-within:ring-2 focus-within:ring-primary', locked ? 'cursor-not-allowed border-border bg-surface-strong/40 opacity-80' : 'cursor-pointer', !locked && (mode === value ? 'border-primary bg-[var(--brand-lavender)]/60' : 'border-border hover:bg-surface-strong/50'))}>
                   <input type="radio" name="mode" value={value} checked={mode === value} disabled={locked} onChange={() => setMode(value)} className="sr-only" />
                   <span className="flex items-center gap-2 font-semibold text-foreground-strong"><Icon {...ICON} size={18} className="text-primary" />{t}{locked && <Badge variant="lime" className="ml-auto">Studio</Badge>}</span>
                   <span className="text-sm text-muted">{locked ? 'Everyone starts together. Part of the Studio plan.' : text}</span>

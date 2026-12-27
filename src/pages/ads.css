@@ -132,3 +132,21 @@
 .tfl .ads-visual .blob{display:none}
 .tfl .stat-card,.tfl .ads-visual .chip-streak{transform:none}
 .tfl .phone-ground{bottom:22px}
+
+/* Editorial redesign overrides for TestFlow Ads landing */
+.tfl .ad-card{border-radius:14px;border:1px solid var(--line-strong);box-shadow:var(--shadow-sm);background:var(--paper)}
+.tfl .ad-tag{border-radius:5px;font-family:var(--mono);font-size:.56rem;letter-spacing:.08em;background:var(--green);color:var(--lime)}
+.tfl .ad-card-img{border-radius:9px}
+.tfl .ad-btn{border-radius:8px;background:var(--green);color:var(--lime)}
+.tfl .ads-preview{background:var(--sage);border-radius:14px;border:1px solid var(--line)}
+.tfl .pin{display:none!important}
+.tfl .price-card{border-radius:14px;border:1px solid var(--line)}
+.tfl .price-rate{background:var(--lime);border-color:var(--lime);color:var(--green)}
+.tfl .price-calc{background:var(--paper)}
+.tfl .price-off{border-radius:5px;font-family:var(--mono);font-size:.6rem}
+.tfl .price-tiers li{border-radius:5px;font-family:var(--mono);font-size:.62rem}
+.tfl .ads-visual .chip-streak,.tfl .builder-visual .chip-streak{background:var(--green);color:var(--lime)}
+.tfl .chip{position:absolute;z-index:4;background:var(--green);color:var(--lime);border-radius:7px;padding:.45rem .7rem;font-family:var(--mono);font-size:.6rem;font-weight:500;letter-spacing:.04em;display:inline-flex;align-items:center;gap:.35rem;box-shadow:var(--shadow-sm)}
+.tfl .chip-better{background:var(--paper);color:var(--green);border:1px solid var(--line-strong)}
+.tfl .builder-visual .chip-streak{top:12px;right:0}
+.tfl .builder-visual .chip-better{bottom:12px;left:0}

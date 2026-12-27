@@ -18,7 +18,7 @@ function ColorPicker({ label, value, onChange, className, id, checkContrast = tr
     <div className={cn('space-y-2', className)}>
       {label && <label htmlFor={fieldId} className="block text-sm font-medium text-foreground-strong">{label}</label>}
       <div className="flex items-center gap-3">
-        <input type="color" aria-label={`${label ?? 'Colour'} picker`} value={valid ? value.toLowerCase() : '#000000'} onChange={(e) => onChange(e.target.value.toUpperCase())} className="size-12 shrink-0 cursor-pointer appearance-none rounded-2xl border border-border-strong bg-transparent p-0 [&::-moz-color-swatch]:rounded-2xl [&::-moz-color-swatch]:border-0 [&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:rounded-2xl [&::-webkit-color-swatch]:border-0" />
+        <input type="color" aria-label={`${label ?? 'Colour'} picker`} value={valid ? value.toLowerCase() : '#000000'} onChange={(e) => onChange(e.target.value.toUpperCase())} className="size-12 shrink-0 cursor-pointer appearance-none rounded-[12px] border border-border-strong bg-transparent p-0 [&::-moz-color-swatch]:rounded-[12px] [&::-moz-color-swatch]:border-0 [&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:rounded-[12px] [&::-webkit-color-swatch]:border-0" />
         <input
           id={fieldId}
           value={value}
@@ -30,7 +30,7 @@ function ColorPicker({ label, value, onChange, className, id, checkContrast = tr
         />
       </div>
       {(!valid || low) && (
-        <p role="status" className={cn('flex items-start gap-2 text-sm', valid ? 'text-[#8a5a00]' : 'text-score-low')}>
+        <p role="status" className={cn('flex items-start gap-2 text-sm', valid ? 'text-score-mid' : 'text-score-low')}>
           {valid ? <><TriangleAlert size={15} className="mt-0.5 shrink-0" aria-hidden="true" />Too light for white button text. Pick a darker colour.</> : 'Enter a colour like #4A35F0.'}
         </p>
       )}

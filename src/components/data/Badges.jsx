@@ -15,8 +15,8 @@ export function StreakBadge({ days, active = true, className }) {
 /** Achievement tile: `unlocked` shows the colour icon; locked shows a lock and optional `progress` text. */
 export function AchievementBadge({ icon: Icon, title, description, unlocked = false, progress, current, target, className }) {
   return (
-    <div className={cn('flex w-full items-center gap-3 rounded-[20px] border p-3.5', unlocked ? 'border-border bg-surface' : 'border-dashed border-border-strong bg-transparent', className)}>
-      <span className={cn('flex size-12 shrink-0 items-center justify-center rounded-2xl', unlocked ? 'bg-[var(--brand-lavender)] text-primary' : 'bg-surface-strong text-muted')}>
+    <div className={cn('flex w-full items-center gap-3 rounded-[14px] border p-3.5', unlocked ? 'border-border bg-surface' : 'border-dashed border-border-strong bg-transparent', className)}>
+      <span className={cn('flex size-12 shrink-0 items-center justify-center rounded-[12px]', unlocked ? 'bg-[var(--brand-lavender)] text-primary' : 'bg-surface-strong text-muted')}>
         {unlocked ? <Icon size={24} strokeWidth={1.6} aria-hidden="true" /> : <Lock size={20} aria-hidden="true" />}
       </span>
       <span className="min-w-0 flex-1">
