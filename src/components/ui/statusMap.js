@@ -36,5 +36,22 @@ export const STATUS = {
   pending: { label: 'Pending', tone: 'warning', icon: Hourglass },
   verified: { label: 'Verified', tone: 'info', icon: CheckCircle2 },
   published: { label: 'Published', tone: 'success', icon: CheckCircle2 },
+  // command centre: subscriptions, payments, domains, system health
+  trialing: { label: 'Trial', tone: 'info', icon: Hourglass },
+  trial: { label: 'Trial', tone: 'info', icon: Hourglass },
+  grace: { label: 'Grace period', tone: 'warning', icon: Clock },
+  unpaid: { label: 'Unpaid', tone: 'warning', icon: CreditCard },
+  initialized: { label: 'Started', tone: 'neutral', icon: CircleDashed },
+  abandoned: { label: 'Abandoned', tone: 'neutral', icon: CircleDashed },
+  live: { label: 'Live', tone: 'success', icon: CheckCircle2 },
+  healthy: { label: 'Healthy', tone: 'success', icon: CheckCircle2 },
+  connected: { label: 'Connected', tone: 'success', icon: CheckCircle2 },
+  degraded: { label: 'Degraded', tone: 'warning', icon: AlertCircle },
+  down: { label: 'Down', tone: 'danger', icon: XCircle },
+  disconnected: { label: 'Disconnected', tone: 'danger', icon: XCircle },
+  unverified: { label: 'Not verified', tone: 'warning', icon: Hourglass },
+  dns_pending: { label: 'DNS pending', tone: 'warning', icon: Hourglass },
+  ssl_pending: { label: 'SSL pending', tone: 'warning', icon: Hourglass },
+  free: { label: 'Free', tone: 'neutral', icon: CircleDashed },
 };
 

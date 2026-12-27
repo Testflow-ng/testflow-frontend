@@ -13,7 +13,7 @@ const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible
  * the same look. Compact on purpose: 36px rows, 17px hairline Lucide icons, a floating rounded card with
  * Settings tucked underneath. Collapses to an icon rail. Phones keep the header and the bottom tab bar.
  *
- * items:   [{ to, label, Icon }]
+ * items:   [{ to, label, Icon, end? }] or { heading, key } for a small group title
  * topSlot: optional node under the logo row (e.g. <ProductSwitcher/>), hidden when collapsed
  * list:    optional { title, searchTo, searchLabel, entries, emptyText }. An entry is { key, label, to, title } for a link
  *          or { key, heading } for a small group title.
@@ -57,10 +57,17 @@ function SidebarShell({ items, homeTo = '/dashboard', homeLabel = 'TestFlow dash
 
         <nav aria-label="Primary" className={cn('min-h-0 flex-1 overflow-y-auto pb-3', collapsed ? 'px-2.5' : 'px-2.5')}>
           <ul className="flex flex-col gap-0.5">
-            {items.map(({ to, label, Icon, tag }) => (
+            {items.map((item) => item.heading ? (
+              !collapsed && (
+                <li key={item.key ?? item.heading} aria-hidden="true" className="px-2 pb-1 pt-4 text-[11px] font-bold uppercase tracking-[0.14em] text-[#6f7a73] first:pt-1">
+                  {item.heading}
+                </li>
+              )
+            ) : (({ to, label, Icon, tag, end }) => (
               <li key={to}>
                 <NavLink
                   to={to}
+                  end={end}
                   data-tour={`nav-${to}`}
                   title={collapsed ? label : undefined}
                   className={({ isActive }) => cn(rowBase, isActive && 'bg-[var(--brand-lavender)]/70 font-semibold text-[var(--brand-ink)] hover:bg-[var(--brand-lavender)]/70')}
@@ -76,7 +83,7 @@ function SidebarShell({ items, homeTo = '/dashboard', homeLabel = 'TestFlow dash
                   )}
                 </NavLink>
               </li>
-            ))}
+            ))(item))}
           </ul>
 
           {!collapsed && list && (

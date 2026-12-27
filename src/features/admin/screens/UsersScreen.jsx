@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Gift, KeyRound, MoreHorizontal, Plus, ShieldAlert, ShieldCheck, Trash2, UserMinus, UserPlus } from 'lucide-react';
 import {
   Badge, Banner, Button, ConfirmDialog, DropdownMenu, Field, IconButton, Input, Modal, PasswordInput, SearchField, SegmentedControl, Select, StatusBadge, useToast,
@@ -11,6 +12,11 @@ import { useAdminMutation, useAdmins, useStudents } from '../useAdmin.js';
 import { LoadError, TableSkeleton } from './shared.jsx';
 import { fmtDate } from './format.js';
 
+// Lazy: the all-accounts list pulls the command API layer only when opened.
+const AllAccounts = lazy(() =>
+  import('./command/UserDetailScreen.jsx').then((m) => ({ default: m.AllAccounts })),
+);
+
 const PAGE = 15;
 
 function UsersScreen() {
@@ -22,9 +28,9 @@ function UsersScreen() {
     <Screen width="full">
       <PageHeader title="Users" subtitle="Students, and the people who run Testflow." />
       <div className="mt-6">
-        <SegmentedControl label="Who" size="sm" value={tab} onValueChange={setTab} options={[{ value: 'students', label: 'Students' }, ...(isSuper ? [{ value: 'admins', label: 'Admins' }] : [])]} />
+        <SegmentedControl label="Who" size="sm" value={tab} onValueChange={setTab} options={[{ value: 'students', label: 'Students' }, { value: 'accounts', label: 'All accounts' }, ...(isSuper ? [{ value: 'admins', label: 'Admins' }] : [])]} />
       </div>
-      <div className="mt-6">{tab === 'students' ? <Students isSuper={isSuper} /> : <Admins />}</div>
+      <div className="mt-6">{tab === 'students' ? <Students isSuper={isSuper} /> : tab === 'accounts' ? <Suspense fallback={<TableSkeleton />}><AllAccounts /></Suspense> : <Admins />}</div>
     </Screen>
   );
 }
@@ -50,7 +56,7 @@ function Students({ isSuper }) {
   };
 
   const columns = [
-    { key: 'fullName', header: 'Student', render: (r) => <span><span className="font-semibold text-foreground-strong">{r.fullName}</span><span className="block text-xs text-muted">{mask(r.email)}</span></span> },
+    { key: 'fullName', header: 'Student', primary: true, render: (r) => <Link to={`/admin/users/${r.id}`} className="group rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span className="font-semibold text-foreground-strong group-hover:text-primary group-hover:underline">{r.fullName}</span><span className="block text-xs text-muted">{mask(r.email)}</span></Link> },
     { key: 'matricNumber', header: 'Matric', render: (r) => r.matricNumber ? (reveal ? r.matricNumber : `${r.matricNumber.slice(0, 3)}***`) : <span className="text-muted">-</span> },
     { key: 'isEmailVerified', header: 'Status', render: (r) => <StatusBadge status={r.isEmailVerified ? 'active' : 'suspended'} label={r.isEmailVerified ? 'Active' : 'Suspended'} /> },
     { key: 'createdAt', header: 'Joined', render: (r) => fmtDate(r.createdAt) },
@@ -59,7 +65,7 @@ function Students({ isSuper }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <SearchField className="max-w-sm flex-1" value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} onClear={() => { setSearch(''); setPage(1); }} placeholder="Search name, email or matric" />
+        <SearchField className="max-w-[28rem] flex-1" value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} onClear={() => { setSearch(''); setPage(1); }} placeholder="Search name, email or matric" />
         <div className="flex gap-2">
           <Button variant="outline" size="sm" onClick={() => setReveal((v) => !v)} aria-pressed={reveal}>{reveal ? 'Hide details' : 'Reveal details'}</Button>
           <Button size="sm" onClick={() => setAdding(true)} leadingIcon={<Plus size={15} />}>Add student</Button>

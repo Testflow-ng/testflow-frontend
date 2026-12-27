@@ -110,7 +110,7 @@ Every data screen needs all three: a loading state (skeleton or spinner), an emp
 Layout: wrap every in-app page in `Screen` with a `PageHeader`. Do not hand-roll page padding.
 
 ### Data and content (`components/data`)
-`StatCard`, `charts.jsx` (`BrandBarChart`, `BrandLineChart`, `BrandDonutChart`, `BrandRadarChart`),
+`StatCard`, `charts.jsx` (`BrandBarChart`, `BrandLineChart`, `BrandAreaChart`, `BrandMultiLineChart`, `BrandDonutChart`, `BrandRadarChart`),
 `DataTable` (sortable, paginated) + `Pagination`, `FilterableList`, `LeaderboardRow`, `CourseCard`,
 `Book` (a course as a book on a shelf: code on the cover, TestFlow mark in the middle, title underneath;
 seven cover colours in `bookColors.js`), `Badges.jsx` (`StreakBadge`, `AchievementBadge`).
