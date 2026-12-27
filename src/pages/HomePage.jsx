@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import LandingNav from '../components/landing/LandingNav.jsx';
 import LandingFooter from '../components/landing/LandingFooter.jsx';
+import Logo from '../components/Logo.jsx';
 import { publicApi } from '../api/public.js';
 import { REGISTER_PATH } from '../features/auth/paths.js';
 import { cn } from '../utils/cn.js';
@@ -104,15 +105,15 @@ function HomePage() {
             <div className="ed-hero-copy">
               <p className="eyebrow ed-enter" style={{ '--d': '40ms' }}>CBT practice · OAU &amp; beyond</p>
               <h1 className="ed-enter" style={{ '--d': '110ms' }}>
-                Your next chapter starts <em>here.</em>
+                Practise the paper. <em>Know what to fix.</em>
               </h1>
               <p className="lead ed-enter" style={{ '--d': '190ms' }}>
-                Big goals start with focused steps. Build exam confidence with course practice, timed papers and a clear record
-                of what to improve next.
+                Sit timed CBT papers for your courses, get instant marking and review every correction. TestFlow turns each
+                attempt into one clear next step.
               </p>
               <div className="btn-row ed-enter" style={{ '--d': '260ms' }}>
                 <Link to={REGISTER_PATH} className="btn btn-primary">
-                  Start learning <ArrowUpRight size={15} aria-hidden="true" />
+                  Start free <ArrowUpRight size={15} aria-hidden="true" />
                 </Link>
                 <Link to="/#how-it-works" className="btn btn-ghost">
                   See how it works
@@ -175,6 +176,40 @@ function HomePage() {
                     </div>
                   ))}
             </div>
+          </section>
+
+          <section className="container ed-loop-section" aria-labelledby="study-loop-title">
+            <div className="ed-loop-head">
+              <p className="eyebrow">One clear study loop</p>
+              <h2 id="study-loop-title">
+                Your course, the paper, the review — <em>one place.</em>
+              </h2>
+            </div>
+            <div className="ed-loop">
+              <svg className="ed-loop-lines" viewBox="0 0 1200 440" fill="none" aria-hidden="true" preserveAspectRatio="none">
+                <path d="M120 62C380 62 430 210 528 220" />
+                <path d="M118 170C360 170 430 214 528 220" className="is-accent" />
+                <path d="M118 285C360 285 430 226 528 220" />
+                <path d="M150 390C380 390 440 232 528 220" className="is-accent" />
+                <path d="M1080 62C820 62 770 210 672 220" />
+                <path d="M1082 170C840 170 770 214 672 220" className="is-accent" />
+                <path d="M1082 285C840 285 770 226 672 220" />
+                <path d="M1050 390C820 390 760 232 672 220" />
+                <circle cx="600" cy="220" r="92" className="is-glow" />
+              </svg>
+              <span className="ed-loop-node node-a"><BookOpenCheck size={14} aria-hidden="true" /> Course practice</span>
+              <span className="ed-loop-node node-b"><Timer size={14} aria-hidden="true" /> Timed papers</span>
+              <span className="ed-loop-node node-c"><Check size={14} aria-hidden="true" /> Instant marking</span>
+              <span className="ed-loop-node node-d"><Flag size={14} aria-hidden="true" /> Corrections</span>
+              <span className="ed-loop-node node-e"><TrendingUp size={14} aria-hidden="true" /> Readiness</span>
+              <span className="ed-loop-node node-f"><GraduationCap size={14} aria-hidden="true" /> What to study next</span>
+              <div className="ed-loop-core">
+                <span className="ed-loop-mark"><Logo size={30} withWordmark={false} /></span>
+                <b>TestFlow</b>
+                <small>Your study loop</small>
+              </div>
+            </div>
+            <p className="ed-loop-caption">Every attempt feeds the next. No guesswork about what to practise tomorrow.</p>
           </section>
 
           <section id="approach" className="container section">
@@ -417,7 +452,7 @@ function HomePage() {
               </div>
               <div className="ed-cta-action">
                 <Link to={REGISTER_PATH} className="btn btn-lime">
-                  Get started with Testflow <ArrowUpRight size={15} aria-hidden="true" />
+                  Start free <ArrowUpRight size={15} aria-hidden="true" />
                 </Link>
                 <small>Find your pace. Start where you are.</small>
               </div>

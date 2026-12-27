@@ -18,7 +18,7 @@ const DEFAULT_LINKS = [
 function LandingNav({
   links = DEFAULT_LINKS,
   loginTo = LOGIN_PATH,
-  primary = { to: REGISTER_PATH, label: 'Get started' },
+  primary = { to: REGISTER_PATH, label: 'Start free' },
   dashboardTo = '/dashboard',
   dashboardLabel = 'Dashboard',
 }) {
