@@ -22,6 +22,42 @@ const PRERENDER = [
   ...Object.entries(EVERYBODY_EXTRA_PAGES).map(([route, page]) => ({ route, page, image: EVERYBODY_SEO.image, imageAlt: EVERYBODY_SEO.imageAlt, jsonLd: null })),
 ];
 
+/*
+  Design previews are served from the same origin across sessions, and a preview of a *built*
+  app leaves a service worker behind. Vite answers /sw.js with the SPA shell (HTML), so the
+  browser can never install an update and keeps serving the old bundle: the preview shows a
+  stale build instead of the working tree, and every design change looks like it never landed.
+
+  In dev we answer /sw.js with a real worker whose only job is to delete every cache,
+  unregister itself and drop every cache. The page it was serving reloads once through the
+  shell guard in index.html, so a stale bundle cannot outlive its first visit.
+*/
+function devServiceWorkerGuard() {
+  return {
+    name: 'testflow-dev-service-worker-guard',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/sw.js', (_req, res) => {
+        res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-store, must-revalidate');
+        res.end(`// Dev only: self-destructing service worker, see vite.config.js
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    try {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((key) => caches.delete(key)));
+    } catch (error) {}
+    try { await self.registration.unregister(); } catch (error) {}
+  })());
+});
+self.addEventListener('fetch', () => {});
+`);
+      });
+    },
+  };
+}
+
 const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 /**
@@ -85,6 +121,7 @@ function adsPrerender() {
 
 export default defineConfig({
   plugins: [
+    devServiceWorkerGuard(),
     react(),
     tailwindcss(),
     adsPrerender(),
@@ -139,8 +176,15 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    // Design previews are served from a sandbox hostname, not localhost.
+    host: true,
+    allowedHosts: true,
   },
   optimizeDeps: {
     include: ['react', 'react-dom'],
+    // The free icon set ships 6,800 single-file ESM modules behind a 19 MB barrel. Pre-bundling
+    // that barrel would make the dev preview download the entire set before it can paint;
+    // excluding it lets the browser fetch only the ~170 glyphs the adapter imports.
+    exclude: ['@hugeicons/core-free-icons'],
   },
 });

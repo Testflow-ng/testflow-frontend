@@ -4,6 +4,7 @@ import { queryClient } from './queryClient.js';
 import { router } from '../routes/router.jsx';
 import AuthProvider from '../features/auth/AuthProvider.jsx';
 import AppBoot from './AppBoot.jsx';
+import AppErrorBoundary from '../components/AppErrorBoundary.jsx';
 import { ToastProvider } from '../components/ui/Toast.jsx';
 import TenantApp from '../features/tenant/TenantApp.jsx';
 import { detectTenant } from '../features/tenant/detect.js';
@@ -22,15 +23,17 @@ function Providers() {
     );
   }
   return (
-    <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <AppBoot>
-          <ToastProvider>
-            <RouterProvider router={router} />
-          </ToastProvider>
-        </AppBoot>
-      </AuthProvider>
-    </QueryClientProvider>
+    <AppErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <AuthProvider>
+          <AppBoot>
+            <ToastProvider>
+              <RouterProvider router={router} />
+            </ToastProvider>
+          </AppBoot>
+        </AuthProvider>
+      </QueryClientProvider>
+    </AppErrorBoundary>
   );
 }
 

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight, Building2, Menu, X } from 'lucide-react';
 import Logo from '../Logo.jsx';
+import { cn } from '../../utils/cn.js';
 import { useAuth } from '../../features/auth/useAuth.js';
 import { useOrganizations } from '../../features/workspace/useWorkspace.js';
 import { LOGIN_PATH, REGISTER_PATH } from '../../features/auth/paths.js';
@@ -16,6 +17,7 @@ const DEFAULT_LINKS = [
 ];
 
 function LandingNav({
+  tone = 'light',
   links = DEFAULT_LINKS,
   loginTo = LOGIN_PATH,
   primary = { to: REGISTER_PATH, label: 'Get started' },
@@ -25,11 +27,19 @@ function LandingNav({
   const { isAuthenticated } = useAuth();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { data: orgs } = useOrganizations({ enabled: isAuthenticated });
   const hasOrg = Boolean(Array.isArray(orgs) && orgs.length > 0);
   const org = hasOrg ? orgs[0] : null;
 
   const isEverybodyPage = pathname.startsWith('/everybody') || dashboardTo === '/workspace';
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -47,7 +57,7 @@ function LandingNav({
     : { to: dashboardTo, label: dashboardLabel };
 
   return (
-    <div className="nav-shell">
+    <div className={cn('nav-shell', tone === 'night' && 'is-night', (scrolled || open) && 'is-scrolled')}>
       <header className="container nav">
         <Link to="/" className="logo" aria-label="Testflow home">
           <span className="logo-chip"><Logo size={20} withWordmark={false} /></span>

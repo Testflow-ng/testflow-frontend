@@ -221,6 +221,11 @@ export function initPwa() {
   if (typeof window === 'undefined' || !('serviceWorker' in navigator)) {
     return;
   }
+  // Dev has no built assets to precache, and a worker registered over the Vite server would
+  // keep serving stale modules. Production and previews of the build still register normally.
+  if (import.meta.env.DEV) {
+    return;
+  }
 
   const updateSW = registerSW({
     immediate: true,

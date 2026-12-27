@@ -7,9 +7,9 @@ import { WHATSAPP_CHANNEL_URL } from '../../constants/social.js';
 import { LOGIN_PATH, REGISTER_PATH } from '../../features/auth/paths.js';
 import '../../pages/landing.css';
 
-function LandingFooter() {
+function LandingFooter({ tone = 'light' }) {
   return (
-    <div className="tfl tfl-footer-scope">
+    <div className={`tfl tfl-footer-scope${tone === 'night' ? ' is-night' : ''}`}>
       <footer className="container footer">
         <div className="footer-top">
           <div className="footer-brand">
@@ -56,6 +56,7 @@ function LandingFooter() {
             </div>
           </div>
         </div>
+        <div className="footer-mark" aria-hidden="true">Testflow</div>
         <div className="footer-bar">
           <span>© {new Date().getFullYear()} Testflow. All rights reserved.</span>
           <span className="footer-motto">Small steps. Real confidence.</span>

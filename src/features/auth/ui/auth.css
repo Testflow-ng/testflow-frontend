@@ -1,13 +1,13 @@
 /* Auth screens in the editorial marketing system. Tokens come from pages/landing.css. */
-.tfl .auth-main{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:56px;align-items:center;padding-block:140px 84px;min-height:calc(100svh - 120px)}
-.tfl .auth-card{background:var(--paper);border:1px solid var(--line-strong);border-radius:16px;padding:38px;box-shadow:9px 9px 0 var(--lavender)}
+.tfl .auth-main{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:56px;align-items:center;padding-block:152px 84px;min-height:calc(100svh - 120px)}
+.tfl .auth-card{background:var(--paper);border:1px solid var(--line-strong);border-radius:20px;padding:38px;box-shadow:10px 10px 0 var(--lavender)}
 .tfl .auth-head h1{font-size:clamp(2.2rem,4.6vw,3.2rem);margin-bottom:.75rem}
 .tfl .auth-head .lead{margin:0 0 1.6rem;max-width:none;font-size:.94rem}
 .tfl .auth-form{display:grid;gap:16px}
 .tfl .auth-field{display:grid;gap:6px}
 .tfl .auth-field label{font-family:var(--mono);font-size:.64rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
 .tfl .auth-input-wrap{position:relative}
-.tfl .auth-input{width:100%;height:50px;border-radius:10px;border:1px solid var(--line-strong);background:var(--bg);padding:0 1rem;font:inherit;font-size:.92rem;color:var(--green);transition:border-color .15s,box-shadow .15s}
+.tfl .auth-input{width:100%;height:50px;border-radius:12px;border:1px solid var(--line-strong);background:var(--bg);padding:0 1rem;font:inherit;font-size:.92rem;color:var(--green);transition:border-color .15s,box-shadow .15s}
 .tfl .auth-input::placeholder{color:var(--muted)}
 .tfl .auth-input:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px rgba(74,53,240,.14)}
 .tfl .auth-input[aria-invalid='true']{border-color:#b03a2e}
@@ -20,7 +20,7 @@
 .tfl .auth-alert-danger{background:#fbe9e7;border-color:#efc4be;color:#8c2a1f}
 .tfl .auth-alert-warning{background:#fef3c7;border-color:#f2d68a;color:#7c4700}
 .tfl .auth-alert-success{background:var(--sage);border-color:var(--line);color:var(--green)}
-.tfl .auth-submit{justify-content:center;width:100%;height:50px;margin-top:6px;font-size:.92rem;border-radius:10px}
+.tfl .auth-submit{justify-content:center;width:100%;min-height:52px;margin-top:8px;font-size:.92rem;border-radius:999px}
 .tfl .auth-submit:disabled{opacity:.7;cursor:progress}
 .tfl .auth-row{display:flex;justify-content:flex-end;margin-top:-6px}
 .tfl .auth-link{font-size:.8rem;font-weight:600;color:var(--indigo)}
@@ -30,7 +30,7 @@
 .tfl .auth-foot a:hover{text-decoration:underline}
 .tfl .auth-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 
-.tfl .auth-aside{position:relative;background:var(--green);color:#e4efe8;border:1px solid var(--green);border-radius:16px;padding:44px;min-height:440px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.tfl .auth-aside{position:relative;background:var(--green);color:#e4efe8;border:1px solid var(--green);border-radius:20px;padding:44px;min-height:440px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .tfl .auth-aside .eyebrow{color:var(--lime)}
 .tfl .auth-aside h2{color:#fff;font-size:clamp(2rem,3.4vw,2.9rem);margin-bottom:1.6rem}
 .tfl .auth-aside h2 em{color:var(--lime)}

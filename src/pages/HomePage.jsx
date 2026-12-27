@@ -1,16 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import {
+  ArrowRight,
   ArrowUpRight,
-  BookOpenCheck,
   Building2,
   CalendarDays,
   Check,
-  FlaskConical,
   Flag,
+  FlaskConical,
   GraduationCap,
   Languages,
+  ListChecks,
   Sigma,
   Sprout,
   Timer,
@@ -18,10 +20,27 @@ import {
 } from 'lucide-react';
 import LandingNav from '../components/landing/LandingNav.jsx';
 import LandingFooter from '../components/landing/LandingFooter.jsx';
+import HeroConsole from '../components/landing/home/HeroConsole.jsx';
+import QuizDemo from '../components/landing/home/QuizDemo.jsx';
+import RevealOnScroll from '../components/landing/RevealOnScroll.jsx';
+import { Counter, Magnetic, Parallax, ScrollProgress, SplitHeading, Tilt } from '../components/landing/motion.jsx';
+import { useCountdown, useHeroStage, useSpotlight } from '../components/landing/motionHooks.js';
 import { publicApi } from '../api/public.js';
 import { REGISTER_PATH } from '../features/auth/paths.js';
 import { cn } from '../utils/cn.js';
 import './landing.css';
+import './home.css';
+
+const MARQUEE = [
+  { code: 'MTH101', name: 'Elementary Mathematics' },
+  { code: 'GST101', name: 'Use of English' },
+  { code: 'BIO101', name: 'General Biology' },
+  { code: 'CHM101', name: 'General Chemistry' },
+  { code: 'PHY101', name: 'General Physics' },
+  { code: 'CSC101', name: 'Intro to Computing' },
+  { code: 'ECO101', name: 'Principles of Economics' },
+  { code: 'STA111', name: 'Statistics for Science' },
+];
 
 const CAPABILITIES = [
   'Timed CBT practice',
@@ -30,18 +49,18 @@ const CAPABILITIES = [
   'Works on any phone',
 ];
 
-const SUBJECTS = [
-  { code: 'MTH101', name: 'Elementary Mathematics I', topics: 'Algebra · Calculus · Statistics', Icon: Sigma },
-  { code: 'GST101', name: 'Use of English', topics: 'Grammar · Comprehension · Usage', Icon: Languages },
-  { code: 'BIO101', name: 'General Biology I', topics: 'Cells · Genetics · Ecology', Icon: Sprout },
-  { code: 'CHM101', name: 'General Chemistry I', topics: 'Atoms · Reactions · Equations', Icon: FlaskConical },
+const STEPS = [
+  { Icon: Flag, title: 'Pick a course', text: 'Start from the paper on your timetable.' },
+  { Icon: CalendarDays, title: 'Sit it timed', text: 'The clock runs like the hall.' },
+  { Icon: Timer, title: 'Read the marking', text: 'Every answer explained.' },
+  { Icon: TrendingUp, title: 'Close the gap', text: 'Your readiness moves by course.' },
 ];
 
-const STEPS = [
-  { Icon: Flag, title: 'Pick a course', text: 'Choose the course and paper you are preparing for.' },
-  { Icon: CalendarDays, title: 'Sit a timed paper', text: 'Practise under real CBT conditions with a visible countdown.' },
-  { Icon: Timer, title: 'Review the answers', text: 'Read clear corrections and see where marks were lost.' },
-  { Icon: TrendingUp, title: 'Track the trend', text: 'Follow your scores by subject and decide what to study next.' },
+const COURSES = [
+  { code: 'MTH101', name: 'Elementary Mathematics I', topics: ['Algebra', 'Calculus', 'Statistics'], Icon: Sigma, tone: 'indigo' },
+  { code: 'GST101', name: 'Use of English', topics: ['Grammar', 'Comprehension', 'Usage'], Icon: Languages, tone: 'lime' },
+  { code: 'BIO101', name: 'General Biology I', topics: ['Cells', 'Genetics', 'Ecology'], Icon: Sprout, tone: 'sage' },
+  { code: 'CHM101', name: 'General Chemistry I', topics: ['Atoms', 'Reactions', 'Equations'], Icon: FlaskConical, tone: 'lavender' },
 ];
 
 const FAQS = [
@@ -52,18 +71,33 @@ const FAQS = [
   ['What if I’m starting from scratch?', 'That’s a good place to begin. Start with the basics, use the explanations to close gaps and build up at your own pace. You don’t need to know it all already.'],
 ];
 
-const PLAN_BARS = [['MTH101', 78], ['GST101', 64], ['BIO101', 52]];
+const READINESS_BARS = [
+  ['MTH101', 78],
+  ['GST101', 64],
+  ['BIO101', 52],
+];
 
-const SAMPLE_OPTIONS = [
-  { key: 'A', label: 'Mitochondrion' },
-  { key: 'B', label: 'Ribosome' },
-  { key: 'C', label: 'Lysosome' },
+const MARK_ROWS = [
+  { ok: true, label: 'Question 7', note: '+2', answer: '10' },
+  { ok: true, label: 'Question 8', note: '+2', answer: '6x − 2' },
+  { ok: false, label: 'Question 9', note: '0', answer: 'Answer: +6' },
+];
+
+const NAV_GRID = ['on', 'on', 'on', 'on', 'on', 'on', 'now', '', '', 'flag', '', '', 'on', '', '', '', '', ''];
+
+const PHOTOS = [
+  { src: '/photos/study-notes.webp', alt: 'Open notebooks and revision notes on a desk', time: '21:40', label: 'Night revision', tone: 'ink' },
+  { src: '/photos/student.webp', alt: 'Student holding a folder', time: '06:15', label: 'Before the 8am paper', tone: 'warm' },
+  { src: '/photos/graduate.webp', alt: 'Graduate in cap and gown', time: '11:00', label: 'The walk out', tone: 'lime' },
 ];
 
 function HomePage() {
   const { hash } = useLocation();
-  const [openFaq, setOpenFaq] = useState(() => new Set([0]));
-  const [samplePick, setSamplePick] = useState(null);
+  const [openFaq, setOpenFaq] = useState(0);
+  const heroRef = useRef(null);
+  const stage = useHeroStage(heroRef);
+  const spotlight = useSpotlight();
+  const clock = useCountdown(12 * 60 + 48);
 
   useEffect(() => {
     if (!hash) return;
@@ -76,6 +110,7 @@ function HomePage() {
     staleTime: 5 * 60 * 1000,
     retry: false,
   });
+
   const number = (value) => new Intl.NumberFormat('en-NG').format(Number(value) || 0);
   const stats = publicStats
     ? [
@@ -86,346 +121,443 @@ function HomePage() {
       ]
     : null;
 
-  const toggleFaq = (i) =>
-    setOpenFaq((prev) => {
-      const next = new Set(prev);
-      if (next.has(i)) next.delete(i);
-      else next.add(i);
-      return next;
-    });
-
   return (
     <>
       <div className="tfl tfl-page ed-landing">
-        <LandingNav />
+        <ScrollProgress />
+        <LandingNav tone="night" />
 
         <main>
-          <section className="container ed-hero">
-            <div className="ed-hero-copy">
-              <p className="eyebrow ed-enter" style={{ '--d': '40ms' }}>CBT practice · OAU &amp; beyond</p>
-              <h1 className="ed-enter" style={{ '--d': '110ms' }}>
-                Your next chapter starts <em>here.</em>
+          {/* ------------------------------------------------------------ hero */}
+          <section className="hm-hero" ref={heroRef}>
+            <span className="hm-hero-mark" aria-hidden="true">testflow</span>
+            <span className="hm-hero-glow" aria-hidden="true" />
+
+            <motion.div
+              className="container hm-hero-copy"
+              style={stage ? { opacity: stage.copyOpacity, y: stage.copyY } : undefined}
+            >
+              <p className="hm-eyebrow" style={{ '--d': '30ms' }}>
+                <i aria-hidden="true" /> CBT practice <b>· built for Nigerian universities</b>
+              </p>
+              <h1 style={{ '--d': '90ms' }}>
+                <SplitHeading
+                  delay={0.25}
+                  parts={[{ text: 'Do the exam ' }, { text: 'before', accent: true }, { text: ' the exam.' }]}
+                />
               </h1>
-              <p className="lead ed-enter" style={{ '--d': '190ms' }}>
-                Big goals start with focused steps. Build exam confidence with course practice, timed papers and a clear record
-                of what to improve next.
+              <p className="lead" style={{ '--d': '170ms' }}>
+                Timed papers on your real course content, marked the second you submit, with a readiness
+                score that names what to fix next.
               </p>
-              <div className="btn-row ed-enter" style={{ '--d': '260ms' }}>
+              <div className="hm-actions" style={{ '--d': '240ms' }}>
                 <Link to={REGISTER_PATH} className="btn btn-primary">
-                  Start learning <ArrowUpRight size={15} aria-hidden="true" />
+                  Start practising — free <ArrowUpRight size={15} aria-hidden="true" />
                 </Link>
-                <Link to="/#how-it-works" className="btn btn-ghost">
-                  See how it works
-                </Link>
+                <a href="#try" className="btn btn-ghost">
+                  Sit a demo paper
+                </a>
               </div>
-              <div className="ed-hero-proof ed-enter" style={{ '--d': '330ms' }}>
-                <span><Check size={14} aria-hidden="true" /> Built for university students</span>
-                <span><Check size={14} aria-hidden="true" /> Works on any phone</span>
+              <div className="hm-proof" style={{ '--d': '320ms' }}>
+                <span><Check size={13} aria-hidden="true" /> No card to start</span>
+                <span><Check size={13} aria-hidden="true" /> Works on any phone</span>
+                <span><Check size={13} aria-hidden="true" /> Marked instantly</span>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="ed-board ed-enter-board" aria-hidden="true">
-              <div className="ed-board-top">
-                <span>Study ledger / week 06</span>
-                <span className="ed-board-tag"><i /> Live</span>
-              </div>
-              <div className="ed-board-score">
-                <div>
-                  <p className="ed-board-kicker">Readiness</p>
-                  <p className="ed-board-figure">75<span>%</span></p>
-                  <p className="ed-board-note">Across 4 recent papers</p>
-                </div>
-                <div className="ed-board-ring">
-                  <div><span>75</span><small>%</small></div>
-                </div>
-              </div>
-              <div className="ed-board-rows">
-                {PLAN_BARS.map(([code, pct], i) => (
-                  <div className="ed-board-row" key={code}>
-                    <div><span>{code}</span><i>{pct}%</i></div>
-                    <b><u style={{ width: `${pct}%`, '--d': `${480 + i * 110}ms` }} /></b>
-                  </div>
+            <div className="container hm-stage">
+              <span className="hm-stage-tag is-a" aria-hidden="true">Marked in one tap</span>
+              <span className="hm-stage-tag is-b" aria-hidden="true">40 questions · 45 min</span>
+              <motion.div
+                className="hm-console-scroll"
+                style={stage ? { rotateX: stage.rotateX, scale: stage.scale, y: stage.y } : undefined}
+              >
+                <motion.div
+                  className="hm-console"
+                  initial={{ opacity: 0, y: 28, scale: 0.985 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <HeroConsole />
+                </motion.div>
+              </motion.div>
+            </div>
+          </section>
+
+          {/* ------------------------------------------------------------ cream sheet */}
+          <div className="hm-body">
+            <RevealOnScroll className="container hm-statement">
+              <p className="hm-section-label is-centred">01 <b>The loop</b></p>
+              <h2>
+                Answer it. Get marked. <em>Understand why.</em>
+              </h2>
+              <p>
+                That loop is the whole product. No videos to sit through and no waiting for results — just
+                the next question, marked, with the reason attached.
+              </p>
+            </RevealOnScroll>
+
+            <div className="hm-marquee" aria-hidden="true">
+              <div className="hm-marquee-track">
+                {[...MARQUEE, ...MARQUEE].map(({ code, name }, i) => (
+                  <span key={`${code}-${i}`}>
+                    <b>{code}</b> {name} <i />
+                  </span>
                 ))}
               </div>
-              <div className="ed-board-foot">
-                <div className="ed-board-tile is-lime">
-                  <span>Next paper</span>
-                  <b>MTH101 · 45 min</b>
-                </div>
-                <div className="ed-board-tile is-ink">
-                  <span>Study streak</span>
-                  <b>5 days</b>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section className="ed-stats" aria-label="Testflow in numbers">
-            <div className="container ed-stats-grid">
-              {stats
-                ? stats.map(([value, label]) => (
-                    <div key={label} className="ed-stat">
-                      <b>{value}</b>
-                      <span>{label}</span>
-                    </div>
-                  ))
-                : CAPABILITIES.map((label) => (
-                    <div key={label} className="ed-stat ed-stat-text">
-                      <span>{label}</span>
-                    </div>
-                  ))}
-            </div>
-          </section>
-
-          <section id="approach" className="container section">
-            <div className="split-head">
-              <div>
-                <p className="eyebrow">Less cramming. More growing.</p>
-                <h2>
-                  Built for how you <em>actually study.</em>
-                </h2>
-              </div>
-              <p className="side">
-                Learning is personal. Your prep should be too. Turn the big picture into clear, practical steps you can build on.
-              </p>
             </div>
 
-            <div className="ed-approach-grid">
-              <article className="ed-feature-card is-lavender">
-                <div className="ed-feature-head">
-                  <span className="ed-index">01 / Progress</span>
-                  <h3>A record that gets you.</h3>
-                </div>
-                <p>Every paper adds to a clear readiness figure, with the subjects that need attention named directly.</p>
-                <div className="ed-mini-chart" aria-hidden="true">
-                  <div className="ed-mini-stat">
-                    <small>Latest paper</small>
-                    <b>+18%</b>
-                    <small>Accuracy trend</small>
-                  </div>
-                  <div className="ed-mini-bars">
-                    {[30, 42, 36, 62, 48, 74, 88].map((h, i) => (
-                      <u key={i} style={{ height: `${h}%` }} className={i === 6 ? 'is-accent' : ''} />
+            <section className="hm-figures" aria-label="Testflow in numbers">
+              <div className="container hm-figures-grid">
+                {stats
+                  ? stats.map(([value, label]) => (
+                      <div key={label} className="hm-figure">
+                        <b>{value}</b>
+                        <span>{label}</span>
+                      </div>
+                    ))
+                  : CAPABILITIES.map((label) => (
+                      <div key={label} className="hm-figure">
+                        <span className="hm-figure-note">
+                          <Check size={14} aria-hidden="true" /> {label}
+                        </span>
+                      </div>
                     ))}
-                  </div>
-                </div>
-              </article>
-
-              <article className="ed-feature-card is-sage">
-                <div className="ed-feature-head">
-                  <span className="ed-index">02 / Practice</span>
-                  <h3>Make every answer count.</h3>
-                </div>
-                <p>Focused CBT questions, useful explanations and study materials that help the ideas really stick.</p>
-                <div className="ed-sample-question">
-                  <div className="ed-sample-meta">
-                    <BookOpenCheck size={14} aria-hidden="true" /> Sample question · Cell structure
-                  </div>
-                  <p id="sample-question">Which organelle is responsible for protein synthesis?</p>
-                  <ul aria-labelledby="sample-question">
-                    {SAMPLE_OPTIONS.map((option) => {
-                      const picked = samplePick === option.key;
-                      const correct = option.key === 'B';
-                      return (
-                        <li key={option.key}>
-                          <button
-                            type="button"
-                            className={cn(
-                              'ed-sample-option',
-                              samplePick && correct && 'is-correct',
-                              picked && !correct && 'is-wrong',
-                            )}
-                            aria-pressed={picked}
-                            onClick={() => setSamplePick(option.key)}
-                          >
-                            <span>{option.key}</span>
-                            {option.label}
-                            {samplePick && correct ? <Check size={14} aria-hidden="true" /> : null}
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                  <p className={cn('ed-sample-feedback', samplePick && (samplePick === 'B' ? 'is-good' : 'is-bad'))}>
-                    {!samplePick
-                      ? 'Pick an answer to try the feedback.'
-                      : samplePick === 'B'
-                        ? 'Correct. Ribosomes assemble amino acids into proteins.'
-                        : 'Not quite. The ribosome is the protein factory — try again.'}
-                  </p>
-                </div>
-              </article>
-            </div>
-          </section>
-
-          <section id="paths" className="container section">
-            <div className="split-head">
-              <div>
-                <p className="eyebrow">One platform. Two ways in.</p>
-                <h2>
-                  Built for independent study <em>and</em> whole institutions.
-                </h2>
               </div>
-              <p className="side">
-                Start with a personal Testflow account, or run exams for your own students on a branded portal. Both use the same
-                reliable exam engine.
-              </p>
-            </div>
-            <div className="ed-paths">
-              <article className="ed-path-card">
-                <span className="ed-path-tag"><GraduationCap size={14} aria-hidden="true" /> For students</span>
-                <h3>Study on your own terms.</h3>
-                <p>Create an account, practise your courses at your own pace, sit timed papers and see exactly where to improve.</p>
-                <ul>
-                  <li><Check size={15} aria-hidden="true" /> Course-by-course practice</li>
-                  <li><Check size={15} aria-hidden="true" /> Timed CBT with instant results</li>
-                  <li><Check size={15} aria-hidden="true" /> Progress, history and review</li>
-                  <li><Check size={15} aria-hidden="true" /> Works on any phone</li>
-                </ul>
-                <Link to={REGISTER_PATH} className="btn btn-ghost">
-                  Start as a student <ArrowUpRight size={15} aria-hidden="true" />
-                </Link>
-              </article>
-              <article className="ed-path-card is-ink">
-                <span className="ed-path-tag"><Building2 size={14} aria-hidden="true" /> For schools &amp; tutorial centres</span>
-                <h3>Run your own branded CBT.</h3>
-                <p>Testflow for Everyone gives your institution a branded exam portal with student management, Live CBT and optional paid exams.</p>
-                <ul>
-                  <li><Check size={15} aria-hidden="true" /> Your name, logo and web address</li>
-                  <li><Check size={15} aria-hidden="true" /> Anytime and Live CBT exams</li>
-                  <li><Check size={15} aria-hidden="true" /> Question banks, results and CSV exports</li>
-                  <li><Check size={15} aria-hidden="true" /> Plans for schools, centres and educators</li>
-                </ul>
-                <Link to="/everybody" className="btn btn-lime">
-                  Explore Testflow for Everyone <ArrowUpRight size={15} aria-hidden="true" />
-                </Link>
-              </article>
-            </div>
-          </section>
+            </section>
 
-          <section id="subjects" className="ed-subjects">
-            <div className="container">
-              <div className="split-head ed-split-light">
-                <div>
-                  <p className="eyebrow lime">Your courses. Your starting point.</p>
-                  <h2>Practise what’s on your course list.</h2>
-                </div>
-                <p className="side">
-                  Build a stronger foundation, one topic at a time. Choose a course and find your next step.
-                </p>
-              </div>
-              <div className="ed-subject-grid">
-                {SUBJECTS.map(({ code, name, topics, Icon }, index) => (
-                  <Link key={code} to={REGISTER_PATH} className="ed-subject">
-                    <div className="ed-subject-top">
-                      <span className="ed-subject-code">{code}</span>
-                      <Icon size={20} aria-hidden="true" />
-                    </div>
-                    <h3>{name}</h3>
-                    <small>{topics}</small>
-                    <span className="ed-subject-arrow">
-                      0{index + 1} <ArrowUpRight size={14} aria-hidden="true" />
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          <section id="how-it-works" className="container section">
-            <div className="how-head">
-              <div>
-                <p className="eyebrow">A little progress goes a long way</p>
-                <h2>
-                  From “where do I start?” to <em>“I’ve got this.”</em>
-                </h2>
-              </div>
-              <Link to={REGISTER_PATH} className="btn btn-ghost">
-                Find your first step
-              </Link>
-            </div>
-            <ol className="ed-steps">
+            <ol id="how-it-works" className="container hm-steps">
               {STEPS.map(({ Icon, title, text }, i) => (
-                <li key={title}>
-                  <div className="ed-step-top">
-                    <span className="n">{String(i + 1).padStart(2, '0')}</span>
-                    <Icon size={18} aria-hidden="true" />
-                  </div>
+                <RevealOnScroll as="li" key={title} className="hm-step" delay={i * 60}>
+                  <span className="hm-step-n">0{i + 1}</span>
+                  <span className="hm-step-ic"><Icon size={16} aria-hidden="true" /></span>
                   <h3>{title}</h3>
                   <p>{text}</p>
-                </li>
+                </RevealOnScroll>
               ))}
             </ol>
 
-            <figure className="ed-testimonial">
-              <img
-                src="/photos/student.webp"
-                alt="Smiling student holding a blue folder"
-                width="357"
-                height="410"
-                loading="lazy"
-              />
-              <figcaption>
-                <p className="eyebrow">Confidence, one session at a time</p>
-                <blockquote>
-                  “I used to revise everything and hope for the best. Now I know what to focus on. By exam week, I feel{' '}
-                  <em>prepared, not panicked.</em>”
-                </blockquote>
-                <p className="who">A student’s next chapter</p>
-                <small>Illustrative student story (send your story to us to be the first)</small>
-              </figcaption>
-            </figure>
-          </section>
+            {/* ---------------------------------------------------------- inside a paper */}
+            <section id="approach" className="hm-panel-wrap">
+              <div className="container">
+                <RevealOnScroll className="hm-panel" onPointerMove={spotlight.onPointerMove}>
+                  <motion.span className="hm-panel-spot" style={{ background: spotlight.background }} aria-hidden="true" />
+                  <span className="hm-panel-glow is-one" aria-hidden="true" />
+                  <span className="hm-panel-glow is-two" aria-hidden="true" />
+                  <header className="hm-panel-head">
+                    <div>
+                      <p className="hm-section-label is-night">02 <b>Inside a paper</b></p>
+                      <h2>
+                        The interface is the rehearsal. <em>Not a film of one.</em>
+                      </h2>
+                    </div>
+                    <p className="side">
+                      Everything you meet in practice is what you meet in the hall: the clock, the question
+                      map, the marking, the explanation.
+                    </p>
+                  </header>
 
-          <section id="faq" className="ed-faq">
-            <div className="container ed-faq-grid">
-              <div>
-                <p className="eyebrow">A little clarity before you begin</p>
-                <h2>
-                  Good questions. <em>Clear answers.</em>
-                </h2>
-                <p className="side">Getting started shouldn’t feel like another test. Here’s what you need to know.</p>
-                <a className="ed-inline-link" href="mailto:hello@testflow.com.ng">
-                  Still have a question? Get in touch <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
+                  <div className="hm-panel-grid">
+                    <article className="hm-cell is-wide is-lavender">
+                      <span className="hm-tag"><ListChecks size={13} aria-hidden="true" /> Marking</span>
+                      <h3>Marked the second you submit.</h3>
+                      <p>Every question scored, right or wrong, with the reason written out.</p>
+                      <div className="hm-markstrip">
+                        {MARK_ROWS.map((row) => (
+                          <div key={row.label} className="hm-markrow">
+                            <span className={row.ok ? 'ok' : 'no'} aria-hidden="true">
+                              {row.ok ? <Check size={11} /> : <span style={{ fontSize: 10 }}>×</span>}
+                            </span>
+                            <b>{row.label}</b>
+                            <span className="hm-markrow-answer">{row.answer}</span>
+                            <span className="hm-markrow-note">{row.note}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </article>
+
+                    <article className="hm-cell is-wide is-readiness">
+                      <span className="hm-tag"><TrendingUp size={13} aria-hidden="true" /> Readiness</span>
+                      <h3>A score you can act on.</h3>
+                      <p>Built from recent papers and broken down by course, so the next session has a target.</p>
+                      <div className="hm-readiness">
+                        <div className="hm-ring">
+                          <div>
+                            <Counter value={75} suffix="%" />
+                            <small>Readiness</small>
+                          </div>
+                        </div>
+                        <div className="hm-bars">
+                          {READINESS_BARS.map(([code, pct], i) => (
+                            <div key={code} className="hm-bar">
+                              <div><span>{code}</span><span>{pct}%</span></div>
+                              <b>
+                                <u style={{ '--w': `${pct}%`, '--d': `${i * 110}ms` }} />
+                              </b>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </article>
+
+                    <article className="hm-cell is-timer">
+                      <span className="hm-tag"><Timer size={13} aria-hidden="true" /> Timing</span>
+                      <h3>The clock is the exam’s.</h3>
+                      <p>Server-owned, unpausable.</p>
+                      <div className="hm-timerface" aria-hidden="true">
+                        <b>{clock}</b>
+                        <span>Time remaining</span>
+                      </div>
+                    </article>
+
+                    <article className="hm-cell is-nav">
+                      <span className="hm-tag"><Flag size={13} aria-hidden="true" /> Navigator</span>
+                      <h3>Jump, flag, come back.</h3>
+                      <p>Answer, flag the hard ones, return with time left.</p>
+                      <div className="hm-navgrid" aria-hidden="true">
+                        {NAV_GRID.map((state, i) => (
+                          <i key={i} className={state ? `is-${state}` : ''} />
+                        ))}
+                      </div>
+                    </article>
+
+                    <article className="hm-cell is-streak">
+                      <span className="hm-tag"><CalendarDays size={13} aria-hidden="true" /> Consistency</span>
+                      <h3>Streaks that mean something.</h3>
+                      <p>Small sessions, honestly counted.</p>
+                      <div>
+                        <div className="hm-streak" aria-hidden="true">
+                          {[1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 'today'].map((v, i) => (
+                            <i key={i} className={v === 'today' ? 'today' : v ? 'on' : ''} />
+                          ))}
+                        </div>
+                        <div className="hm-streak-key">
+                          <span>21-day view</span>
+                          <span>18 active</span>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                </RevealOnScroll>
               </div>
-              <div className="accordion">
-                {FAQS.map(([q, a], i) => (
-                  <details
-                    key={q}
-                    open={openFaq.has(i)}
-                    onToggle={(e) => {
-                      if (e.currentTarget.open !== openFaq.has(i)) toggleFaq(i);
-                    }}
-                  >
-                    <summary>{q}</summary>
-                    <p>{a}</p>
-                  </details>
+            </section>
+
+            {/* ---------------------------------------------------------- try it */}
+            <section id="try" className="hm-try">
+              <span className="hm-try-glow" aria-hidden="true" />
+              <div className="container hm-try-grid">
+                <RevealOnScroll className="hm-try-copy">
+                  <p className="hm-section-label">03 <b>Try it now</b></p>
+                  <h2>
+                    Three questions. <em>No account.</em>
+                  </h2>
+                  <p>
+                    This is the loop, exactly as it works inside the product — a timer, one tap to answer,
+                    instant marking and the explanation underneath.
+                  </p>
+                  <ul className="hm-try-list">
+                    <li><Check size={16} aria-hidden="true" /> Real paper questions, marked on the spot</li>
+                    <li><Check size={15} aria-hidden="true" /> An explanation for every answer, right or wrong</li>
+                    <li><Check size={15} aria-hidden="true" /> A score at the end that tells you what to revisit</li>
+                  </ul>
+                  <p className="hm-try-note">Sample questions · nothing is stored until you have an account</p>
+                </RevealOnScroll>
+
+                <RevealOnScroll delay={110}>
+                  <QuizDemo />
+                </RevealOnScroll>
+              </div>
+            </section>
+
+            {/* ---------------------------------------------------------- courses */}
+            <section id="subjects" className="hm-courses">
+              <div className="container">
+                <RevealOnScroll className="hm-courses-head">
+                  <div>
+                    <p className="hm-section-label">04 <b>Your courses</b></p>
+                    <h2>
+                      Practise what’s on <em>your</em> list.
+                    </h2>
+                  </div>
+                  <p className="side">
+                    Build a stronger foundation, one topic at a time. Choose a course and find your next step.
+                  </p>
+                </RevealOnScroll>
+
+                <div className="hm-course-grid">
+                  {COURSES.map(({ code, name, topics, Icon, tone }, i) => (
+                    <RevealOnScroll key={code} delay={i * 70}>
+                      <Tilt className="hm-course-tilt">
+                      <Link to={REGISTER_PATH} className={cn('hm-course', `tone-${tone}`)}>
+                        <div className="hm-course-top">
+                          <span className="hm-course-code">{code}</span>
+                          <span className="hm-course-icon"><Icon size={19} aria-hidden="true" /></span>
+                        </div>
+                        <h3>{name}</h3>
+                        <div className="hm-course-topics">
+                          {topics.map((topic) => <span key={topic}>{topic}</span>)}
+                        </div>
+                        <span className="hm-course-go">
+                          Start this course <ArrowUpRight size={13} aria-hidden="true" />
+                        </span>
+                      </Link>
+                      </Tilt>
+                    </RevealOnScroll>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* ---------------------------------------------------------- photo band */}
+            <section className="hm-photos">
+              <div className="container hm-photos-head">
+                <p className="hm-section-label">05 <b>The hours nobody sees</b></p>
+                <h2>
+                  Practice looks <em>like this.</em>
+                </h2>
+              </div>
+              <div className="hm-photo-row">
+                {PHOTOS.map(({ src, alt, time, label, tone }, i) => (
+                  <Parallax key={src} distance={i === 1 ? 60 : 34} className="hm-photo-parallax">
+                    <figure className={cn('hm-photo', `tone-${tone}`)} style={{ '--d': `${i * 90}ms` }}>
+                      <img src={src} alt={alt} loading="lazy" />
+                      <figcaption>
+                        <b>{time}</b>
+                        <span>{label}</span>
+                      </figcaption>
+                    </figure>
+                  </Parallax>
                 ))}
               </div>
-            </div>
-          </section>
+            </section>
 
-          <section className="container ed-cta-wrap">
-            <div className="ed-cta">
-              <div>
-                <p className="eyebrow lime">You don’t have to do it all today</p>
+            {/* ---------------------------------------------------------- paths */}
+            <section id="paths" className="container hm-paths-wrap">
+              <RevealOnScroll className="hm-paths-head">
+                <p className="hm-section-label">06 <b>Two ways in</b></p>
                 <h2>
-                  Your next chapter starts with <em>one small step.</em>
+                  Built for independent study <em>and</em> whole institutions.
                 </h2>
-                <p>A clear plan. A little practice. A more confident you.</p>
+              </RevealOnScroll>
+
+              <div className="hm-paths">
+                <RevealOnScroll className="hm-path">
+                  <span className="hm-path-tag"><GraduationCap size={13} aria-hidden="true" /> For students</span>
+                  <h3>Study on your own terms.</h3>
+                  <p>Create an account, practise your courses at your own pace, sit timed papers and see exactly where to improve.</p>
+                  <ul>
+                    <li><Check size={15} aria-hidden="true" /> Course-by-course practice</li>
+                    <li><Check size={15} aria-hidden="true" /> Timed CBT with instant results</li>
+                    <li><Check size={15} aria-hidden="true" /> Progress, history and review</li>
+                  </ul>
+                  <Link to={REGISTER_PATH} className="btn btn-ghost">
+                    Start as a student <ArrowUpRight size={15} aria-hidden="true" />
+                  </Link>
+                </RevealOnScroll>
+
+                <RevealOnScroll className="hm-path is-ink" delay={100}>
+                  <span className="hm-path-figure" aria-hidden="true" />
+                  <span className="hm-path-tag"><Building2 size={13} aria-hidden="true" /> For schools &amp; centres</span>
+                  <h3>Run your own branded CBT.</h3>
+                  <p>Your own exam portal with student management, Live CBT and optional paid exams — on your name, your logo and your address.</p>
+                  <ul>
+                    <li><Check size={15} aria-hidden="true" /> Anytime and Live CBT exams</li>
+                    <li><Check size={15} aria-hidden="true" /> Question banks, results and CSV exports</li>
+                    <li><Check size={15} aria-hidden="true" /> Plans for schools, centres and educators</li>
+                  </ul>
+                  <Link to="/everybody" className="btn btn-lime">
+                    Explore Testflow for Everyone <ArrowUpRight size={15} aria-hidden="true" />
+                  </Link>
+                </RevealOnScroll>
               </div>
-              <div className="ed-cta-action">
-                <Link to={REGISTER_PATH} className="btn btn-lime">
-                  Get started with Testflow <ArrowUpRight size={15} aria-hidden="true" />
-                </Link>
-                <small>Find your pace. Start where you are.</small>
+            </section>
+
+            {/* ---------------------------------------------------------- quote */}
+            <section className="container hm-quote-wrap">
+              <RevealOnScroll className="hm-quote">
+                <div className="hm-quote-media">
+                  <img src="/photos/hero-student.webp" alt="Student studying with a laptop" loading="lazy" />
+                </div>
+                <div className="hm-quote-body">
+                  <p className="hm-section-label">Why we built it</p>
+                  <blockquote>
+                    “I used to revise everything and hope for the best. Now I know what to focus on. By exam
+                    week, I feel <em>prepared, not panicked.</em>”
+                  </blockquote>
+                  <p className="hm-quote-who"><i aria-hidden="true" /> A student’s next chapter</p>
+                  <small>Illustrative student story — send yours and be the first real one on this page.</small>
+                </div>
+              </RevealOnScroll>
+            </section>
+
+            {/* ---------------------------------------------------------- faq */}
+            <section id="faq" className="hm-faq-wrap">
+              <div className="container hm-faq">
+                <RevealOnScroll className="hm-faq-side">
+                  <p className="hm-section-label">07 <b>Questions</b></p>
+                  <h2>
+                    Good questions. <em>Clear answers.</em>
+                  </h2>
+                  <p>Getting started shouldn’t feel like another test. Here’s what you need to know.</p>
+                  <a className="hm-faq-link" href="mailto:hello@testflow.com.ng">
+                    Still have a question? Get in touch <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                </RevealOnScroll>
+
+                <RevealOnScroll className="hm-qa" delay={90}>
+                  {FAQS.map(([q, a], i) => {
+                    const open = openFaq === i;
+                    return (
+                      <div key={q} className={cn('hm-qa-item', open && 'is-open')}>
+                        <h3>
+                          <button
+                            type="button"
+                            className="hm-qa-btn"
+                            aria-expanded={open}
+                            aria-controls={`faq-panel-${i}`}
+                            id={`faq-button-${i}`}
+                            onClick={() => setOpenFaq(open ? -1 : i)}
+                          >
+                            <span className="hm-qa-n">0{i + 1}</span>
+                            <span className="hm-qa-q">{q}</span>
+                            <i aria-hidden="true" />
+                          </button>
+                        </h3>
+                        <div className="hm-qa-panel" id={`faq-panel-${i}`} role="region" aria-labelledby={`faq-button-${i}`}>
+                          <div><p>{a}</p></div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </RevealOnScroll>
               </div>
-            </div>
-          </section>
+            </section>
+
+            {/* ---------------------------------------------------------- cta */}
+            <section className="container hm-cta-wrap">
+              <RevealOnScroll className="hm-cta">
+                <span className="hm-cta-glow" aria-hidden="true" />
+                <div>
+                  <p className="eyebrow">You don’t have to do it all today</p>
+                  <h2>
+                    Your next chapter starts with <em>one small step.</em>
+                  </h2>
+                  <p>A clear plan. A little practice. A more confident you.</p>
+                </div>
+                <div className="hm-cta-action">
+                  <Magnetic strength={10}>
+                    <Link to={REGISTER_PATH} className="btn btn-lime">
+                      Get started with Testflow <ArrowRight size={15} aria-hidden="true" />
+                    </Link>
+                  </Magnetic>
+                  <small>Free to start · find your pace</small>
+                </div>
+              </RevealOnScroll>
+            </section>
+          </div>
         </main>
       </div>
-      <LandingFooter />
+      <LandingFooter tone="night" />
     </>
   );
 }

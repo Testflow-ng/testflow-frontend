@@ -81,6 +81,57 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      /*
+        Preview hygiene. A built preview of this app on a sandbox host leaves a service worker
+        behind; it then serves that old bundle into every later design preview on the same
+        origin. On a dev/preview host only, drop the worker and its caches once, then reload.
+        Never runs on testflow.com.ng or a customer's domain.
+      */
+      (function () {
+        try {
+          var host = location.hostname;
+          var isPreview = host === 'localhost' || host === '127.0.0.1' || host.slice(-8) === '.e2b.app';
+          if (!isPreview || !('serviceWorker' in navigator)) return;
+          var KEY = 'tf_preview_sw_wiped';
+          if (sessionStorage.getItem(KEY)) return;
+          sessionStorage.setItem(KEY, '1');
+          var controlled = !!navigator.serviceWorker.controller;
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            if (!regs.length) return;
+            return Promise.all(regs.map(function (reg) { return reg.unregister(); }))
+              .then(function () {
+                if (!window.caches) return null;
+                return caches.keys().then(function (keys) {
+                  return Promise.all(keys.map(function (key) { return caches.delete(key); }));
+                });
+              })
+              // Only reload when a worker was serving this page; otherwise nothing stale to drop.
+              .then(function () { if (controlled) location.reload(); });
+          });
+        } catch (error) {}
+      })();
+    </script>
+    <script>
+      /*
+        Preview only: the Vite dev server can answer the first module request with a 504 while it
+        re-bundles dependencies, which leaves a blank page. Say so instead of showing nothing.
+      */
+      (function () {
+        var host = location.hostname;
+        if (!(host === 'localhost' || host === '127.0.0.1' || host.slice(-8) === '.e2b.app')) return;
+        setTimeout(function () {
+          var root = document.getElementById('root');
+          if (root && root.childElementCount === 0) {
+            root.innerHTML =
+              '<div style="padding:48px 24px;font:15px/1.6 system-ui,sans-serif;color:#1b4332">' +
+              '<strong>Still bundling.</strong><br>The dev server is rebuilding its dependencies. ' +
+              'Give it a few seconds, then <a href="#" onclick="location.reload();return false" ' +
+              'style="color:#4a35f0">reload</a>.</div>';
+          }
+        }, 7000);
+      })();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

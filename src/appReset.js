@@ -6,7 +6,13 @@
  * Note: httpOnly auth cookies cannot be read or cleared from JavaScript, only the server can
  * clear those. Cookies visible to JS (e.g. tf_csrf) are cleared here.
  */
-const RESET_VERSION = '2026-10-14-light-reset-1';
+const RESET_VERSION = '2026-12-27-preview-reset-3';
+
+/** Never wipe a dev server or a sandbox preview: there is no stale production cache to clear there. */
+const isLocalHost = () => {
+  const host = location.hostname;
+  return host === 'localhost' || host === '127.0.0.1' || host.endsWith('.localhost') || host.endsWith('.e2b.app');
+};
 const KEY = 'tf_reset_version';
 
 const clearCookies = () => {
@@ -23,6 +29,7 @@ const clearCookies = () => {
 };
 
 export async function runAppReset() {
+  if (isLocalHost()) return false;
   let done;
   try {
     done = localStorage.getItem(KEY) === RESET_VERSION;
