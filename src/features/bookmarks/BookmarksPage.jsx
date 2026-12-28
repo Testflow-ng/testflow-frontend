@@ -15,6 +15,7 @@ import { sheetClasses } from '../../components/ui/surfaces.js';
 import { PageHeader, Screen } from '../../components/layout/Screen.jsx';
 import MathText from '../../components/MathText.jsx';
 import OptionRow from '../../components/exam/OptionRow.jsx';
+import PassageBlock from '../../components/exam/PassageBlock.jsx';
 import ShareDialog from '../../components/share/ShareDialog.jsx';
 import { useBookmarks, useToggleBookmark } from './useBookmarks.js';
 import { questionShareCaption, questionShareUrl } from '../public-questions/shareUrl.js';
@@ -131,6 +132,7 @@ function BookmarksPage() {
                   </div>
                 </div>
 
+                <div className="mt-3"><PassageBlock passageText={question?.passageText} passageImageUrl={question?.passageImageUrl} stemImageUrl={question?.stemImageUrl} /></div>
                 <MathText className="mt-3 block text-[15px] font-medium leading-relaxed text-foreground-strong">
                   {question?.stem ?? 'This question is no longer available.'}
                 </MathText>
@@ -142,6 +144,7 @@ function BookmarksPage() {
                         key={index}
                         label={letter(index)}
                         name={`saved-${item.id}`}
+                        image={question.optionImageUrls?.[index]}
                         disabled
                         state={index === question.correctOption ? 'answer' : 'idle'}
                       >
@@ -151,10 +154,11 @@ function BookmarksPage() {
                   </div>
                 ) : null}
 
-                {question?.explanation && (
+                {(question?.explanation || question?.explanationImageUrl) && (
                   <Alert variant="info" className="mt-3 text-[13px] leading-relaxed">
                     <span className="font-bold text-foreground-strong">Explanation. </span>
-                    <MathText className="inline">{question.explanation}</MathText>
+                    {question.explanation && <MathText className="inline">{question.explanation}</MathText>}
+                    {question.explanationImageUrl && <img src={question.explanationImageUrl} alt="Picture for the explanation" loading="lazy" className="mt-2 h-auto max-h-72 w-auto max-w-full rounded-lg object-contain" />}
                   </Alert>
                 )}
               </li>

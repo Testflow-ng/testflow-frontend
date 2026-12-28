@@ -22,6 +22,7 @@ import ReportQuestionDialog from './ReportQuestionDialog.jsx';
 import { useBookmarkedIds, useToggleBookmark } from '../bookmarks/useBookmarks.js';
 import StatCard from '../../components/data/StatCard.jsx';
 import OptionRow from '../../components/exam/OptionRow.jsx';
+import PassageBlock from '../../components/exam/PassageBlock.jsx';
 import Mascot from '../../components/brand/Mascot.jsx';
 import Confetti from '../../components/brand/Confetti.jsx';
 import { moodForScore } from '../../components/brand/mascotMood.js';
@@ -459,6 +460,7 @@ function CorrectionItem({ question, defaultOpen, bookmarked = false, onBookmark,
 
       {expanded && (
         <div className="flex flex-col gap-2 p-4">
+          <PassageBlock passageText={question.passageText} passageImageUrl={question.passageImageUrl} stemImageUrl={question.stemImageUrl} />
           {question.options.map((option, index) => {
             const isCorrect = index === question.correctOption;
             const isChosen = index === question.selectedOption;
@@ -474,6 +476,7 @@ function CorrectionItem({ question, defaultOpen, bookmarked = false, onBookmark,
                 key={index}
                 label={letter(index)}
                 name={`correction-${question.index}`}
+                image={question.optionImageUrls?.[index]}
                 state={state}
                 disabled
               >
@@ -482,10 +485,11 @@ function CorrectionItem({ question, defaultOpen, bookmarked = false, onBookmark,
             );
           })}
 
-          {question.explanation && (
+          {(question.explanation || question.explanationImageUrl) && (
             <Alert variant="info" className="mt-1 text-[13px] leading-relaxed">
               <span className="font-bold text-foreground-strong">Explanation. </span>
-              <MathText className="inline">{question.explanation}</MathText>
+              {question.explanation && <MathText className="inline">{question.explanation}</MathText>}
+              {question.explanationImageUrl && <img src={question.explanationImageUrl} alt="Picture for the explanation" loading="lazy" className="mt-2 h-auto max-h-72 w-auto max-w-full rounded-lg object-contain" />}
             </Alert>
           )}
 

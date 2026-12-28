@@ -1,6 +1,7 @@
 import { AlertTriangle, Bookmark, Flag } from 'lucide-react';
 import IconButton from '../ui/IconButton.jsx';
 import MathText from '../MathText.jsx';
+import PassageBlock from './PassageBlock.jsx';
 import { cn } from '../../utils/cn.js';
 
 /**
@@ -27,6 +28,9 @@ function QuestionCard({
   onBookmark,
   onReport,
   topic,
+  stemImageUrl,
+  passageText,
+  passageImageUrl,
   children,
   className,
 }) {
@@ -90,6 +94,7 @@ function QuestionCard({
           </div>
         )}
       </header>
+      <PassageBlock passageText={passageText} passageImageUrl={passageImageUrl} stemImageUrl={stemImageUrl} />
       <div className="text-[1.0625rem] leading-relaxed text-foreground-strong sm:text-lg">
         <MathText>{stem}</MathText>
       </div>

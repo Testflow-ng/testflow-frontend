@@ -258,8 +258,7 @@ function TenantExamPage() {
         </Banner>
       )}
       {info && <Banner variant="danger" className="mb-4">{info}</Banner>}
-      <QuestionCard number={current + 1} total={attempt.totalQuestions} stem={q.stem}>
-        {q.stemImageUrl && <img src={q.stemImageUrl} alt="Picture for this question" className="h-auto max-h-72 w-auto max-w-full rounded-xl object-contain" />}
+      <QuestionCard number={current + 1} total={attempt.totalQuestions} stem={q.stem} stemImageUrl={q.stemImageUrl} passageText={q.passageText} passageImageUrl={q.passageImageUrl}>
         {q.options.map((o, j) => (
           <OptionRow key={j} name={`q${q.id}`} label={LETTERS[j]} image={q.optionImages?.[j]} state={answers[q.id] === j ? 'selected' : 'idle'} onSelect={() => choose(q.id, j)}>{o}</OptionRow>
         ))}

@@ -16,6 +16,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Card, Button } from '../../../components/ui/index.js';
 import PageLoader from '../../../components/PageLoader.jsx';
 import MathText from '../../../components/MathText.jsx';
+import PassageBlock from '../../../components/exam/PassageBlock.jsx';
 import Confetti from '../../../components/brand/Confetti.jsx';
 import NotFoundTv from '../../../components/brand/NotFoundTv.jsx';
 import { cn } from '../../../utils/cn.js';
@@ -106,6 +107,7 @@ function PublicQuestionPage() {
         </div>
 
         <div className="relative">
+            <PassageBlock passageText={question.passageText} passageImageUrl={question.passageImageUrl} stemImageUrl={question.stemImageUrl} />
             <MathText className="text-lg md:text-xl font-bold leading-relaxed text-foreground-strong mb-8">
                 {question.stem}
             </MathText>
@@ -137,12 +139,15 @@ function PublicQuestionPage() {
                             )}>
                                 {letter(index)}
                             </span>
+                            <span className="flex-1">
                             <MathText className={cn(
-                                "flex-1 text-sm font-bold leading-relaxed",
+                                "text-sm font-bold leading-relaxed",
                                 isSelected ? "text-foreground-strong" : "text-muted hover:text-foreground-strong"
                             )}>
                                 {option}
                             </MathText>
+                            {question.optionImageUrls?.[index] && <img src={question.optionImageUrls[index]} alt={`Option ${letter(index)}`} loading="lazy" className="mt-2 h-auto max-h-48 w-auto max-w-full rounded-lg object-contain" />}
+                            </span>
                             <AnimatePresence>
                                 {isCorrect && (
                                     <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="text-success shrink-0">
