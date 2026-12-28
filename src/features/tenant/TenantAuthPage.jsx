@@ -11,9 +11,11 @@ const ERRORS = {
   ACCOUNT_SUSPENDED: 'Your access to this organisation has been suspended. Contact them for help.',
   cancelled: 'You cancelled the Testflow login.',
   EMAIL_TAKEN: 'An account with this email already exists. Sign in instead.',
+  INVITE_REQUIRED: 'This organisation adds its own students. Ask them to add your email address, then sign in.',
+  MEMBERSHIP_REMOVED: 'Your access to this organisation has been removed. Contact them for help.',
 };
 
-/** The organisation's own sign-in and sign-up page. Anyone can join; the organisation can suspend a student later. */
+/** The organisation's own sign-in and sign-up page. Joining follows the organisation's join policy: invite-only by default, open only if they turned it on. */
 function TenantAuthPage({ mode = 'login' }) {
   const { brand, user, login, register, hostname } = useTenant();
   const [params] = useSearchParams();
@@ -54,7 +56,7 @@ function TenantAuthPage({ mode = 'login' }) {
         <div className="mx-auto w-full max-w-[26rem]">
           <TenantBrand className="mb-8 lg:hidden" />
           <h1 className="font-heading text-3xl font-extrabold tracking-tight text-foreground-strong">{signup ? 'Create your account' : 'Sign in'}</h1>
-          <p className="mt-1.5 text-sm text-muted">{signup ? `Join ${brand.name} to take their exams.` : `Continue to ${brand.name}.`}</p>
+          <p className="mt-1.5 text-sm text-muted">{signup ? `Join ${brand.name} to take their exams. If they added your email, use that same address.` : `Continue to ${brand.name}.`}</p>
 
           <div className="mt-8 flex flex-col gap-4">
             {params.get('error') && <Banner variant="danger">{ERRORS[params.get('error')] || 'Google sign-in did not finish. Try again.'}</Banner>}

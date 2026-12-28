@@ -26,7 +26,7 @@ function Guard({ children }) {
   return status === 'signed-in' ? children : <Navigate to="/signin" replace />;
 }
 
-/** The whole app when it is opened on an organisation's address: its own sign-in, sign-up and student site. Anyone can sign up; the organisation can suspend a student. */
+/** The whole app when it is opened on an organisation's address: its own sign-in, sign-up and student site. Sign-up follows the organisation's join policy (invite-only by default). */
 function TenantApp({ hostname }) {
   const router = useMemo(() => createBrowserRouter([
     { path: '/', element: <Gate />, errorElement: <TenantCrash /> },

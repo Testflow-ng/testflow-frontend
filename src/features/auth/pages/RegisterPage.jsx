@@ -70,7 +70,8 @@ function RegisterPage({ product = 'student' }) {
       }
       // Carry the page that sent the visitor here (for example an invite link)
       // through registration. Ads and organisation signups keep their own landing.
-      const target = !isAds && !isEverybody ? postAuthDestination(location, cfg.afterRegister) : cfg.afterRegister;
+      const carried = !isAds && !isEverybody ? postAuthDestination(location, '') : '';
+      const target = !isAds && !isEverybody ? (carried || '/setup') : cfg.afterRegister;
       navigate(target, { replace: true });
     } catch (error) {
       if (error.code === 'EMAIL_TAKEN') {

@@ -104,6 +104,13 @@ function DashboardPage() {
         </div>
       </header>
 
+      {!user?.level && (
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-4">
+          <p className="text-sm text-foreground"><span className="font-semibold text-foreground-strong">Set up your courses.</span> Add your level and department so the right courses show first.</p>
+          <Link to="/setup" className={buttonClasses({ size: 'sm' })}>Set up</Link>
+        </div>
+      )}
+
       {readiness.hasData ? (
         <ReadinessSheet
           readiness={readiness}
@@ -219,7 +226,6 @@ function DashboardPage() {
         <div className={sheetClasses()}>
           <MoreRow to="/progress" label="Progress" note="Scores by subject" />
           <MoreRow to="/achievements" label="Achievements" note="Badges you've earned" />
-          <MoreRow to="/ai-study" label="AI study tools" note="Not ready yet" muted />
         </div>
       </Section>
     </Screen>

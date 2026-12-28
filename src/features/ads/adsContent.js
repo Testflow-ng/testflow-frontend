@@ -35,7 +35,7 @@ export const ADS_BENEFITS = [
   },
   {
     title: 'Numbers you can act on',
-    text: 'Per-campaign analytics: impressions, clicks, CTR and WhatsApp clicks, all in one place.',
+    text: 'We count impressions, clicks, CTR and WhatsApp clicks for every campaign. The advertiser dashboard is still being finished, so ask us for your numbers until it opens.',
   },
 ];
 
@@ -50,7 +50,7 @@ export const ADS_FAQS = [
   ],
   [
     'What happens when my campaign expires?',
-    'Expired campaigns stay visible in your dashboard for 7 days, so you can republish them in a few taps.',
+    'When the days you paid for end, the ad stops showing. The advertiser dashboard is still being finished; contact us to run the same ad again.',
   ],
   [
     'What data do I get about students?',

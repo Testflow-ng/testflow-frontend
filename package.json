@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "test": "vitest run",
     "format": "prettier --write src",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "bundle:report": "node scripts/bundle-budget.mjs --check"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
-import { Check, Clock, Layers, Lock, Radio, Receipt, ShieldCheck, Sparkles } from 'lucide-react';
+import { Check, Clock, Layers, Lock, Radio, Receipt, ShieldCheck, } from 'lucide-react';
 import { Badge, Banner, Button, Card, ConfirmDialog, KeyValueList, Reveal, SkeletonCard, useToast } from '../../components/ui/index.js';
 import BankTransferInstructions from '../../components/billing/BankTransferInstructions.jsx';
 import Mascot from '../../components/brand/Mascot.jsx';
@@ -17,7 +17,6 @@ import { useEntitlement, useProducts } from './useBilling.js';
 const MONTHLY_BENEFITS = [
   { icon: ShieldCheck, text: 'No ads anywhere in Testflow' },
   { icon: Radio, text: 'Live CBT (host and participate in real-time exam sessions)' },
-  { icon: Sparkles, text: 'Early access to AI feature once released' },
   { icon: Layers, text: 'Access to create two free CBT sections in Testflow for everyone' },
 ];
 
@@ -240,7 +239,7 @@ function BillingPage() {
         back={isCheckingOut ? undefined : '/settings'}
         eyebrow={isCheckingOut ? 'Checkout' : 'Plans'}
         title={isCheckingOut ? (status === 'success' ? 'Payment received' : status === 'failed' || status === 'expired' || status === 'cancelled' ? copy.title : 'Complete your payment') : 'Plans'}
-        subtitle={isCheckingOut ? (status === 'success' ? 'Your Plus plan is now active.' : status === 'failed' || status === 'expired' || status === 'cancelled' ? copy.body : 'Pay by bank transfer to activate your Plus subscription.') : 'Ad-free study, Live CBT, early AI access, and custom CBT creation. One payment, no auto-renewal.'}
+        subtitle={isCheckingOut ? (status === 'success' ? 'Your Plus plan is now active.' : status === 'failed' || status === 'expired' || status === 'cancelled' ? copy.body : 'Pay by bank transfer to activate your Plus subscription.') : 'Ad-free study, Live CBT and custom CBT creation. One payment, no auto-renewal.'}
         action={
           isCheckingOut ? (
             <Badge variant={status === 'success' ? 'success' : status === 'failed' || status === 'expired' || status === 'cancelled' ? 'outline' : 'warning'}>
@@ -344,8 +343,8 @@ function BillingPage() {
                   </div>
                   <p className="mt-1.5 text-sm leading-relaxed text-foreground">
                     {active
-                      ? `Ad-free with Live CBT, early AI access, and CBT creation privileges until ${fmtDate(held.expiresAt)}.`
-                      : 'Ads show on Home and after each exam. Upgrade to Plus to remove ads, unlock Live CBT, get early access to AI tools, and create two free CBT sections for everyone.'}
+                      ? `Ad-free with Live CBT and CBT creation privileges until ${fmtDate(held.expiresAt)}.`
+                      : 'Ads show on Home and after each exam. Upgrade to Plus to remove ads, unlock Live CBT and create two free CBT sections for everyone.'}
                   </p>
                 </div>
               </Card>

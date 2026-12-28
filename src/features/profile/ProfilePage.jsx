@@ -17,8 +17,6 @@ import {
   Receipt,
   Save,
   ShieldAlert,
-  Sparkles,
-  Target,
   Trash2,
   TrendingUp,
   Trophy,
@@ -308,21 +306,6 @@ function ProfilePage() {
                 icon={Award}
                 title="Achievements"
                 hint="Badges you earned"
-              />
-              <StudyTile
-                to="/ai-study"
-                icon={Sparkles}
-                title="AI Study"
-                hint="AI explanations"
-                tag="Soon"
-              />
-              <StudyTile
-                to="/post-utme"
-                icon={Target}
-                title="Post-UTME"
-                hint="Screening prep"
-                tag="Soon"
-                className="col-span-2 sm:col-span-1"
               />
             </div>
           </section>

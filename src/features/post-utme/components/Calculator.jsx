@@ -81,7 +81,7 @@ function Calculator({ onClose }) {
            <Hash size={14} className="text-primary" />
            <span className="text-[10px] font-black uppercase tracking-widest text-muted">Calculator</span>
         </div>
-        <button onClick={onClose} className="text-muted hover:text-foreground-strong transition-colors">
+        <button type="button" onClick={onClose} aria-label="Close calculator" className="flex size-9 items-center justify-center rounded-full text-muted transition-colors hover:text-foreground-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           <X size={18} />
         </button>
       </div>

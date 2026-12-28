@@ -37,3 +37,15 @@ describe('admin command centre routes', () => {
     expect(leafPath('/admin/users/u1')).toBe('admin/users/:id');
   });
 });
+
+describe('batch 2 routes', () => {
+  it('matches onboarding setup', () => {
+    expect(leafPath('/setup')).toBe('setup');
+  });
+
+  it('still matches lazy workspace and admin screens', () => {
+    expect(leafPath('/workspace/students')).toBe('workspace/students');
+    expect(leafPath('/admin/questions')).toBe('admin/questions');
+    expect(leafPath('/billing')).toBe('billing');
+  });
+});

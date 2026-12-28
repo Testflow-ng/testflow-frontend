@@ -10,7 +10,7 @@ import { LoadError } from './shared.jsx';
 import ApiTokensCard from './ApiTokensCard.jsx';
 
 const DEFAULT_STUDENT_PLANS = [
-  { key: 'pass_30d', name: 'Plus', durationDays: 30, priceMinor: 50000, available: true, comingSoon: false, description: '30 days of ad-free study, Live CBT, early AI access, and custom CBT creation.' },
+  { key: 'pass_30d', name: 'Plus', durationDays: 30, priceMinor: 50000, available: true, comingSoon: false, description: '30 days of ad-free study, Live CBT and custom CBT creation.' },
   { key: 'pass_90d', name: 'Pro', durationDays: 90, priceMinor: 150000, available: false, comingSoon: true, description: 'Advanced power tools and expanded resources for serious exam preparation.' },
 ];
 
@@ -273,7 +273,7 @@ function Form({ settings }) {
                     <span className="font-semibold text-foreground-strong">Plus Plan (30 Days)</span>
                     <Badge variant="success">Active</Badge>
                   </div>
-                  <p className="text-xs text-muted mt-0.5">30 days of ad-free study, Live CBT, early AI access, and custom CBT creation.</p>
+                  <p className="text-xs text-muted mt-0.5">30 days of ad-free study, Live CBT and custom CBT creation.</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-xs text-muted">Available:</span>
