@@ -1,10 +1,10 @@
 /*
   Review lifecycle for generated/imported questions (backend `Question.status`).
   Draft batches land as `draft` with `isActive: false`. The admin questions
-  screen is the read-only queue for them: filter, inspect, edit. Publishing
-  deliberately has no button there until the backend exposes a review/publish
-  endpoint, and the Show toggle is withheld from unpublished questions so a
-  draft cannot reach students by flipping visibility alone.
+  screen is the queue for them: filter, inspect, edit, then publish the ones
+  that are ready. The Show toggle stays withheld from unpublished questions
+  so a draft cannot reach students by flipping visibility alone; publishing
+  is the step that makes a question live.
 */
 export const QUESTION_STATUSES = [
   { value: '', label: 'All statuses' },
@@ -27,6 +27,12 @@ export const STATUS_META = {
 
 /** Older rows have no status and are live; only an explicit non-published status blocks Show. */
 export const canShowToStudents = (question) => !question?.status || question.status === 'published';
+
+/**
+ * Publish is offered only for an explicit unpublished status. Published rows
+ * and older rows with no status are already live, so there is nothing to do.
+ */
+export const canPublish = (question) => Boolean(question?.status) && question.status !== 'published';
 
 /** Short batch label for the queue table; the full id stays in the title attribute. */
 export function batchIdOf(question) {
