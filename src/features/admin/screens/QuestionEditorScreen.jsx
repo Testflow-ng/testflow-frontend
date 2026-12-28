@@ -10,7 +10,7 @@ import { adminApi } from '../api.js';
 import { useAdminMutation } from '../useAdmin.js';
 import { LoadError } from './shared.jsx';
 
-const BLANK = { stem: '', options: ['', '', '', ''], correctIndex: 0, topic: '', difficulty: 'medium', explanation: '', subject: '', isActive: true, isShareable: true, shareTitle: '' };
+const BLANK = { stem: '', options: ['', '', '', ''], optionImages: [], correctIndex: 0, topic: '', difficulty: 'medium', explanation: '', stemImageUrl: '', explanationImageUrl: '', passageText: '', passageImageUrl: '', groupId: '', groupOrder: 0, subject: '', isActive: true, isShareable: true, shareTitle: '' };
 
 function QuestionEditorScreen() {
   const { id } = useParams();
@@ -20,7 +20,7 @@ function QuestionEditorScreen() {
   if (id && error) return <Screen width="lg"><LoadError error={error} what="the question" /></Screen>;
 
   const initial = existing
-    ? { ...BLANK, ...existing, options: [...existing.options], subject: existing.subject?.code ?? existing.subject ?? '', topic: existing.topic ?? '', explanation: existing.explanation ?? '', shareTitle: existing.shareTitle ?? '' }
+    ? { ...BLANK, ...existing, options: [...existing.options], optionImages: [...(existing.optionImageUrls ?? [])], subject: existing.subject?.code ?? existing.subject ?? '', topic: existing.topic ?? '', explanation: existing.explanation ?? '', shareTitle: existing.shareTitle ?? '', stemImageUrl: existing.stemImageUrl ?? '', explanationImageUrl: existing.explanationImageUrl ?? '', passageText: existing.passageText ?? '', passageImageUrl: existing.passageImageUrl ?? '', groupId: existing.groupId ?? '', groupOrder: existing.groupOrder ?? 0 }
     : BLANK;
   return <Form key={id ?? 'new'} id={id} initial={initial} />;
 }
@@ -35,12 +35,18 @@ function Form({ id, initial }) {
 
   const save = useAdminMutation(
     () => {
+      // Keep option pictures aligned with their option when blanks are dropped.
+      const pairs = q.options.map((o, i) => ({ text: o.trim(), image: q.optionImages?.[i]?.trim() || null })).filter((p) => p.text);
       const body = {
-        subject: q.subject, stem: q.stem.trim(), options: q.options.map((o) => o.trim()).filter(Boolean), correctIndex: q.correctIndex,
+        stem: q.stem.trim(), options: pairs.map((p) => p.text), optionImageUrls: pairs.map((p) => p.image),
+        correctIndex: Math.min(q.correctIndex, pairs.length - 1),
         topic: q.topic.trim() || undefined, difficulty: q.difficulty, explanation: q.explanation.trim() || undefined,
+        stemImageUrl: q.stemImageUrl?.trim() || null, explanationImageUrl: q.explanationImageUrl?.trim() || null,
+        passageText: q.passageText?.trim() || null, passageImageUrl: q.passageImageUrl?.trim() || null,
+        groupId: q.groupId?.trim() || null, groupOrder: q.groupId?.trim() ? q.groupOrder ?? 0 : 0,
         isActive: q.isActive, isShareable: q.isShareable, shareTitle: q.isShareable ? q.shareTitle.trim() || undefined : undefined,
       };
-      return id ? adminApi.updateQuestion(id, body) : adminApi.createQuestion(body);
+      return id ? adminApi.updateQuestion(id, body) : adminApi.createQuestion({ ...body, subject: q.subject });
     },
     { onSuccess: () => { toast.success(id ? 'Question saved' : 'Question created'); navigate('/admin/questions'); }, onError: (e) => setError(e.message || 'Could not save the question.') },
   );
@@ -58,7 +64,7 @@ function Form({ id, initial }) {
             <Field label="Subject" required><Select value={q.subject} onValueChange={(v) => set({ subject: v })} options={subjectOptions} placeholder="Choose a subject" /></Field>
             <Field label="Topic" hint="Optional"><Input value={q.topic} onChange={(e) => set({ topic: e.target.value })} /></Field>
           </div>
-          <QuestionEditor value={q} onChange={(next) => set(next)} />
+          <QuestionEditor value={q} onChange={(next) => set(next)} allowImageUrls />
         </Card>
 
         <Card padding="lg" className="space-y-4">

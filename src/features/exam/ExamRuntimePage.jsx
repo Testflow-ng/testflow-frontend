@@ -365,6 +365,9 @@ function ExamRuntime({ session }) {
         number={current + 1}
         total={total}
         stem={question.stem}
+        stemImageUrl={question.stemImageUrl}
+        passageText={question.passageText}
+        passageImageUrl={question.passageImageUrl}
         topic={question.topic}
         flagged={Boolean(answer?.markedForReview)}
         onFlag={() => persist(current, { markedForReview: !answer?.markedForReview })}
@@ -387,6 +390,7 @@ function ExamRuntime({ session }) {
             key={index}
             label={letter(index)}
             name={`question-${current}`}
+            image={question.optionImageUrls?.[index]}
             state={answer?.selectedOption === index ? 'selected' : 'idle'}
             onSelect={() => persist(current, { selectedOption: index })}
           >

@@ -253,9 +253,9 @@ function LiveExamRunner({ code }) {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_17rem]">
         <div className="space-y-4">
-          <QuestionCard number={index + 1} total={total} stem={q.stem} flagged={flagged.has(q.index)} onFlag={toggleFlag}>
+          <QuestionCard number={index + 1} total={total} stem={q.stem} stemImageUrl={q.stemImageUrl} passageText={q.passageText} passageImageUrl={q.passageImageUrl} flagged={flagged.has(q.index)} onFlag={toggleFlag}>
             {q.options.map((opt, i) => (
-              <OptionRow key={i} name={`q-${q.index}`} label={LETTERS[i]} state={merged[q.index] === i ? 'selected' : 'idle'} onSelect={() => choose(i)}>
+              <OptionRow key={i} name={`q-${q.index}`} label={LETTERS[i]} image={q.optionImageUrls?.[i]} state={merged[q.index] === i ? 'selected' : 'idle'} onSelect={() => choose(i)}>
                 {opt}
               </OptionRow>
             ))}
