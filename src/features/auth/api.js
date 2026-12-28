@@ -14,6 +14,8 @@ export const authApi = {
   switchProduct: (product) => apiClient.post('/api/auth/switch-product', { product }).then((res) => res.data.user),
   setUsername: (username) =>
     apiClient.patch('/api/auth/username', { username }).then((res) => res.data.user),
+  /** One-time: sets level + department (backend PATCH /api/auth/migrate). */
+  migrate: (payload) => apiClient.patch('/api/auth/migrate', payload).then((res) => res.data.user),
   updateProfile: (payload) =>
     apiClient.patch('/api/auth/profile', payload).then((res) => res.data.user),
   uploadAvatar: (file) => {

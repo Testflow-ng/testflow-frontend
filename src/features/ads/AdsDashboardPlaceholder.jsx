@@ -34,7 +34,7 @@ function AdsDashboardPlaceholder() {
   }
   const name = data?.profile?.businessName ?? data?.user?.fullName ?? 'there';
   return (
-    <AuthShell product="ads" title={`Welcome, ${name}.`} accent="You’re in." subtitle="Your campaign dashboard is on its way. Check back soon.">
+    <AuthShell product="ads" title={`Welcome, ${name}.`} accent="You’re in." subtitle="Your account is ready. The campaign dashboard is still being finished, so there is nothing to manage here yet. We will email you when it opens.">
       <button type="button" className="btn btn-ghost" onClick={signOut}>
         Sign out
       </button>

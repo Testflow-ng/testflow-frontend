@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Badge, Button, SearchField, SegmentedControl, useToast } from '../../../components/ui/index.js';
+import { Badge, Button, Card, SearchField, SegmentedControl, Switch, useToast } from '../../../components/ui/index.js';
 import DataTable from '../../../components/data/DataTable.jsx';
 import AddStudentsDialog from '../../../components/everybody/AddStudentsDialog.jsx';
 import GroupManager from '../../../components/everybody/GroupManager.jsx';
@@ -8,9 +8,12 @@ import Screen, { PageHeader } from '../../../components/layout/Screen.jsx';
 import { UserPlus } from 'lucide-react';
 import { wsApi } from '../api.js';
 import { useStudents, useWsMutation } from '../useWorkspace.js';
+import { useOrg } from '../OrgContext.js';
 import { fmtDate } from '../../admin/screens/format.js';
 
 function StudentsScreen() {
+  const { org } = useOrg();
+  const openJoin = org?.joinPolicy === 'open';
   const [tab, setTab] = useState('students');
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
@@ -21,6 +24,10 @@ function StudentsScreen() {
   const statusMut = useWsMutation((id, { studentId, status }) => wsApi.setStudentStatus(id, studentId, status), {
     onSuccess: (_d, v) => toast.success(v.status === 'suspended' ? 'Student suspended' : 'Student reinstated', v.status === 'suspended' ? 'They can no longer sign in to your site.' : 'They can sign in again.'),
     onError: (e) => toast.error('Could not update the student', e.message),
+  });
+  const joinMut = useWsMutation((id, joinPolicy) => wsApi.updateOrg(id, { joinPolicy }), {
+    onSuccess: (_d, v) => toast.success(v === 'open' ? 'Anyone can now join' : 'Invite only', v === 'open' ? 'Students can create an account on your site.' : 'Only students you add can sign in.'),
+    onError: (e) => toast.error('Could not change who can join', e.message),
   });
   const { data } = useStudents({ page, search: search || undefined, limit: 15 });
 
@@ -36,13 +43,20 @@ function StudentsScreen() {
 
   return (
     <Screen width="full">
-      <PageHeader title="Students" subtitle="Anyone can join your site. Suspend a student to block their sign-in." action={<Button size="sm" onClick={() => setAdding(true)} leadingIcon={<UserPlus size={15} />}>Add students</Button>} />
+      <PageHeader title="Students" subtitle={openJoin ? 'Anyone can join your site. Suspend a student to block their sign-in.' : 'Invite only: students you add here can sign in. Suspend a student to block them.'} action={<Button size="sm" onClick={() => setAdding(true)} leadingIcon={<UserPlus size={15} />}>Add students</Button>} />
+      <Card padding="md" className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="font-semibold text-foreground-strong" id="join-policy-label">Anyone can join</p>
+          <p className="text-sm text-muted">{openJoin ? 'Students can create an account on your site without an invite.' : 'Off: only students you add or invite can sign in. Everyone else is told to ask you to add their email.'}</p>
+        </div>
+        <Switch id="join-policy" aria-label="Anyone can join" checked={openJoin} disabled={joinMut.isPending} onCheckedChange={(next) => joinMut.mutate(next ? 'open' : 'invite_only')} />
+      </Card>
       <div className="mt-6"><SegmentedControl label="View" size="sm" value={tab} onValueChange={setTab} options={[{ value: 'students', label: 'Students' }, { value: 'groups', label: 'Groups' }]} /></div>
       <div className="mt-6 space-y-4">
         {tab === 'students' ? (
           <>
             <SearchField className="max-w-sm" value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} onClear={() => setSearch('')} placeholder="Search name or email" />
-            <DataTable caption="Students" columns={columns} rows={rows} emptyMessage="No students yet. Share your site link and they can create an account." rowActions={(s) => (
+            <DataTable caption="Students" columns={columns} rows={rows} emptyMessage={openJoin ? "No students yet. Share your site link and they can create an account." : "No students yet. Add their email addresses and they can sign in."} rowActions={(s) => (
               <span className="flex items-center justify-end gap-1">
                 <Link to={`/workspace/students/${s.id}`}><Button size="sm" variant="ghost">See record</Button></Link>
                 {s.status === 'suspended'

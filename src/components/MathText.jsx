@@ -1,5 +1,12 @@
-import 'katex/dist/katex.min.css';
-import katex from 'katex';
+import { useEffect, useState } from 'react';
+
+// KaTeX (JS + CSS + fonts) loads on first math segment only. Most questions
+// are plain text, so the exam bundle no longer carries it up front.
+let katexPromise = null;
+const loadKatex = () => {
+  katexPromise ??= Promise.all([import('katex'), import('katex/dist/katex.min.css')]).then(([m]) => m.default);
+  return katexPromise;
+};
 
 /**
  * Renders text that may contain LaTeX. Supported delimiters (one or two
@@ -30,7 +37,8 @@ const normalizeMath = (math) =>
  * Render one math segment to KaTeX HTML. On any parse error, fall back to the
  * raw source (in danger color) so a single bad expression never crashes an exam.
  */
-function renderMath(source, math, displayMode, key) {
+function renderMath(katex, source, math, displayMode, key) {
+  if (!katex) return <span key={key}>{source}</span>;
   try {
     const html = katex.renderToString(normalizeMath(math), {
       displayMode,
@@ -47,6 +55,15 @@ function renderMath(source, math, displayMode, key) {
 }
 
 function MathText({ children, className }) {
+  const [katex, setKatex] = useState(null);
+  const hasMath = typeof children === 'string' && /\$|\\\(|\\\[/.test(children);
+  useEffect(() => {
+    if (!hasMath || katex) return undefined;
+    let live = true;
+    loadKatex().then((k) => { if (live) setKatex(k); }).catch(() => {});
+    return () => { live = false; };
+  }, [hasMath, katex]);
+
   if (typeof children !== 'string') {
     return <div className={className}>{children}</div>;
   }
@@ -60,20 +77,20 @@ function MathText({ children, className }) {
 
         // Block math
         if (part.startsWith('$$') && part.endsWith('$$')) {
-          return renderMath(part, part.slice(2, -2), true, index);
+          return renderMath(katex, part, part.slice(2, -2), true, index);
         }
         if (/^\\{1,2}\[/.test(part)) {
           const math = part.replace(/^\\{1,2}\[/, '').replace(/\\{1,2}\]$/, '');
-          return renderMath(part, math, true, index);
+          return renderMath(katex, part, math, true, index);
         }
 
         // Inline math
         if (part.length > 1 && part.startsWith('$') && part.endsWith('$')) {
-          return renderMath(part, part.slice(1, -1), false, index);
+          return renderMath(katex, part, part.slice(1, -1), false, index);
         }
         if (/^\\{1,2}\(/.test(part)) {
           const math = part.replace(/^\\{1,2}\(/, '').replace(/\\{1,2}\)$/, '');
-          return renderMath(part, math, false, index);
+          return renderMath(katex, part, math, false, index);
         }
 
         // Plain text

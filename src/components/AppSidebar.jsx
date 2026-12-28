@@ -1,4 +1,4 @@
-import { Award, BookOpen, Building2, ChartLine, LayoutDashboard, LibraryBig, Radio, ShieldAlert, Sparkles, Target, Trophy, User } from 'lucide-react';
+import { Award, BookOpen, Building2, ChartLine, LayoutDashboard, LibraryBig, Radio, ShieldAlert, Trophy, User } from 'lucide-react';
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import AdminSidebar from '../features/admin/AdminSidebar.jsx';
@@ -14,9 +14,7 @@ const NAV = [
   { to: '/dashboard', label: 'Dashboard', Icon: LayoutDashboard },
   { to: '/courses', label: 'Courses', Icon: BookOpen },
   { to: '/library', label: 'Library', Icon: LibraryBig },
-  { to: '/post-utme', label: 'Post-UTME', Icon: Target, tag: 'Soon' },
   { to: '/live', label: 'Live CBT', Icon: Radio },
-  { to: '/ai-study', label: 'AI Study', Icon: Sparkles, tag: 'Soon' },
   { to: '/progress', label: 'Progress', Icon: ChartLine },
   { to: '/hall-of-fame', label: 'Hall of Fame', Icon: Trophy },
   { to: '/achievements', label: 'Achievements', Icon: Award },

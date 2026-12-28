@@ -225,7 +225,7 @@ function InvoicesPage() {
                     <tr>
                       <td className="p-3 pl-4 font-medium text-foreground-strong">
                         {selectedReceipt.planName || 'TestFlow Plus Pass'} (30 Days)
-                        <p className="text-xs font-normal text-muted">Ad-free study, Live CBT, early AI access &amp; custom CBT</p>
+                        <p className="text-xs font-normal text-muted">Ad-free study, Live CBT &amp; custom CBT</p>
                       </td>
                       <td className="p-3 text-right pr-4 font-semibold text-foreground-strong">
                         {formatMoney(selectedReceipt.amountKobo, selectedReceipt.currency)}

@@ -29,3 +29,7 @@ docs/*
 !docs/ui-upgrade.md
 tmp
 scripts
+!docs/bundle-budget.md
+!scripts/
+scripts/*
+!scripts/bundle-budget.mjs

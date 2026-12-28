@@ -15,7 +15,7 @@ const pinned = new Set(mockUser.pinnedSubjects);
 // Billing sample state: free until a mock checkout is "paid" by visiting /billing/complete.
 const pass = { paid: false, expiresAt: null, plan: 'pass_30d' };
 const PLANS = [
-  { key: 'pass_30d', name: 'Plus', description: '30 days of ad-free study, Live CBT, early AI access, and custom CBT creation.', priceMinor: 50000, currency: 'NGN', durationDays: 30, available: true, comingSoon: false, removesAds: true, entitlements: { adFree: true, liveCbtHost: true, library: true, aiEarlyAccess: true, customCbt: true } },
+  { key: 'pass_30d', name: 'Plus', description: '30 days of ad-free study, Live CBT and custom CBT creation.', priceMinor: 50000, currency: 'NGN', durationDays: 30, available: true, comingSoon: false, removesAds: true, entitlements: { adFree: true, liveCbtHost: true, library: true, aiEarlyAccess: true, customCbt: true } },
   { key: 'pass_90d', name: 'Pro', description: 'Advanced power tools and expanded resources for serious exam preparation.', priceMinor: 150000, currency: 'NGN', durationDays: 90, available: false, comingSoon: true, removesAds: true, entitlements: { adFree: true, liveCbtHost: true, library: true, aiEarlyAccess: true, customCbt: true } },
 ];
 const entitlement = () => ({ status: pass.paid ? 'active' : 'free', adFree: pass.paid, library: pass.paid, liveCbtHost: pass.paid, aiEarlyAccess: pass.paid, customCbt: pass.paid, expiresAt: pass.expiresAt, planKey: pass.paid ? 'pass_30d' : null });

@@ -108,19 +108,38 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // Offline app shell: precache the built assets and fall back to the SPA
-        // entry for navigations. API calls stay network-only (server-authoritative).
-        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff,woff2,ttf}'],
+        // Precache the shell only (batch 2): index + main chunk + main CSS.
+        // Lazy route chunks (admin, workspace, tenant, KaTeX, PDF reader)
+        // are runtime-cached after first use instead of forcing every
+        // student to download ~7MB on install. API stays network-only.
+        globPatterns: ['index.html', 'assets/index-*.{js,css}', 'favicon.svg', 'icons/*.png'],
         navigateFallback: '/index.html',
         // `/r/:token` and `/s/book|note/:token` are server-rendered pages (the Open Graph
         // share links), not app routes: letting the worker answer them would hand a crawler
         // or an installed-PWA user the SPA shell instead of the share page. `/sitemap.xml`
-        // is rewritten to the API. Public course pages (`/library/:slug`) stay app routes. `/exam/:id` is denylisted so an exam link always fetches the current shell from the network: a tenant origin whose worker precached a pre-integrity bundle must never sit a strict exam with stale code, and starting an exam needs the network anyway.
-        navigateFallbackDenylist: [/^\/api\//, /^\/r\//, /^\/s\//, /^\/sitemap\.xml$/, /^\/ads\.txt$/, /^\/exam\//],
+        // is rewritten to the API. Public course pages (`/library/:slug`) stay app routes. `/exam/:id` and live rooms are denylisted so an exam link always fetches the current shell from the network: a tenant origin whose worker precached a pre-integrity bundle must never sit a strict exam with stale code, and starting an exam needs the network anyway.
+        navigateFallbackDenylist: [/^\/api\//, /^\/r\//, /^\/s\//, /^\/sitemap\.xml$/, /^\/ads\.txt$/, /^\/exam\//, /^\/live\//, /^\/live-cbt\//],
+        runtimeCaching: [
+          {
+            // Exam and API traffic is never served from cache.
+            urlPattern: /\/api\//,
+            handler: 'NetworkOnly',
+          },
+          {
+            // Hashed build assets are immutable: cache-first after first load.
+            urlPattern: /\/assets\//,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'tf-assets',
+              expiration: { maxEntries: 120, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
         cleanupOutdatedCaches: true,
         skipWaiting: true, // a new deploy replaces the old worker immediately
         clientsClaim: true,
-        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024, // 4MB to accommodate growing app shell
+        maximumFileSizeToCacheInBytes: 1024 * 1024,
       },
       devOptions: { enabled: false },
     }),
@@ -128,7 +147,8 @@ export default defineConfig({
   build: {
     target: 'es2020',
     reportCompressedSize: true,
-    chunkSizeWarningLimit: 1000,
+    // Budget is enforced by scripts/bundle-budget.mjs, not hidden here.
+    chunkSizeWarningLimit: 600,
   },
   server: {
     port: 5173,

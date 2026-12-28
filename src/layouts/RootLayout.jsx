@@ -53,6 +53,7 @@ function RootLayout() {
         (showSidebar || isKit) && 'lg:pl-[var(--sidebar-w)]',
       )}
     >
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground">Skip to content</a>
       <Seo />
       {showSidebar && <AppSidebar />}
       {!fullBleed && !isLanding && !isKit && !isWorkspace && (
@@ -63,7 +64,7 @@ function RootLayout() {
       <OfflineBanner />
       {isAuthenticated && !fullBleed && !isKit && !isLivePage && <UsernamePrompt />}
 
-      <main className="flex w-full min-w-0 max-w-full flex-1 flex-col">
+      <main id="main-content" tabIndex={-1} className="flex w-full min-w-0 max-w-full flex-1 flex-col focus:outline-none">
         <motion.div
           /*
             The key drives the fade between screens, but it must not apply to

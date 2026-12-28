@@ -66,7 +66,7 @@ function BottomNav() {
                   className="transition-transform shrink-0"
                   aria-hidden="true"
                 />
-                <span className="text-[10px] leading-tight mt-0.5 tracking-tight truncate max-w-full text-center">
+                <span className="text-[11px] leading-tight mt-0.5 tracking-tight truncate max-w-full text-center">
                   {label}
                 </span>
               </Link>
