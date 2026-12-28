@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { batchLabel, canShowToStudents } from './questionStatus.js';
+import { batchLabel, canPublish, canShowToStudents } from './questionStatus.js';
 
 describe('canShowToStudents', () => {
   it('allows published and legacy rows, blocks every unpublished status', () => {
@@ -9,6 +9,22 @@ describe('canShowToStudents', () => {
     for (const status of ['draft', 'in_review', 'approved', 'rejected', 'archived']) {
       expect(canShowToStudents({ status })).toBe(false);
     }
+  });
+});
+
+describe('canPublish', () => {
+  it('allows every explicit unpublished status', () => {
+    for (const status of ['draft', 'in_review', 'approved', 'rejected', 'archived']) {
+      expect(canPublish({ status })).toBe(true);
+    }
+  });
+
+  it('does not offer publish for published or legacy rows, which are already live', () => {
+    expect(canPublish({ status: 'published' })).toBe(false);
+    expect(canPublish({})).toBe(false);
+    expect(canPublish({ status: null })).toBe(false);
+    expect(canPublish(null)).toBe(false);
+    expect(canPublish(undefined)).toBe(false);
   });
 });
 
