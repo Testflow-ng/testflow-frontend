@@ -7,6 +7,7 @@ import { VISUALS } from './visualMap.js';
 import { formatMoney } from '../../features/landing/format.js';
 import { useAuth } from '../../features/auth/useAuth.js';
 import { useOrganizations } from '../../features/workspace/useWorkspace.js';
+import { usePublicStats } from '../../features/landing/usePublicStats.js';
 
 const Heading = ({ eyebrow, title, accent, side, as: Tag = 'h2' }) => (
   <div className="split-head">
@@ -35,8 +36,9 @@ export function Hero({ section, plans }) {
   }
 
   const proPlan = plans?.find((p) => p.key === 'pro');
+  const hasFree = plans?.some((p) => p.key === 'free' && p.priceMinor === 0);
   const heroNote = proPlan?.priceMinor
-    ? `Pro from ${formatMoney(proPlan.priceMinor, proPlan.currency)} a month. Studio is ad-free.`
+    ? `${hasFree ? 'Start free with a 14-day Studio trial. ' : ''}Pro from ${formatMoney(proPlan.priceMinor, proPlan.currency)} a month. Studio is ad-free.`
     : section.note;
 
   return (
@@ -75,11 +77,13 @@ export function Hero({ section, plans }) {
 }
 
 export function TrustStrip({ section }) {
+  const liveStats = usePublicStats();
+  const items = section.liveStats ? liveStats : section.items;
   return (
     <div className="ticker" role="region" aria-label={section.label}>
       <div className="ticker-track">
         {[0, 1].map((copy) =>
-          section.items.map(([value, label]) => (
+          items.map(([value, label]) => (
             <span key={`${copy}-${label}`} aria-hidden={copy === 1 ? 'true' : undefined}>
               <b>{value}</b> {label}
             </span>
@@ -185,8 +189,8 @@ export function Plans({ section, plans, planConfig }) {
               {(c.badge || featured) && <span className="tpl-badge">{c.badge ?? 'Ad-free'}</span>}
               <h3>{plan.name}</h3>
               <p className="tpl-price">
-                <b>{formatMoney(plan.priceMinor, plan.currency)}</b>
-                <span>/ {plan.interval}</span>
+                <b>{plan.priceMinor ? formatMoney(plan.priceMinor, plan.currency) : 'Free'}</b>
+                {plan.priceMinor ? <span>/ {plan.interval}</span> : <span>forever</span>}
               </p>
               <p className="tpl-blurb">{c.blurb}</p>
               <p className={`tpl-ads-note${plan.adsEnabled ? '' : ' is-free'}`}>
@@ -224,8 +228,8 @@ export function ComparisonTable({ section, plans }) {
         <span className="sr-only">Not included</span>
       </span>
     );
-  // Rows are [label, ...values] in plan order of the content file (pro, studio). Align by key.
-  const order = ['pro', 'studio'];
+  // Rows are [label, ...values] in plan order of the content file (free, pro, studio). Align by key.
+  const order = ['free', 'pro', 'studio'];
   return (
     <section className="container tpl-compare-wrap" aria-label="Plan comparison">
       <div className="tpl-table-scroll">
@@ -300,7 +304,7 @@ export function Faq({ section }) {
   );
 }
 
-export function FinalCta({ section }) {
+export function FinalCta({ section, plans }) {
   const { isAuthenticated } = useAuth();
   const { data: orgs } = useOrganizations();
   const hasOrg = Boolean(Array.isArray(orgs) && orgs.length > 0);
@@ -332,7 +336,13 @@ export function FinalCta({ section }) {
               {cta.label} <ArrowUpRight size={14} aria-hidden="true" />
             </Link>
           )}
-          {section.small && <small>{section.small}</small>}
+          {section.small && (
+            <small>
+              {plans?.find((p) => p.key === 'pro')?.priceMinor
+                ? `Start free with a 14-day Studio trial. Pro from ${formatMoney(plans.find((p) => p.key === 'pro').priceMinor, plans.find((p) => p.key === 'pro').currency)} a month.`
+                : section.small}
+            </small>
+          )}
         </div>
       </div>
       {section.crossLink && (

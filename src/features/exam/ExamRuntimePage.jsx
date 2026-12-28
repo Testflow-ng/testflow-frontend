@@ -37,6 +37,8 @@ import SubmitSuspense from './SubmitSuspense.jsx';
 import { formatTime } from './formatTime.js';
 import Calculator from '../post-utme/components/Calculator.jsx';
 import apiClient from '../../api/client.js';
+import SaveStatus from '../../components/exam/SaveStatus.jsx';
+import { clearAnswerQueue, readAnswerQueue, useAnswerAutosave } from '../../hooks/useAnswerAutosave.js';
 
 const letter = (index) => String.fromCharCode(65 + index);
 
@@ -63,12 +65,25 @@ function ExamRuntime({ session }) {
   const questions = useMemo(() => session.questions || [], [session.questions]);
   const total = questions.length;
 
-  const [answers, setAnswers] = useState(() =>
-    questions.map((question) => ({
+  const queueScope = `${isPostUtme ? 'post-utme' : 'student'}:${id}`;
+  const [answers, setAnswers] = useState(() => {
+    const base = questions.map((question) => ({
       selectedOption: question.selectedOption ?? null,
       markedForReview: Boolean(question.markedForReview),
-    })),
-  );
+    }));
+    // Answers queued on this device (offline, tab killed) are newer than the
+    // server copy, so they win on resume and are re-sent by the autosave hook.
+    for (const entry of readAnswerQueue(queueScope)) {
+      const index = entry.payload.questionIndex;
+      if (base[index]) {
+        base[index] = {
+          selectedOption: entry.payload.selectedOption ?? base[index].selectedOption,
+          markedForReview: Boolean(entry.payload.markedForReview ?? base[index].markedForReview),
+        };
+      }
+    }
+    return base;
+  });
   const [current, setCurrent] = useState(0);
   const [reviewOpen, setReviewOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -77,6 +92,7 @@ function ExamRuntime({ session }) {
   const [submitPhase, setSubmitPhase] = useState('marking');
   const [exitOpen, setExitOpen] = useState(false);
   const [notice, setNotice] = useState(null);
+  const [submitError, setSubmitError] = useState(null);
   const [strikes, setStrikes] = useState(session.strikes || 0);
   const [reportFor, setReportFor] = useState(null);
   const reportOpen = Boolean(reportFor);
@@ -88,50 +104,81 @@ function ExamRuntime({ session }) {
   const pendingStrikeRef = useRef(null);
   const noticeTimerRef = useRef(null);
 
+  const answersRef = useRef(answers);
+  useEffect(() => { answersRef.current = answers; }, [answers]);
+
+  const autosave = useAnswerAutosave({
+    scope: queueScope,
+    send: useCallback(
+      (payload) => (isPostUtme ? apiClient.patch(saveUrl, payload) : examApi.saveAnswer(id, payload)),
+      [id, isPostUtme, saveUrl],
+    ),
+    onTerminalError: useCallback(() => {
+      // The server has already closed this paper (deadline or strikes).
+      navigate(`/exam/${id}/result${isPostUtme ? '?type=post-utme' : ''}`, { replace: true });
+    }, [id, navigate, isPostUtme]),
+  });
+
   const persist = useCallback(
     (index, patch) => {
-      setAnswers((prev) => {
-        const next = [...prev];
-        if (next[index]) next[index] = { ...next[index], ...patch };
-        return next;
-      });
-
-      if (isPostUtme) {
-        apiClient.patch(saveUrl, { questionIndex: index, ...patch }).catch(() => {});
-      } else {
-        examApi.saveAnswer(id, { questionIndex: index, ...patch }).catch(() => {});
-      }
+      const nextAnswer = { ...(answersRef.current[index] ?? { selectedOption: null, markedForReview: false }), ...patch };
+      answersRef.current = answersRef.current.map((a, i) => (i === index ? nextAnswer : a));
+      setAnswers(answersRef.current);
+      // Full answer state, queued on device first: a dropped request can no
+      // longer lose a mark silently. See useAnswerAutosave.
+      autosave.enqueue(String(index), { questionIndex: index, ...nextAnswer });
     },
-    [id, isPostUtme, saveUrl],
+    [autosave],
   );
 
   const submit = useCallback(async () => {
     if (submittingRef.current) return;
     submittingRef.current = true;
     setSubmitting(true);
+    setSubmitError(null);
     setSubmitPhase('marking');
 
     const stepA = setTimeout(() => setSubmitPhase('tallying'), 700);
     const stepB = setTimeout(() => setSubmitPhase('ready'), 1300);
-    const floor = new Promise((resolve) => setTimeout(resolve, 1700));
 
     try {
+      // Every queued answer must reach the server before the paper is scored.
+      const drained = await autosave.flush();
+      if (!drained) {
+        setSubmitError(
+          'Some answers have not saved yet, so the paper was not submitted. Check your connection, then tap Retry submit.',
+        );
+        return;
+      }
       if (isPostUtme) {
-        await Promise.all([apiClient.post(`/api/post-utme/${id}/submit`), floor]);
+        await apiClient.post(`/api/post-utme/${id}/submit`);
       } else {
-        await Promise.all([examApi.submit(id), floor]);
+        await examApi.submit(id);
       }
     } catch (err) {
-      console.error('Submission Error:', err);
+      if (err?.code === 'SESSION_CLOSED') {
+        // Already submitted server-side (deadline or strikes): result is real.
+        autosave.clear();
+        markAdDue(id);
+        navigate(`/exam/${id}/result${isPostUtme ? '?type=post-utme' : ''}`, { replace: true });
+        return;
+      }
+      // Stay on the paper with answers intact. Navigating to a result for a
+      // paper the server never received is how marks get lost.
+      setSubmitError(err?.message || 'Submission did not go through. Your answers are still here. Tap Retry submit.');
+      return;
     } finally {
       clearTimeout(stepA);
       clearTimeout(stepB);
+      submittingRef.current = false;
+      setSubmitting(false);
     }
 
+    autosave.clear();
     // A finished paper earns one short ad before the corrections (the result route reads this flag).
     markAdDue(id);
     navigate(`/exam/${id}/result${isPostUtme ? '?type=post-utme' : ''}`, { replace: true });
-  }, [id, navigate, isPostUtme]);
+  }, [id, navigate, isPostUtme, autosave]);
 
   const remaining = useCountdown(session.expiresAt, submit);
 
@@ -462,13 +509,15 @@ function ExamRuntime({ session }) {
           </div>
         )}
 
-        <div className="mx-auto w-full max-w-5xl px-3 pb-2 sm:px-6 sm:pb-3">
+        <div className="mx-auto flex w-full max-w-5xl items-center gap-3 px-3 pb-2 sm:px-6 sm:pb-3">
+          <SaveStatus autosave={autosave} className="shrink-0" />
           <ProgressBar
             value={answeredCount}
             max={total}
             size="sm"
             label="Questions answered"
             labelHidden
+            className="flex-1"
           />
         </div>
       </header>
@@ -480,6 +529,17 @@ function ExamRuntime({ session }) {
             className="mx-auto max-w-5xl py-2 text-xs font-semibold"
           >
             {notice.message}
+          </Alert>
+        </div>
+      )}
+
+      {submitError && !submitting && (
+        <div className="shrink-0 px-4 pb-3 sm:px-6">
+          <Alert variant="danger" className="mx-auto flex max-w-5xl flex-wrap items-center gap-3 py-2 text-xs font-semibold">
+            <span className="flex-1">{submitError}</span>
+            <Button size="sm" variant="outline" onClick={submit}>
+              Retry submit
+            </Button>
           </Alert>
         </div>
       )}
@@ -502,7 +562,7 @@ function ExamRuntime({ session }) {
         open={exitOpen}
         onOpenChange={setExitOpen}
         title="Leave this paper?"
-        description={`Your answers so far are saved and you can pick it up from the dashboard. The timer keeps running while you are away: ${formatTime(remaining)} left, and the paper submits itself at zero.`}
+        description={`${autosave.pendingCount ? `${autosave.pendingCount} answer(s) are still saving and will keep retrying on this device. ` : 'Your answers so far are saved. '}You can pick it up from the dashboard. The timer keeps running while you are away: ${formatTime(remaining)} left, and the paper submits itself at zero.`}
         confirmLabel="Leave"
         cancelLabel="Keep going"
         tone="danger"
@@ -659,6 +719,12 @@ function ExamRuntime({ session }) {
             </div>
           )}
 
+          {autosave.pendingCount > 0 && (
+            <Alert variant="warning" className="py-2.5 text-xs">
+              {autosave.pendingCount} answer{autosave.pendingCount === 1 ? ' is' : 's are'} still saving.
+              Submitting will wait for {autosave.pendingCount === 1 ? 'it' : 'them'}; if saving fails, the paper stays open here.
+            </Alert>
+          )}
           <Alert variant="danger" className="py-2.5 text-xs">
             Submitting is final. Unanswered questions are scored as incorrect.
           </Alert>
@@ -700,6 +766,8 @@ function ExamRuntimePage() {
 
   useEffect(() => {
     if (session?.status === 'submitted') {
+      clearAnswerQueue(`student:${id}`);
+      clearAnswerQueue(`post-utme:${id}`);
       navigate(`/exam/${id}/result`, { replace: true });
     }
   }, [session?.status, id, navigate]);

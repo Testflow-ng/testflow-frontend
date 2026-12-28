@@ -6,6 +6,7 @@ import ExamStartDialog from '../exam/ExamStartDialog.jsx';
 import ExamCountdown from '../exam/ExamCountdown.jsx';
 import { useSubjects } from './useSubjects.js';
 import SubjectCard from './SubjectCard.jsx';
+import { arrangeSubjects } from './subjectList.js';
 
 function SubjectGrid({ filter = 'all', search = '', autoOpenSubject = '', onOpenSelection }) {
   const { user } = useAuth();
@@ -13,6 +14,7 @@ function SubjectGrid({ filter = 'all', search = '', autoOpenSubject = '', onOpen
   const { start, isStarting, error: startError, pending, enter } = useStartExam();
   const [selected, setSelected] = useState(null);
   const [autoDismissed, setAutoDismissed] = useState(false);
+  const [showEmpty, setShowEmpty] = useState(false);
 
   // Arriving from a public course page (`?subject=MTH101`): that course's
   // practice setup opens as soon as the subject list lands. Derived, not an
@@ -46,23 +48,14 @@ function SubjectGrid({ filter = 'all', search = '', autoOpenSubject = '', onOpen
   }
 
   const query = search.trim().toLowerCase();
-  const filteredSubjects =
-    subjects
-      ?.filter((s) => {
-        if (filter === 'pinned') return user?.pinnedSubjects?.includes(s.id);
-        if (filter !== 'all') return String(s.level) === filter;
-        return true;
-      })
-      .filter((s) => {
-        if (!query) return true;
-        const compactQuery = query.replace(/[\s-]+/g, '');
-        return (
-          s.code?.toLowerCase().replace(/[\s-]+/g, '').includes(compactQuery) ||
-          s.title?.toLowerCase().includes(query)
-        );
-      }) || [];
+  const { visible: filteredSubjects, hiddenEmptyCount } = arrangeSubjects(subjects, {
+    filter,
+    search,
+    pinnedIds: user?.pinnedSubjects ?? [],
+    showEmpty,
+  });
 
-  if (!filteredSubjects.length) {
+  if (!filteredSubjects.length && !hiddenEmptyCount) {
     if (query) {
       return (
         <EmptyState
@@ -100,6 +93,25 @@ function SubjectGrid({ filter = 'all', search = '', autoOpenSubject = '', onOpen
           <SubjectCard key={subject.code} subject={subject} onSelect={setSelected} />
         ))}
       </div>
+
+      {hiddenEmptyCount > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-dashed border-border bg-surface px-5 py-4">
+          <p className="text-sm text-muted">
+            {hiddenEmptyCount} course{hiddenEmptyCount === 1 ? ' is' : 's are'} still being added and
+            {hiddenEmptyCount === 1 ? ' has' : ' have'} no questions yet.
+          </p>
+          <Button variant="outline" size="sm" onClick={() => setShowEmpty(true)}>
+            Show them
+          </Button>
+        </div>
+      )}
+      {showEmpty && filter === 'all' && !query && (
+        <div className="flex justify-end">
+          <Button variant="ghost" size="sm" onClick={() => setShowEmpty(false)}>
+            Hide courses with no questions
+          </Button>
+        </div>
+      )}
 
       {/* The dialog closes the moment a session exists, so the countdown is
           not layered over a sheet that is still on screen behind it. */}

@@ -35,7 +35,7 @@ function OfflineBanner() {
       />
       <WifiOff size={14} className="text-score-mid" aria-hidden="true" />
       <span className="text-[13px] font-medium text-score-mid">
-        Offline. Answers are saved and will sync.
+        Offline. Exam answers are kept on this device and sent when you reconnect.
       </span>
     </div>
   );
