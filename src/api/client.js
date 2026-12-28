@@ -49,15 +49,74 @@ const readCookie = (name) => {
   const match = document.cookie.split('; ').find((c) => c.startsWith(`${name}=`));
   return match ? decodeURIComponent(match.slice(name.length + 1)) : null;
 };
+
+// The CSRF cookie is set by the API host (api.testflow.com.ng). Unless
+// COOKIE_DOMAIN shares it across subdomains, JS on www/tenant hosts cannot
+// read it, so echoing the cookie alone sends no token and every unsafe
+// cookie-authenticated request fails CSRF enforcement. The auth endpoints
+// also return the token in the body; keep it in memory (never persisted)
+// and fall back to fetching it from the session's /me endpoint.
+const csrfTokens = { platform: null, tenant: null };
+const csrfFetches = { platform: null, tenant: null };
+
+const headerValue = (headers, name) => headers?.get?.(name) ?? headers?.[name];
+const setHeader = (config, name, value) => {
+  if (typeof config.headers?.set === 'function') config.headers.set(name, value);
+  else config.headers[name] = value;
+};
+const isTenantRequest = (config) =>
+  Boolean(headerValue(config?.headers, 'X-Tenant-Host')) || (config?.url ?? '').includes('/api/v1/public/');
+const csrfScope = (config) => (isTenantRequest(config) ? 'tenant' : 'platform');
+const cookieToken = (scope) => readCookie(scope === 'tenant' ? 'tfo_csrf' : 'tf_csrf');
+
+// Pre-session endpoints the backend exempts from the token check; fetching
+// /me before them would only add a guaranteed 401.
+const CSRF_EXEMPT = [
+  '/api/auth/login', '/api/auth/register', '/api/auth/forgot-password', '/api/auth/reset-password',
+  '/api/auth/verify-email', '/api/auth/resend-verification', '/api/auth/oauth/token',
+  '/api/auth/refresh', '/api/ads/auth/login', '/api/ads/auth/register',
+  '/api/v1/public/auth/login', '/api/v1/public/auth/register',
+  '/api/v1/public/auth/google/complete', '/api/v1/public/auth/testflow/complete',
+  '/api/v1/public/auth/refresh',
+];
+const isCsrfExempt = (url = '') => CSRF_EXEMPT.some((path) => url.split('?')[0].endsWith(path));
+
+const captureCsrfToken = (response) => {
+  const token = response?.data?.csrfToken;
+  if (typeof token === 'string' && token) csrfTokens[csrfScope(response.config)] = token;
+  return token;
+};
+
+/** Current in-memory/cookie token for a scope, for non-axios callers (analytics). */
+export const currentCsrfToken = (scope = 'platform') => csrfTokens[scope] ?? cookieToken(scope);
+
+const fetchCsrfToken = (config) => {
+  const scope = csrfScope(config);
+  if (!csrfFetches[scope]) {
+    const tenantHost = headerValue(config?.headers, 'X-Tenant-Host');
+    const request = scope === 'tenant'
+      ? apiClient.get('/api/v1/public/auth/me', tenantHost ? { headers: { 'X-Tenant-Host': tenantHost } } : undefined)
+      : apiClient.get('/api/auth/me');
+    csrfFetches[scope] = request
+      .then((res) => captureCsrfToken(res) ?? csrfTokens[scope])
+      .catch(() => null)
+      .finally(() => { csrfFetches[scope] = null; });
+  }
+  return csrfFetches[scope];
+};
+
 apiClient.interceptors.request.use(async (config) => {
   if (mockReady) {
     const adapter = await mockReady;
     if (adapter) config.adapter = adapter;
   }
   if (['post', 'put', 'patch', 'delete'].includes((config.method ?? 'get').toLowerCase())) {
-    // An organisation site sends its own token (set by tenantApi); everything else uses Testflow's.
-    const token = readCookie('tf_csrf');
-    if (token && !config.headers['X-CSRF-Token']) config.headers['X-CSRF-Token'] = token;
+    if (!headerValue(config.headers, 'X-CSRF-Token')) {
+      const scope = csrfScope(config);
+      let token = csrfTokens[scope] ?? cookieToken(scope);
+      if (!token && !isCsrfExempt(config.url)) token = await fetchCsrfToken(config);
+      if (token) setHeader(config, 'X-CSRF-Token', token);
+    }
   }
   if ((config.method ?? 'get').toLowerCase() === 'post' && /\/organizations\/?$/.test(config.url ?? '')) {
     const fp = await deviceFingerprint();
@@ -91,11 +150,32 @@ const isAuthFlowUrl = (url = '') =>
 
 let refreshPromise = null;
 
+const clearCsrfHeader = (config) => {
+  if (typeof config.headers?.delete === 'function') config.headers.delete('X-CSRF-Token');
+  else if (config.headers) delete config.headers['X-CSRF-Token'];
+};
+
 apiClient.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    captureCsrfToken(response);
+    return response;
+  },
   async (error) => {
     const original = error.config;
     const status = error.response?.status;
+
+    // A CSRF rejection means the handler never ran, so one retry is safe:
+    // fetch the session's current token (the cookie may be unreadable on
+    // this host, cleared, or rotated by a refresh in another tab) and resend.
+    if (status === 403 && error.response?.data?.error?.code === 'CSRF_TOKEN' && original && !original._csrfRetry) {
+      original._csrfRetry = true;
+      csrfTokens[csrfScope(original)] = null;
+      const token = await fetchCsrfToken(original);
+      if (token) {
+        setHeader(original, 'X-CSRF-Token', token);
+        return apiClient(original);
+      }
+    }
 
     if (status === 401 && original && !original._retry && !isAuthFlowUrl(original.url)) {
       original._retry = true;
@@ -108,6 +188,7 @@ apiClient.interceptors.response.use(
         if (tenantHost) {
           const csrf = readCookie('tfo_csrf');
           await apiClient.post('/api/v1/public/auth/refresh', {}, { headers: { 'X-Tenant-Host': tenantHost, ...(csrf ? { 'X-CSRF-Token': csrf } : {}) } });
+          clearCsrfHeader(original); // refresh rotated the token
           return apiClient(original);
         }
         if (!refreshPromise) {
@@ -116,6 +197,7 @@ apiClient.interceptors.response.use(
           });
         }
         await refreshPromise;
+        clearCsrfHeader(original); // refresh rotated the token
         return apiClient(original);
       } catch {
         // Refresh failed (expired session or backend down) .fall through to
