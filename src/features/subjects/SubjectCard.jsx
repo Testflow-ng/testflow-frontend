@@ -1,11 +1,14 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Pencil, Star } from 'lucide-react';
+import { ArrowRight, Bell, Check, Pencil, Star } from 'lucide-react';
 import { Badge, IconButton } from '../../components/ui/index.js';
 import { ICON } from '../../components/ui/iconProps.js';
 import { cn } from '../../utils/cn.js';
 import { useAuth } from '../auth/useAuth.js';
 import { subjectMeta } from './subjectMeta.js';
 import { useTogglePin } from './useSubjects.js';
+import { libraryApi } from '../library/api.js';
+import { courseSlugFromCode } from '../library/courseSlug.js';
 
 /** Subject tile. Whole card starts practice; pin (students) or manage (admins) sits in the corner and never starts an exam. */
 function SubjectCard({ subject, onSelect }) {
@@ -18,6 +21,26 @@ function SubjectCard({ subject, onSelect }) {
   const isAdmin = ['admin', 'super_admin'].includes(user?.role);
   const isPinned = user?.pinnedSubjects?.includes(subject.id);
   const inert = empty && !isAdmin;
+  const [notifyState, setNotifyState] = useState('idle'); // idle | sending | sent | error
+
+  const notify = async (e) => {
+    e.stopPropagation();
+    if (notifyState === 'sending' || notifyState === 'sent') return;
+    setNotifyState('sending');
+    try {
+      const slug = courseSlugFromCode(subject.code);
+      if (!slug) throw new Error('Unknown course code');
+      await libraryApi.requestMaterial(slug, {
+        materialType: 'questions',
+        message: `Notify me when practice questions for ${subject.code} are added.`,
+        ...(user?.fullName ? { name: user.fullName } : {}),
+        ...(user?.email ? { email: user.email } : {}),
+      });
+      setNotifyState('sent');
+    } catch {
+      setNotifyState('error');
+    }
+  };
 
   const open = () => !inert && onSelect(subject);
 
@@ -70,16 +93,39 @@ function SubjectCard({ subject, onSelect }) {
         <h3 className="mt-1 line-clamp-2 break-words font-heading text-[1.05rem] font-bold leading-snug tracking-tight text-foreground-strong">
           {subject.title}
         </h3>
-        {empty && <p className="mt-1.5 text-[13px] leading-relaxed text-muted">We are adding content for this subject. Check back soon.</p>}
+        {empty && (
+          <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
+            No questions yet. Tap Notify me and we will email you when practice questions land.
+          </p>
+        )}
       </div>
 
       <div className="flex items-center justify-between gap-3">
         <Badge variant={empty ? 'outline' : 'sage'}>{empty ? 'Empty' : `${count} questions`}</Badge>
-        {!inert && (
-          <span className="inline-flex items-center gap-1.5 text-[13px] font-bold text-primary">
-            {empty && isAdmin ? 'View management' : 'Start practice'}
-            <ArrowRight {...ICON} className="transition-transform [@media(hover:hover)]:group-hover:translate-x-0.5" />
-          </span>
+        {empty && !isAdmin ? (
+          <button
+            type="button"
+            onClick={notify}
+            disabled={notifyState === 'sending' || notifyState === 'sent'}
+            className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-[13px] font-bold text-primary transition-colors hover:border-border-strong disabled:opacity-70"
+            aria-live="polite"
+          >
+            {notifyState === 'sent' ? <Check {...ICON} /> : <Bell {...ICON} />}
+            {notifyState === 'sent'
+              ? 'You are on the list'
+              : notifyState === 'sending'
+                ? 'Adding you…'
+                : notifyState === 'error'
+                  ? 'Did not send. Tap to retry'
+                  : 'Notify me'}
+          </button>
+        ) : (
+          !inert && (
+            <span className="inline-flex items-center gap-1.5 text-[13px] font-bold text-primary">
+              {empty && isAdmin ? 'View management' : 'Start practice'}
+              <ArrowRight {...ICON} className="transition-transform [@media(hover:hover)]:group-hover:translate-x-0.5" />
+            </span>
+          )
         )}
       </div>
     </div>

@@ -17,20 +17,16 @@ import {
 import LandingNav from '../components/landing/LandingNav.jsx';
 import LandingFooter from '../components/landing/LandingFooter.jsx';
 import { REGISTER_PATH } from '../features/auth/paths.js';
+import { usePublicStats } from '../features/landing/usePublicStats.js';
 import './landing.css';
 
-const STATS = [
-  ['1,500+', 'Questions in the bank'],
-  ['1,300+', 'Students practicing'],
-  ['500+', 'Tests completed'],
-  ['50+', 'Courses covered'],
-];
-
+// Course areas, not specific codes: only advertise a code when its bank has
+// questions. Stats below come live from /api/public/stats.
 const SUBJECTS = [
-  { name: 'MTH101 · Mathematics', topics: 'Algebra · Calculus · Statistics', Icon: Sigma },
-  { name: 'GST101 · Use of English', topics: 'Grammar · Comprehension · Usage', Icon: Languages },
-  { name: 'BIO101 · Biology', topics: 'Cells · Genetics · Ecology', Icon: Sprout },
-  { name: 'CHM101 · Chemistry', topics: 'Atoms · Reactions · Equations', Icon: FlaskConical },
+  { name: 'Mathematics', topics: 'Algebra · Calculus · Statistics', Icon: Sigma },
+  { name: 'Use of English', topics: 'Grammar · Comprehension · Usage', Icon: Languages },
+  { name: 'Biology', topics: 'Cells · Genetics · Ecology', Icon: Sprout },
+  { name: 'Chemistry', topics: 'Atoms · Reactions · Equations', Icon: FlaskConical },
 ];
 
 const STEPS = [
@@ -47,11 +43,12 @@ const FAQS = [
   ['What if I’m starting from scratch?', 'That’s a good place to begin. Start with the basics, use the explanations to close gaps and build up at your own pace. You don’t need to know it all already.'],
 ];
 
-const PLAN_BARS = [['MTH101', 72], ['GST101', 64], ['BIO101', 48]];
+const PLAN_BARS = [['Maths', 72], ['English', 64], ['Biology', 48]];
 const WEEK_COLS = [28, 50, 42, 70, 40, 62, 100];
 const GROWTH_BARS = [20, 30, 25, 45, 55, 75, 100];
 
 function HomePage() {
+  const stats = usePublicStats();
   const { hash } = useLocation();
   const [openFaq, setOpenFaq] = useState(() => new Set(FAQS.map((_, i) => i)));
 
@@ -154,7 +151,7 @@ function HomePage() {
           <div className="ticker" role="region" aria-label="Testflow in numbers">
             <div className="ticker-track">
               {[0, 1].map((copy) =>
-                STATS.map(([value, label]) => (
+                stats.map(([value, label]) => (
                   <span key={`${copy}-${label}`} aria-hidden={copy === 1 ? 'true' : undefined}>
                     <b>{value}</b> {label}
                   </span>

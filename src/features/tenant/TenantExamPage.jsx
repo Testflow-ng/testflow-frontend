@@ -12,6 +12,8 @@ import { tenantApi } from './tenantApi.js';
 import { OFFLINE_MESSAGE, shouldShowStrictRules } from './examIntegrity.js';
 import { useExamIntegrity } from './useExamIntegrity.js';
 import { ExamWatermark, StrictExamRules } from './ExamIntegrity.jsx';
+import SaveStatus from '../../components/exam/SaveStatus.jsx';
+import { readAnswerQueue, useAnswerAutosave } from '../../hooks/useAnswerAutosave.js';
 
 const LETTERS = 'ABCDEF';
 const clock = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
@@ -41,7 +43,12 @@ function TenantExamPage() {
       const a = await tenantApi.startExam(id, accessCode ? { accessCode } : {});
       fetchedAt.current = Date.now();
       setAttempt(a);
-      setAnswers(Object.fromEntries((a.answers ?? []).map((row) => [row.questionId, row.selectedIndex])));
+      const merged = Object.fromEntries((a.answers ?? []).map((row) => [row.questionId, row.selectedIndex]));
+      // Answers queued on this device are newer than the server copy.
+      for (const entry of readAnswerQueue(`tenant:${hostname}:${a.id}`)) {
+        if (entry.payload.questionId) merged[entry.payload.questionId] = entry.payload.selectedIndex;
+      }
+      setAnswers(merged);
       setLeft(a.remainingSeconds);
       // Strict exam: show the rules before any question, including a paper
       // resumed after strict mode was switched on. A sitting that already
@@ -56,7 +63,7 @@ function TenantExamPage() {
       else if (c === 'EXAM_CLOSED') { setInfo(e.message || 'This exam is closed.'); setPhase('error'); }
       else { setInfo(e.message || 'Could not start this exam.'); setPhase('error'); }
     }
-  }, [id, code]);
+  }, [id, code, hostname]);
 
   // Starting is a request, so its state changes happen after the response, not inside this effect.
   // eslint-disable-next-line react-hooks/set-state-in-effect, react-hooks/exhaustive-deps
@@ -77,26 +84,56 @@ function TenantExamPage() {
     onCopyBlocked: (message) => toast.warning(message),
   });
 
+  const finishRef = useRef(null);
+  const autosave = useAnswerAutosave({
+    scope: attempt ? `tenant:${hostname}:${attempt.id}` : null,
+    send: useCallback(
+      (payload) => tenantApi.saveAnswer(attempt?.id, payload),
+      [attempt?.id],
+    ),
+    onTerminalError: useCallback(() => {
+      // Time up or already submitted server-side: go to the real result.
+      finishRef.current?.();
+    }, []),
+  });
+
   const finish = useCallback(async () => {
     if (submitted.current || !attempt) return;
     submitted.current = true;
     setBusy(true);
     setLeaving(true);
     try {
+      // Queued answers must land before scoring; if they cannot, stay here.
+      const drained = await autosave.flush();
+      if (!drained) {
+        submitted.current = false;
+        setBusy(false);
+        setLeaving(false);
+        setInfo('Some answers have not saved yet, so the exam was not submitted. Check your connection, then tap Submit exam again.');
+        return;
+      }
       await tenantApi.submit(attempt.id);
+      autosave.clear();
       integrity.clearQueue();
       qc.invalidateQueries({ queryKey: ['tenant', hostname] });
       navigate(`/results/${attempt.id}`, { replace: true });
     } catch (e) {
+      if (e.code === 'ATTEMPT_CLOSED' || e.code === 'EXAM_ENDED') {
+        autosave.clear();
+        integrity.clearQueue();
+        qc.invalidateQueries({ queryKey: ['tenant', hostname] });
+        navigate(`/results/${attempt.id}`, { replace: true });
+        return;
+      }
+      // Stay on the paper with answers intact and let them retry.
       submitted.current = false;
       setBusy(false);
       setLeaving(false);
-      setInfo(e.message || 'Could not submit. Try again.');
+      setInfo(e.message || 'Could not submit. Your answers are still here. Try again.');
     }
-  }, [attempt, hostname, navigate, qc, integrity]);
+  }, [attempt, hostname, navigate, qc, integrity, autosave]);
 
   // The server owns the clock; this only counts down what it said was left, and submits at zero.
-  const finishRef = useRef(finish);
   useEffect(() => { finishRef.current = finish; }, [finish]);
   useEffect(() => {
     if (phase !== 'sitting') return undefined;
@@ -111,7 +148,8 @@ function TenantExamPage() {
 
   const choose = (qid, index) => {
     setAnswers((a) => ({ ...a, [qid]: index }));
-    tenantApi.saveAnswer(attempt.id, { questionId: qid, selectedIndex: index }).catch((e) => { if (e.code === 'EXAM_ENDED') finish(); });
+    // Queued on device first, retried until the server accepts it.
+    autosave.enqueue(String(qid), { questionId: qid, selectedIndex: index });
   };
 
   const pay = async () => {
@@ -211,6 +249,7 @@ function TenantExamPage() {
         <h1 className="truncate font-heading text-lg font-extrabold text-foreground-strong">{attempt.examTitle}</h1>
         <span className={`rounded-full px-3 py-1 font-mono text-sm font-bold ${left < 60 ? 'bg-danger/10 text-danger' : 'bg-surface-strong text-foreground-strong'}`} role="timer" aria-label="Time left">{clock(left)}</span>
       </div>
+      <div className="mb-2 flex justify-end"><SaveStatus autosave={autosave} /></div>
       <ProgressBar value={answered} max={attempt.totalQuestions} size="sm" tone="accent" className="mb-5" />
       {integrity.offline && <Banner variant="warning" className="mb-4">{OFFLINE_MESSAGE}</Banner>}
       {integrity.warning && dismissedWarningFor !== integrity.focusLossCount && (

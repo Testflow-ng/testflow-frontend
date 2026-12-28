@@ -5,13 +5,26 @@ import { SITE_URL } from '../../features/ads/adsSeo.js';
 export const EVERYBODY_API_BASE = '/api/everybody'; // may become /api/v1/everybody
 export const EVERYBODY_PLANS_PATH = `${EVERYBODY_API_BASE}/plans`;
 
-// Shown only until GET /api/everybody/plans exists (or if it fails).
+// Fallback only if GET /api/everybody/plans fails. Must match live pricing:
+// Free ₦0, Pro ₦2,000/mo, Studio ₦7,000/mo (verified against the API 2026-12-28).
 export const EVERYBODY_FALLBACK_PLANS = [
-  { key: 'pro', name: 'Pro', priceMinor: 700000, currency: 'NGN', interval: 'month', adsEnabled: true, available: true },
-  { key: 'studio', name: 'Studio', priceMinor: 2000000, currency: 'NGN', interval: 'month', adsEnabled: false, available: true },
+  { key: 'free', name: 'Free', priceMinor: 0, currency: 'NGN', interval: 'month', adsEnabled: true, available: true },
+  { key: 'pro', name: 'Pro', priceMinor: 200000, currency: 'NGN', interval: 'month', adsEnabled: true, available: true },
+  { key: 'studio', name: 'Studio', priceMinor: 700000, currency: 'NGN', interval: 'month', adsEnabled: false, available: true },
 ];
 
 const PLAN_COPY = {
+  free: {
+    blurb: 'Start your own branded CBT portal and run your first exams. No card needed.',
+    points: [
+      'Your own CBT site at yourname.testflow.com.ng',
+      'Your name, logo and brand colours',
+      'Up to 3 exams',
+      'Automatic marking and instant student results',
+      '14-day free Studio trial when you start',
+    ],
+    cta: 'Start free',
+  },
   pro: {
     blurb: 'Your own branded CBT portal for running unlimited exams. Simple and fast for schools, tutors, and academies.',
     points: [
@@ -45,7 +58,8 @@ export const EVERYBODY_FAQS = [
   ['What is Live CBT?', 'Live CBT lets all your students start an exam at the exact same scheduled date and time with a synchronized countdown timer, just like a real-world national exam.'],
   ['Can I use my own domain?', 'Yes. Every organisation gets a free address at yourname.testflow.com.ng, and you can also connect your own custom domain (like cbt.yourschool.com).'],
   ['Is my students’ data separate from other organisations?', 'Yes. Each organisation’s students, questions, exams, and results are kept completely private and isolated.'],
-  ['What happens if my subscription expires?', 'Your data is kept safe. Your workspace becomes read-only until you renew, so nothing is ever deleted.'],
+  ['Is there a free plan or trial?', 'Yes. Every new platform starts with a 14-day free Studio trial, then moves to the Free plan unless you choose Pro or Studio. The Free plan stays free, with up to 3 exams.'],
+  ['What happens if my subscription expires?', 'Your data is kept safe and nothing is deleted. You move to the Free plan, and you can upgrade again whenever you are ready.'],
   ['Which devices work for my students?', 'Any smartphone, tablet, laptop, or desktop computer. Students take exams directly in their browser without downloading any apps.'],
 ];
 
@@ -155,7 +169,7 @@ export const everybodyConfig = {
       lead: 'Launch your own branded CBT portal in minutes: your name, your colours, your exams, your students. Timed mock tests, Live CBT sessions, and optional exam fee collection.',
       primary: { label: 'Create your platform', to: `${PRODUCT_PATH}/register` },
       secondary: { label: 'See plans', to: `${PRODUCT_PATH}#plans` },
-      note: 'Pro from ₦7,000 a month. Studio is ad-free.',
+      note: 'Start free with a 14-day Studio trial. Pro from ₦2,000 a month.',
       visual: 'builder',
     },
     {
@@ -191,7 +205,7 @@ export const everybodyConfig = {
       accent: 'first exam.',
       steps: [
         { title: 'Register', text: 'Create your organization CBT portal account in under a minute.' },
-        { title: 'Pick a plan', text: 'Choose Pro for unlimited exams or Studio for paid exams and Live CBT.' },
+        { title: 'Start free', text: 'Your 14-day Studio trial starts right away. Stay on Free, or choose Pro or Studio when you are ready.' },
         { title: 'Brand your site', text: 'Add your school or centre name, logo, custom theme and colours.' },
         { title: 'Add questions & launch', text: 'Upload questions via CSV or question banks, set timers, and share your exam link.' },
       ],
@@ -226,24 +240,25 @@ export const everybodyConfig = {
       type: 'plans',
       id: 'plans',
       eyebrow: 'Transparent pricing',
-      title: 'Two plans.',
-      accent: 'One clear choice.',
-      side: 'Pro is for unlimited anytime exams. Studio unlocks paid exam monetization, Live CBT sessions, and zero ads.',
+      title: 'Three plans.',
+      accent: 'Start free.',
+      side: 'Every new platform gets a 14-day free Studio trial. Free keeps you running with up to 3 exams, Pro is for unlimited anytime exams, and Studio unlocks paid exam monetization, Live CBT sessions, and zero ads.',
       cta: { to: `${PRODUCT_PATH}/register` },
       comparison: {
         rows: [
-          ['Your own CBT portal on testflow.com.ng', true, true],
-          ['Your name, logo and brand colours', true, true],
-          ['Unlimited exams students take anytime', true, true],
-          ['Question banks to store & reuse questions', true, true],
-          ['CSV and bulk question imports', true, true],
-          ['Instant automatic marking & result exports', true, true],
-          ['Broadcast announcements to students', true, true],
-          ['Student question report & review queue', true, true],
-          ['Charge for exams, paid straight to your bank', false, true],
-          ['Live CBT: everyone starts together at set time', false, true],
-          ['Custom domain support (cbt.yourschool.com)', false, true],
-          ['100% ad-free for all your students', false, true],
+          ['Your own CBT portal on testflow.com.ng', true, true, true],
+          ['Your name, logo and brand colours', true, true, true],
+          ['Up to 3 exams', true, true, true],
+          ['Unlimited exams students take anytime', false, true, true],
+          ['Question banks to store & reuse questions', false, true, true],
+          ['CSV and bulk question imports', false, true, true],
+          ['Instant automatic marking & result exports', true, true, true],
+          ['Broadcast announcements to students', false, true, true],
+          ['Student question report & review queue', false, true, true],
+          ['Charge for exams, paid straight to your bank', false, false, true],
+          ['Live CBT: everyone starts together at set time', false, false, true],
+          ['Custom domain support (cbt.yourschool.com)', false, false, true],
+          ['100% ad-free for all your students', false, false, true],
         ],
       },
     },
@@ -255,7 +270,7 @@ export const everybodyConfig = {
       accent: 'today.',
       text: 'Your name. Your colours. Your exams.',
       cta: { label: 'Create your platform', to: `${PRODUCT_PATH}/register` },
-      small: 'Pro from ₦7,000 a month. Studio is ad-free.',
+      small: 'Start free with a 14-day Studio trial. Pro from ₦2,000 a month.',
       crossLink: { before: 'Want to reach students instead?', label: 'Advertise with TestFlow', to: '/ads' },
     },
   ],

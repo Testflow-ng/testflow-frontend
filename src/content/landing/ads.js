@@ -33,11 +33,12 @@ export const adsConfig = {
     {
       type: 'trust',
       label: 'TestFlow audience',
+      liveStats: true,
       items: [
-        ['1,300+', 'Students practicing'],
-        ['500+', 'Tests completed'],
-        ['50+', 'Courses covered'],
-        ['1,500+', 'Questions in the bank'],
+        ['5,500+', 'Students practicing'],
+        ['31,500+', 'Tests completed'],
+        ['38', 'Courses covered'],
+        ['3,400+', 'Questions in the bank'],
       ],
     },
     { type: 'howItWorks', id: 'how-it-works', eyebrow: 'Four small steps', title: 'From idea to', accent: 'in front of students.', steps: ADS_STEPS },
