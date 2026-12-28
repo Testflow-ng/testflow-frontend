@@ -4,6 +4,8 @@
  * guest page views to later activity; the server attaches the user id from
  * the session cookie, never from this payload.
  */
+import { currentCsrfToken } from '../api/client.js';
+
 const ANON_KEY = 'tf_anon_id';
 const SESSION_KEY = 'tf_session_id';
 const MAX_QUEUE = 50;
@@ -45,16 +47,10 @@ const apiBase = () => {
   return raw || (import.meta.env.PROD ? 'https://api.testflow.com.ng' : 'http://localhost:5001');
 };
 
-const readCookie = (name) => {
-  if (typeof document === 'undefined') return null;
-  const match = document.cookie.split('; ').find((c) => c.startsWith(`${name}=`));
-  return match ? decodeURIComponent(match.slice(name.length + 1)) : null;
-};
-
 export const flushEvents = () => {
   if (!queue.length || typeof window === 'undefined') return;
   const events = queue.splice(0, queue.length);
-  const csrf = readCookie('tf_csrf') || readCookie('tfo_csrf');
+  const csrf = currentCsrfToken('platform') || currentCsrfToken('tenant');
   fetch(`${apiBase()}/api/events`, {
     method: 'POST',
     credentials: 'include',
