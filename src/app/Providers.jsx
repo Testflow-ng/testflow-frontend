@@ -5,7 +5,8 @@ import { router } from '../routes/router.jsx';
 import AuthProvider from '../features/auth/AuthProvider.jsx';
 import AppBoot from './AppBoot.jsx';
 import { ToastProvider } from '../components/ui/Toast.jsx';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
+import { trackPageView } from '../utils/analytics.js';
 import PageLoader from '../components/PageLoader.jsx';
 // Tenant site is a separate product: students on testflow.com.ng never download it.
 const TenantApp = lazy(() => import('../features/tenant/TenantApp.jsx'));
@@ -15,6 +16,13 @@ import { detectTenant } from '../features/tenant/detect.js';
 const tenant = detectTenant();
 
 function Providers() {
+  // Product analytics page views (no dashboard UI change): initial load plus
+  // every router navigation. Tenant sites report from their own app shell.
+  useEffect(() => {
+    if (tenant) return undefined;
+    trackPageView(router.state.location.pathname);
+    return router.subscribe((state) => trackPageView(state.location.pathname));
+  }, []);
   if (tenant) {
     return (
       <QueryClientProvider client={queryClient}>

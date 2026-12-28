@@ -5,6 +5,7 @@ import './global.css';
 import Providers from './app/Providers.jsx';
 import { runAppReset } from './appReset.js';
 import { initPwa } from './pwa.js';
+import { installErrorTracking } from './utils/analytics.js';
 
 const rootElement = document.getElementById('root');
 
@@ -14,6 +15,7 @@ if (!rootElement) {
 
 runAppReset().then((reloading) => {
   if (reloading) return;
+  installErrorTracking();
   initPwa();
   createRoot(rootElement).render(
     <StrictMode>
