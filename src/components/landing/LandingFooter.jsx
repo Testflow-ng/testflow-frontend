@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ORG_NAME, ORG_PATH, PRODUCT_NAME_PUBLIC, PRODUCT_PATH } from '../../constants/products.js';
+import { ORG_NAME, ORG_PATH } from '../../constants/products.js';
 import Logo from '../Logo.jsx';
 import { WAITLIST_EMAIL } from '../../features/waitlist/waitlist.js';
 import { WHATSAPP_CHANNEL_URL } from '../../constants/social.js';
@@ -32,7 +32,8 @@ function LandingFooter() {
           </div>
           <div>
             <h4>Products</h4>
-            <Link to={PRODUCT_PATH}>{PRODUCT_NAME_PUBLIC}</Link>
+            {/* Testflow for Everyone is now Testflow Studio (2026-12-31).
+            <Link to={PRODUCT_PATH}>{PRODUCT_NAME_PUBLIC}</Link> */}
             <Link to="/ads">Advertise with TestFlow</Link>
             <Link to="/ads/terms">Advertising terms</Link>
             <Link to="/ads/rules">Ad content rules</Link>
