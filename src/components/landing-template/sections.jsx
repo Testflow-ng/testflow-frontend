@@ -6,7 +6,7 @@ import { BrowserFrame } from './visuals.jsx';
 import { VISUALS } from './visualMap.js';
 import { formatMoney } from '../../features/landing/format.js';
 import { useAuth } from '../../features/auth/useAuth.js';
-import { useOrganizations } from '../../features/workspace/useWorkspace.js';
+// import { useOrganizations } from '../../features/workspace/useWorkspace.js';
 import { usePublicStats } from '../../features/landing/usePublicStats.js';
 
 const Heading = ({ eyebrow, title, accent, side, as: Tag = 'h2' }) => (
@@ -23,7 +23,8 @@ const Heading = ({ eyebrow, title, accent, side, as: Tag = 'h2' }) => (
 
 export function Hero({ section, plans }) {
   const { isAuthenticated } = useAuth();
-  const { data: orgs } = useOrganizations();
+  // const { data: orgs } = useOrganizations();
+  const orgs = null;
   const hasOrg = Boolean(Array.isArray(orgs) && orgs.length > 0);
   const Visual = VISUALS[section.visual];
   const img = section.image;
@@ -306,7 +307,8 @@ export function Faq({ section }) {
 
 export function FinalCta({ section, plans }) {
   const { isAuthenticated } = useAuth();
-  const { data: orgs } = useOrganizations();
+  // const { data: orgs } = useOrganizations();
+  const orgs = null;
   const hasOrg = Boolean(Array.isArray(orgs) && orgs.length > 0);
 
   let cta = section.cta;

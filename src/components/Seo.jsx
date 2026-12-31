@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { EDDYRUS_SEO } from '../content/landing/eddyrus.js';
-import { EVERYBODY_EXTRA_PAGES, EVERYBODY_SEO } from '../content/landing/everybody.js';
+// import { EVERYBODY_EXTRA_PAGES, EVERYBODY_SEO } from '../content/landing/everybody.js';
 import { ADS_OG_ALT, ADS_OG_IMAGE, ADS_PAGES } from '../features/ads/adsSeo.js';
 
 const SITE_URL = 'https://www.testflow.com.ng';
@@ -10,10 +10,10 @@ const MAIN_OG_ALT = 'Have you studied today? Testflow.';
 
 const PAGES = {
   [EDDYRUS_SEO.route]: EDDYRUS_SEO,
-  [EVERYBODY_SEO.route]: EVERYBODY_SEO,
-  ...Object.fromEntries(
-    Object.entries(EVERYBODY_EXTRA_PAGES).map(([path, page]) => [path, { ...page, image: EVERYBODY_SEO.image, imageAlt: EVERYBODY_SEO.imageAlt }]),
-  ),
+  // [EVERYBODY_SEO.route]: EVERYBODY_SEO,
+  // ...Object.fromEntries(
+  //   Object.entries(EVERYBODY_EXTRA_PAGES).map(([path, page]) => [path, { ...page, image: EVERYBODY_SEO.image, imageAlt: EVERYBODY_SEO.imageAlt }]),
+  // ),
   ...Object.fromEntries(
     Object.entries(ADS_PAGES).map(([path, page]) => [path, { ...page, image: ADS_OG_IMAGE, imageAlt: ADS_OG_ALT }]),
   ),

@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight, Building2, Menu, X } from 'lucide-react';
 import Logo from '../Logo.jsx';
 import { useAuth } from '../../features/auth/useAuth.js';
-import { useOrganizations } from '../../features/workspace/useWorkspace.js';
+// import { useOrganizations } from '../../features/workspace/useWorkspace.js';
 import { LOGIN_PATH, REGISTER_PATH } from '../../features/auth/paths.js';
 
 const DEFAULT_LINKS = [
@@ -24,7 +24,9 @@ function LandingNav({
   const { isAuthenticated } = useAuth();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
-  const { data: orgs } = useOrganizations();
+  // Testflow for Everyone is now Testflow Studio (2026-12-31). Commented out, not deleted. No one has a workspace here any more.
+  // const { data: orgs } = useOrganizations();
+  const orgs = null;
   const hasOrg = Boolean(Array.isArray(orgs) && orgs.length > 0);
   const org = hasOrg ? orgs[0] : null;
 

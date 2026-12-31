@@ -5,11 +5,13 @@ import { router } from '../routes/router.jsx';
 import AuthProvider from '../features/auth/AuthProvider.jsx';
 import AppBoot from './AppBoot.jsx';
 import { ToastProvider } from '../components/ui/Toast.jsx';
-import { lazy, Suspense, useEffect } from 'react';
+import { useEffect } from 'react';
 import { trackPageView } from '../utils/analytics.js';
-import PageLoader from '../components/PageLoader.jsx';
+// import PageLoader from '../components/PageLoader.jsx';
+import MovedToStudio from '../pages/MovedToStudio.jsx';
 // Tenant site is a separate product: students on testflow.com.ng never download it.
-const TenantApp = lazy(() => import('../features/tenant/TenantApp.jsx'));
+// Testflow for Everyone is now Testflow Studio (2026-12-31). Commented out, not deleted.
+// const TenantApp = lazy(() => import('../features/tenant/TenantApp.jsx'));
 import { detectTenant } from '../features/tenant/detect.js';
 
 // On an organisation's own address (grace.testflow.com.ng or their domain) the whole app is that organisation's site.
@@ -23,6 +25,8 @@ function Providers() {
     trackPageView(router.state.location.pathname);
     return router.subscribe((state) => trackPageView(state.location.pathname));
   }, []);
+  if (tenant) return <MovedToStudio />;
+  /* Testflow for Everyone is now Testflow Studio (2026-12-31). Commented out, not deleted.
   if (tenant) {
     return (
       <QueryClientProvider client={queryClient}>
@@ -32,6 +36,7 @@ function Providers() {
       </QueryClientProvider>
     );
   }
+  */
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>

@@ -4,7 +4,6 @@ import {
   Award,
   Bookmark,
   BookOpen,
-  Building2,
   Camera,
   ChevronRight,
   History,
@@ -47,7 +46,7 @@ import { cn } from '../../utils/cn.js';
 import { authApi } from '../auth/api.js';
 import { useAuth } from '../auth/useAuth.js';
 import { useSubjects, useTogglePin } from '../subjects/useSubjects.js';
-import { useOrganizations } from '../workspace/useWorkspace.js';
+// import { useOrganizations } from '../workspace/useWorkspace.js';
 
 const formatDate = (value) =>
   value ? new Date(value).toLocaleDateString(undefined, { month: 'long', year: 'numeric' }) : null;
@@ -57,8 +56,8 @@ const EMPTY_PASSWORD_FORM = { currentPassword: '', newPassword: '', confirmPassw
 function ProfilePage() {
   const { user, logout, refreshUser } = useAuth();
   const { data: subjects } = useSubjects();
-  const { data: orgs } = useOrganizations();
-  const org = Array.isArray(orgs) && orgs.length > 0 ? orgs[0] : null;
+  // const { data: orgs } = useOrganizations();
+  // const org = Array.isArray(orgs) && orgs.length > 0 ? orgs[0] : null;
   const togglePin = useTogglePin();
   const toast = useToast();
   const location = useLocation();
@@ -310,7 +309,7 @@ function ProfilePage() {
             </div>
           </section>
 
-          {/* Testflow for Everyone / Workspace */}
+          {/* Testflow for Everyone is now Testflow Studio (2026-12-31). Commented out, not deleted.
           <section aria-labelledby="everybody-workspace" className="w-full min-w-0">
             <div className="mb-2.5 flex items-center justify-between">
               <h2 id="everybody-workspace" className="text-[11px] font-bold uppercase tracking-[0.16em] text-muted">
@@ -341,6 +340,7 @@ function ProfilePage() {
               </Link>
             </Card>
           </section>
+          */}
 
           {/* Account Details */}
           <section aria-labelledby="account-details" className="w-full min-w-0">

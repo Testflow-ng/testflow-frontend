@@ -8,7 +8,8 @@ import ComingSoonPage from '../pages/ComingSoonPage.jsx';
 import PublicOnly from '../features/auth/PublicOnly.jsx';
 import { AUTH_ENABLED, WAITLIST_PATH } from '../features/auth/paths.js';
 import PageLoader from '../components/PageLoader.jsx';
-import { ORG_SLUG, PRODUCT_NAME_PUBLIC, PRODUCT_PATH, PRODUCT_SLUG } from '../constants/products.js';
+import { ORG_SLUG } from '../constants/products.js';
+import MovedToStudio from '../pages/MovedToStudio.jsx';
 import DashboardPage from '../features/dashboard/DashboardPage.jsx';
 import ExamRuntimePage from '../features/exam/ExamRuntimePage.jsx';
 import CoursesPage from '../features/subjects/CoursesPage.jsx';
@@ -18,7 +19,7 @@ import RegisterPage from '../features/auth/pages/RegisterPage.jsx';
 import ForgotPasswordPage from '../features/auth/pages/ForgotPasswordPage.jsx';
 import ResetPasswordPage from '../features/auth/pages/ResetPasswordPage.jsx';
 import VerifyEmailPage from '../features/auth/pages/VerifyEmailPage.jsx';
-import { LIBRARY_ENABLED, WEBSITE_EDITOR_ENABLED } from '../features/workspace/flags.js';
+// import { LIBRARY_ENABLED, WEBSITE_EDITOR_ENABLED } from '../features/workspace/flags.js';
 
 // Batch 2 code-split: only the student core (home, dashboard, courses, exam
 // runtime) rides in the main chunk. Admin, workspace, tenant-adjacent,
@@ -56,24 +57,26 @@ export const routes = [
       },
       { path: 'coming-soon', element: <Navigate to="/register" replace /> },
       // The link in an organisation's invitation email. It handles signed-out visitors itself.
-      { path: 'invitations/accept', ...page(() => import('../features/workspace/onboarding/AcceptInvitePage.jsx')) },
+      // { path: 'invitations/accept', ...page(() => import('../features/workspace/onboarding/AcceptInvitePage.jsx')) },
       // "Log in with Testflow": an organisation's site sends its students here to authorize.
-      { path: 'oauth/authorize', ...page(() => import('../features/auth/pages/TestflowAuthorizePage.jsx')) },
+      // { path: 'oauth/authorize', ...page(() => import('../features/auth/pages/TestflowAuthorizePage.jsx')) },
       // Internal component kit: dev only, never shipped as a public route.
       ...(import.meta.env.DEV ? [{ path: 'ui-kit', lazy: uiKit }, { path: 'ui-kit/:id', lazy: uiKit }] : []),
       // Eddyrus Media: who is behind Testflow.
       { path: ORG_SLUG, lazy: async () => ({ Component: (await import('../pages/EddyrusLandingPage.jsx')).default }), HydrateFallback: PageLoader },
       // Testflow for Everyone (marketing only). Sign-in and register stay on the waitlist.
-      { path: PRODUCT_SLUG, lazy: async () => ({ Component: (await import('../pages/EverybodyLandingPage.jsx')).default }), HydrateFallback: PageLoader },
-      ...(AUTH_ENABLED
-        ? [
-            { path: `${PRODUCT_SLUG}/signin`, element: <LoginPage product="everybody" /> },
-            { path: `${PRODUCT_SLUG}/register`, element: <RegisterPage product="everybody" /> },
-          ]
-        : [
-            { path: `${PRODUCT_SLUG}/signin`, element: <ComingSoonPage title="Sign-in is" accent="coming soon." lead={`We’re getting ${PRODUCT_NAME_PUBLIC} ready. Join the waitlist to hear when it opens.`} backTo={PRODUCT_PATH} backLabel={`← Back to ${PRODUCT_NAME_PUBLIC}`} /> },
-            { path: `${PRODUCT_SLUG}/register`, element: <ComingSoonPage title="Your platform is" accent="coming soon." lead={`We’re getting ${PRODUCT_NAME_PUBLIC} ready. Join the waitlist to hear when it opens.`} backTo={PRODUCT_PATH} backLabel={`← Back to ${PRODUCT_NAME_PUBLIC}`} /> },
-          ]),
+      // Testflow for Everyone is now Testflow Studio (2026-12-31). Commented out, not deleted.
+      ...['everybody', 'everybody/*', 'workspace', 'workspace/*', 'invitations/accept', 'oauth/authorize'].map((path) => ({ path, element: <MovedToStudio /> })),
+      // { path: PRODUCT_SLUG, lazy: async () => ({ Component: (await import('../pages/EverybodyLandingPage.jsx')).default }), HydrateFallback: PageLoader },
+      // ...(AUTH_ENABLED
+        // ? [
+            // { path: `${PRODUCT_SLUG}/signin`, element: <LoginPage product="everybody" /> },
+            // { path: `${PRODUCT_SLUG}/register`, element: <RegisterPage product="everybody" /> },
+          // ]
+        // : [
+            // { path: `${PRODUCT_SLUG}/signin`, element: <ComingSoonPage title="Sign-in is" accent="coming soon." lead={`We’re getting ${PRODUCT_NAME_PUBLIC} ready. Join the waitlist to hear when it opens.`} backTo={PRODUCT_PATH} backLabel={`← Back to ${PRODUCT_NAME_PUBLIC}`} /> },
+            // { path: `${PRODUCT_SLUG}/register`, element: <ComingSoonPage title="Your platform is" accent="coming soon." lead={`We’re getting ${PRODUCT_NAME_PUBLIC} ready. Join the waitlist to hear when it opens.`} backTo={PRODUCT_PATH} backLabel={`← Back to ${PRODUCT_NAME_PUBLIC}`} /> },
+          // ]),
       // TestFlow Ads: lazy-loaded so the main bundle is unaffected.
       { path: 'ads', lazy: async () => ({ Component: (await import('../pages/AdsLandingPage.jsx')).default }), HydrateFallback: PageLoader },
       { path: 'ads/terms', lazy: async () => ({ Component: (await import('../pages/AdsTermsPage.jsx')).default }), HydrateFallback: PageLoader },
@@ -156,31 +159,31 @@ export const routes = [
           { path: 'billing/complete', ...page(() => import('../features/billing/BillingCompletePage.jsx')) },
           { path: 'billing/invoices', ...page(() => import('../features/billing/InvoicesPage.jsx')) },
           { path: 'profile/invoices', ...page(() => import('../features/billing/InvoicesPage.jsx')) },
-          { path: 'everybody/authorize', ...page(() => import('../features/workspace/onboarding/AuthorizePage.jsx')) },
-          { path: 'everybody/start', ...page(() => import('../features/workspace/onboarding/OnboardingPage.jsx')) },
-          {
-            ...page(() => import('../features/workspace/WorkspaceLayout.jsx')),
-            children: [
-              { path: 'workspace', ...page(() => import('../features/workspace/screens/OverviewScreen.jsx')) },
-              { path: 'workspace/website', ...(WEBSITE_EDITOR_ENABLED ? page(() => import('../features/workspace/screens/WebsiteScreen.jsx')) : page(() => import('../features/workspace/screens/WebsiteComingSoon.jsx'))) },
-              { path: 'workspace/exams', ...page(() => import('../features/workspace/screens/ExamsScreen.jsx')) },
-              { path: 'workspace/exams/:examId', ...page(() => import('../features/workspace/screens/ExamDetailScreen.jsx')) },
-              { path: 'workspace/announcements', ...page(() => import('../features/workspace/screens/AnnouncementsScreen.jsx')) },
-              { path: 'workspace/reports', ...page(() => import('../features/workspace/screens/ReportsScreen.jsx')) },
-              { path: 'workspace/banks', ...page(() => import('../features/workspace/screens/BanksScreen.jsx')) },
-              { path: 'workspace/banks/:bankId', ...page(() => import('../features/workspace/screens/BankDetailScreen.jsx')) },
-              { path: 'workspace/questions', element: <Navigate to="/workspace/banks" replace /> },
-              { path: 'workspace/team', ...page(() => import('../features/workspace/screens/TeamScreen.jsx')) },
-              { path: 'workspace/students', ...page(() => import('../features/workspace/screens/StudentsScreen.jsx')) },
-              { path: 'workspace/students/:studentId', ...page(() => import('../features/workspace/screens/StudentDetailScreen.jsx')) },
-              { path: 'workspace/library', ...(LIBRARY_ENABLED ? page(() => import('../features/workspace/screens/LibraryScreen.jsx')) : page(() => import('../features/workspace/screens/LibraryComingSoon.jsx'))) },
-              { path: 'workspace/payments', ...page(() => import('../features/workspace/screens/PaymentsScreen.jsx')) },
-              { path: 'workspace/domains', ...page(() => import('../features/workspace/screens/DomainsScreen.jsx')) },
-              { path: 'workspace/billing', ...page(() => import('../features/workspace/screens/BillingScreen.jsx')) },
-              { path: 'workspace/billing/complete', ...page(() => import('../features/workspace/screens/BillingCompleteScreen.jsx')) },
-              { path: 'workspace/billing/checkout', ...page(() => import('../features/workspace/screens/BillingCheckoutScreen.jsx')) },
-            ],
-          },
+          // { path: 'everybody/authorize', ...page(() => import('../features/workspace/onboarding/AuthorizePage.jsx')) },
+          // { path: 'everybody/start', ...page(() => import('../features/workspace/onboarding/OnboardingPage.jsx')) },
+          // {
+            // ...page(() => import('../features/workspace/WorkspaceLayout.jsx')),
+            // children: [
+              // { path: 'workspace', ...page(() => import('../features/workspace/screens/OverviewScreen.jsx')) },
+              // { path: 'workspace/website', ...(WEBSITE_EDITOR_ENABLED ? page(() => import('../features/workspace/screens/WebsiteScreen.jsx')) : page(() => import('../features/workspace/screens/WebsiteComingSoon.jsx'))) },
+              // { path: 'workspace/exams', ...page(() => import('../features/workspace/screens/ExamsScreen.jsx')) },
+              // { path: 'workspace/exams/:examId', ...page(() => import('../features/workspace/screens/ExamDetailScreen.jsx')) },
+              // { path: 'workspace/announcements', ...page(() => import('../features/workspace/screens/AnnouncementsScreen.jsx')) },
+              // { path: 'workspace/reports', ...page(() => import('../features/workspace/screens/ReportsScreen.jsx')) },
+              // { path: 'workspace/banks', ...page(() => import('../features/workspace/screens/BanksScreen.jsx')) },
+              // { path: 'workspace/banks/:bankId', ...page(() => import('../features/workspace/screens/BankDetailScreen.jsx')) },
+              // { path: 'workspace/questions', element: <Navigate to="/workspace/banks" replace /> },
+              // { path: 'workspace/team', ...page(() => import('../features/workspace/screens/TeamScreen.jsx')) },
+              // { path: 'workspace/students', ...page(() => import('../features/workspace/screens/StudentsScreen.jsx')) },
+              // { path: 'workspace/students/:studentId', ...page(() => import('../features/workspace/screens/StudentDetailScreen.jsx')) },
+              // { path: 'workspace/library', ...(LIBRARY_ENABLED ? page(() => import('../features/workspace/screens/LibraryScreen.jsx')) : page(() => import('../features/workspace/screens/LibraryComingSoon.jsx'))) },
+              // { path: 'workspace/payments', ...page(() => import('../features/workspace/screens/PaymentsScreen.jsx')) },
+              // { path: 'workspace/domains', ...page(() => import('../features/workspace/screens/DomainsScreen.jsx')) },
+              // { path: 'workspace/billing', ...page(() => import('../features/workspace/screens/BillingScreen.jsx')) },
+              // { path: 'workspace/billing/complete', ...page(() => import('../features/workspace/screens/BillingCompleteScreen.jsx')) },
+              // { path: 'workspace/billing/checkout', ...page(() => import('../features/workspace/screens/BillingCheckoutScreen.jsx')) },
+            // ],
+          // },
           { path: 'exam/:id/report', ...page(() => import('../features/exam/ExamReportPage.jsx')) },
           {
             element: <RequireAdmin />,
