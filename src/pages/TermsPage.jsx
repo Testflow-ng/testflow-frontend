@@ -25,6 +25,7 @@ function TermsPage() {
       <p>Where TestFlow offers paid features, access may be subject to successful payment and verification. Do not submit altered, misleading, or unauthorised payment receipts. Prices, feature availability, and verification requirements may change with notice. Refunds, where applicable, are handled according to the payment terms presented at the time of purchase and applicable law.</p>
     </LegalSection>
 
+    {/* Testflow for Everyone is now Testflow Studio (2026-12-31). Commented out, not deleted.
     <LegalSection title="TestFlow for Everyone: Paid exams, fees and payouts">
       <p>Organisations on the Studio plan may charge fees for their examinations and study materials. By enabling paid examinations, organisations agree to the platform revenue split:</p>
       <ul>
@@ -33,6 +34,7 @@ function TermsPage() {
         <li><strong>Clear Financial Reporting:</strong> In <code>/workspace/payments</code>, the payout card clearly shows: &ldquo;On a ₦1,000 payment: You receive ₦950.00 (TestFlow keeps 5%)&rdquo;. Payouts are routed directly to the verified Nigerian bank account connected by the organization.</li>
       </ul>
     </LegalSection>
+    */}
 
     <LegalSection title="Library reading and downloads">
       <p>You can read and download published Library materials with a TestFlow account. You do not need a Student Pass. Some materials can also be opened from a public share link.</p>

@@ -1,4 +1,4 @@
-import { ORG_NAME, ORG_PATH, PRODUCT_NAME_PUBLIC, PRODUCT_PATH } from '../../constants/products.js';
+import { ORG_NAME, ORG_PATH } from '../../constants/products.js';
 import { WHATSAPP_CHANNEL_URL } from '../../constants/social.js';
 import { SITE_URL } from '../../features/ads/adsSeo.js';
 
@@ -140,12 +140,13 @@ export const eddyrusConfig = {
       id: 'builds',
       eyebrow: `What ${ORG_NAME} builds`,
       title: 'One team,',
-      accent: 'three products.',
-      side: 'All three run on the same Testflow platform.',
+      accent: 'two products.',
+      side: 'Both run on the same Testflow platform.',
       items: [
         { icon: 'book', title: 'Testflow CBT', text: 'Timed CBT practice, mock exams and course revision for OAU students.', to: '/', label: 'Explore Testflow' },
         { icon: 'chart', title: 'TestFlow Ads', text: 'Sponsored placements shown to students after a practice session.', to: '/ads', label: 'Advertise with TestFlow' },
-        { icon: 'globe', title: PRODUCT_NAME_PUBLIC, text: 'Branded CBT platforms for schools, centres and communities.', to: PRODUCT_PATH, label: `See ${PRODUCT_NAME_PUBLIC}` },
+        // Testflow for Everyone is now Testflow Studio (2026-12-31). Commented out, not deleted.
+        // { icon: 'globe', title: PRODUCT_NAME_PUBLIC, text: 'Branded CBT platforms for schools, centres and communities.', to: PRODUCT_PATH, label: `See ${PRODUCT_NAME_PUBLIC}` },
       ],
     },
     {

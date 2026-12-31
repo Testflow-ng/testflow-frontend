@@ -26,6 +26,7 @@ function PrivacyPage() {
       <p>Where the Nigeria Data Protection Act 2023 applies, we process personal data to provide the service you request, meet legal obligations, protect TestFlow and its users, or where you have given consent. We apply reasonable technical and organisational safeguards, but no online service can guarantee absolute security.</p>
     </LegalSection>
 
+    {/* Testflow for Everyone is now Testflow Studio (2026-12-31). Commented out, not deleted.
     <LegalSection title="TestFlow for Everyone: Platform fees and payouts">
       <p>For organisations running paid examinations and CBT sessions on TestFlow (available on the Studio plan), student payments are securely handled via our licensed payment infrastructure (Paystack) with automated revenue splits:</p>
       <ul>
@@ -35,6 +36,7 @@ function PrivacyPage() {
       </ul>
       <p>Bank verification data and payout accounts entered by organisation administrators are processed securely and shared solely with licensed payment settlement providers to execute automatic subaccount transfers.</p>
     </LegalSection>
+    */}
 
     <LegalSection title="Sharing and service providers">
       <p>We do not sell personal data. We may share only the information necessary with providers that help us host TestFlow, deliver emails, process or verify payments, store user-uploaded receipts, and protect the service. We may also disclose information where required by law or to protect users, TestFlow, or the public.</p>

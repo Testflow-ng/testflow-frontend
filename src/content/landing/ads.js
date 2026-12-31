@@ -1,6 +1,6 @@
 import { ADS_BENEFITS, ADS_FAQS, ADS_PATHS, ADS_STEPS } from '../../features/ads/adsContent.js';
 import { ADS_OG_ALT, ADS_OG_IMAGE, ADS_PAGES, buildAdsJsonLd } from '../../features/ads/adsSeo.js';
-import { PRODUCT_NAME_PUBLIC, PRODUCT_PATH } from '../../constants/products.js';
+// import { PRODUCT_NAME_PUBLIC, PRODUCT_PATH } from '../../constants/products.js';
 
 void ADS_BENEFITS; // consumed by the AdsWhy custom section
 
@@ -62,7 +62,8 @@ export const adsConfig = {
       text: 'Short copy. Clear button. Real students.',
       cta: { label: 'Start advertising', to: ADS_PATHS.register },
       small: 'Reviewed before it goes live.',
-      crossLink: { before: 'Running your own exams?', label: `See ${PRODUCT_NAME_PUBLIC}`, to: PRODUCT_PATH },
+      // Testflow for Everyone is now Testflow Studio (2026-12-31). Commented out, not deleted.
+      // crossLink: { before: 'Running your own exams?', label: `See ${PRODUCT_NAME_PUBLIC}`, to: PRODUCT_PATH },
     },
   ],
 };

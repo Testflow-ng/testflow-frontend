@@ -1,14 +1,14 @@
-import { Award, BookOpen, Building2, ChartLine, LayoutDashboard, LibraryBig, Radio, ShieldAlert, Trophy, User } from 'lucide-react';
+import { Award, BookOpen, ChartLine, LayoutDashboard, LibraryBig, Radio, ShieldAlert, Trophy, User } from 'lucide-react';
 import { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import AdminSidebar from '../features/admin/AdminSidebar.jsx';
-import WorkspaceSidebar from '../features/workspace/WorkspaceSidebar.jsx';
+// import WorkspaceSidebar from '../features/workspace/WorkspaceSidebar.jsx';
 import { ConfirmDialog } from './ui/index.js';
 import SidebarShell from './SidebarShell.jsx';
-import ProductSwitcher from './ProductSwitcher.jsx';
+// import ProductSwitcher from './ProductSwitcher.jsx';
 import { useAuth } from '../features/auth/useAuth.js';
 import { useSubjects } from '../features/subjects/useSubjects.js';
-import { useOrganizations } from '../features/workspace/useWorkspace.js';
+// import { useOrganizations } from '../features/workspace/useWorkspace.js';
 
 const NAV = [
   { to: '/dashboard', label: 'Dashboard', Icon: LayoutDashboard },
@@ -24,12 +24,12 @@ const NAV = [
 /** The student app's sidebar: the shared SidebarShell with the student menu and pinned courses. */
 function AppSidebar() {
   const { pathname } = useLocation();
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const { user, logout } = useAuth();
   const [confirmOut, setConfirmOut] = useState(false);
   const { data: subjects } = useSubjects();
-  const { data: orgs } = useOrganizations();
-  const org = Array.isArray(orgs) && orgs.length > 0 ? orgs[0] : null;
+  // const { data: orgs } = useOrganizations();
+  // const org = Array.isArray(orgs) && orgs.length > 0 ? orgs[0] : null;
 
   const pinnedIds = new Set(user?.pinnedSubjects ?? []);
   const entries = (subjects ?? [])
@@ -41,32 +41,33 @@ function AppSidebar() {
 
   // Inside the admin area the menu switches to the admin links.
   if (pathname === '/admin' || pathname.startsWith('/admin/')) return <AdminSidebar />;
-  if (pathname === '/workspace' || pathname.startsWith('/workspace/')) return <WorkspaceSidebar />;
+  // if (pathname === '/workspace' || pathname.startsWith('/workspace/')) return <WorkspaceSidebar />;
   // Authorize and first-time setup are full-page screens, never inside a sidebar.
-  if (pathname.startsWith('/everybody')) return null;
+  // if (pathname.startsWith('/everybody')) return null;
 
-  const productSwitcherItems = [
-    {
-      key: 'student',
-      label: 'Testflow CBT',
-      description: 'Student Practice',
-      icon: BookOpen,
-      onSelect: () => navigate('/dashboard'),
-    },
-    {
-      key: 'everybody',
-      label: org ? org.name : 'Testflow for Everyone',
-      description: org ? 'Manage CBT Workspace' : 'Launch CBT platform',
-      icon: Building2,
-      onSelect: () => navigate(org ? '/workspace' : '/everybody'),
-    },
-  ];
+  // Testflow for Everyone is now Testflow Studio (2026-12-31). Commented out, not deleted.
+  // const productSwitcherItems = [
+    // {
+      // key: 'student',
+      // label: 'Testflow CBT',
+      // description: 'Student Practice',
+      // icon: BookOpen,
+      // onSelect: () => navigate('/dashboard'),
+    // },
+    // {
+      // key: 'everybody',
+      // label: org ? org.name : 'Testflow for Everyone',
+      // description: org ? 'Manage CBT Workspace' : 'Launch CBT platform',
+      // icon: Building2,
+      // onSelect: () => navigate(org ? '/workspace' : '/everybody'),
+    // },
+  // ];
 
   return (
     <>
     <SidebarShell
       items={items}
-      topSlot={<ProductSwitcher current="student" products={productSwitcherItems} />}
+      // topSlot={<ProductSwitcher current="student" products={productSwitcherItems} />}
       list={{ title: 'Pinned courses', searchTo: '/courses', searchLabel: 'Search courses', entries, emptyText: 'Pin a course from Courses and it shows up here.' }}
       onLogout={() => setConfirmOut(true)}
     />

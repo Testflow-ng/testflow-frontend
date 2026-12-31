@@ -43,8 +43,14 @@ describe('batch 2 routes', () => {
     expect(leafPath('/setup')).toBe('setup');
   });
 
-  it('still matches lazy workspace and admin screens', () => {
-    expect(leafPath('/workspace/students')).toBe('workspace/students');
+  it('sends every Testflow for Everyone link to Studio', () => {
+    expect(leafPath('/everybody')).toBe('everybody');
+    expect(leafPath('/everybody/signin')).toBe('everybody/*');
+    expect(leafPath('/workspace/students')).toBe('workspace/*');
+    expect(leafPath('/oauth/authorize')).toBe('oauth/authorize');
+  });
+
+  it('still matches lazy admin screens', () => {
     expect(leafPath('/admin/questions')).toBe('admin/questions');
     expect(leafPath('/billing')).toBe('billing');
   });
