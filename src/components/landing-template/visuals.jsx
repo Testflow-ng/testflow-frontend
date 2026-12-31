@@ -53,7 +53,7 @@ export function OrgVisual() {
           {[
             ['Testflow CBT', 'Practice'],
             ['TestFlow Ads', 'Advertising'],
-            ['Testflow for Everyone', 'Platform'],
+            // ['Testflow for Everyone', 'Platform'], now Testflow Studio (2026-12-31)
           ].map(([name, kind]) => (
             <div key={name}>
               <span>{name}</span>
